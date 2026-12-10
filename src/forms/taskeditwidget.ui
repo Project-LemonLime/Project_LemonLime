@@ -16,11 +16,6 @@
   <layout class="QGridLayout" name="gridLayout">
    <item row="13" column="1" colspan="2">
     <widget class="FileLineEdit" name="graderPath">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="statusTip">
       <string>Where the grader is...</string>
      </property>
@@ -28,11 +23,6 @@
    </item>
    <item row="2" column="1">
     <widget class="QLineEdit" name="sourceFileName">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="statusTip">
       <string>Name of the Source File (Without suffix)...</string>
      </property>
@@ -40,11 +30,6 @@
    </item>
    <item row="10" column="1">
     <widget class="QLineEdit" name="outputFileName">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="statusTip">
       <string>Name of Output File, the source file need to write data to this file...</string>
      </property>
@@ -58,11 +43,6 @@
        <verstretch>0</verstretch>
       </sizepolicy>
      </property>
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="text">
       <string>Output File Name</string>
      </property>
@@ -70,11 +50,6 @@
    </item>
    <item row="5" column="0">
     <widget class="QLabel" name="graderFilesLabel">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="text">
       <string>Grader Files</string>
      </property>
@@ -87,11 +62,6 @@
        <width>16777215</width>
        <height>16777215</height>
       </size>
-     </property>
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
      </property>
      <property name="editTriggers">
       <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
@@ -125,11 +95,6 @@
    </item>
    <item row="0" column="1" colspan="2">
     <widget class="QLineEdit" name="problemTitle">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="statusTip">
       <string>Problem Title (Not Source File Name)...</string>
      </property>
@@ -137,11 +102,6 @@
    </item>
    <item row="2" column="2">
     <widget class="QCheckBox" name="subFolderCheck">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="statusTip">
       <string>Find Source File in subfolders...</string>
      </property>
@@ -152,12 +112,6 @@
    </item>
    <item row="11" column="0">
     <widget class="QLabel" name="interactorPathLabel">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-       <bold>false</bold>
-      </font>
-     </property>
      <property name="text">
       <string>Interactor Path</string>
      </property>
@@ -177,12 +131,6 @@
        <height>0</height>
       </size>
      </property>
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-       <bold>false</bold>
-      </font>
-     </property>
      <property name="text">
       <string>Problem Title</string>
      </property>
@@ -196,12 +144,6 @@
        <verstretch>0</verstretch>
       </sizepolicy>
      </property>
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-       <bold>false</bold>
-      </font>
-     </property>
      <property name="text">
       <string>Task Type</string>
      </property>
@@ -209,11 +151,6 @@
    </item>
    <item row="16" column="1" colspan="2">
     <widget class="QComboBox" name="comparisonMode">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="statusTip">
       <string>How to check answers...</string>
      </property>
@@ -256,11 +193,6 @@
     <layout class="QVBoxLayout" name="verticalLayout_6">
      <item>
       <widget class="QPushButton" name="sourceFilesAppendButton">
-       <property name="font">
-        <font>
-         <pointsize>10</pointsize>
-        </font>
-       </property>
        <property name="text">
         <string>Append</string>
        </property>
@@ -272,11 +204,6 @@
      </item>
      <item>
       <widget class="QPushButton" name="sourceFilesRemoveButton">
-       <property name="font">
-        <font>
-         <pointsize>10</pointsize>
-        </font>
-       </property>
        <property name="text">
         <string>Remove</string>
        </property>
@@ -290,12 +217,6 @@
    </item>
    <item row="13" column="0">
     <widget class="QLabel" name="graderPathLabel">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-       <bold>false</bold>
-      </font>
-     </property>
      <property name="text">
       <string>Grader Path</string>
      </property>
@@ -407,11 +328,6 @@
        </item>
        <item>
         <widget class="FileLineEdit" name="lemonSpecialJudge">
-         <property name="font">
-          <font>
-           <pointsize>9</pointsize>
-          </font>
-         </property>
         </widget>
        </item>
       </layout>
@@ -433,11 +349,6 @@
        </item>
        <item>
         <widget class="FileLineEdit" name="testlibSpecialJudge">
-         <property name="font">
-          <font>
-           <pointsize>9</pointsize>
-          </font>
-         </property>
         </widget>
        </item>
       </layout>
@@ -457,11 +368,6 @@
        <width>16777215</width>
        <height>16777215</height>
       </size>
-     </property>
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
      </property>
      <property name="editTriggers">
       <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
@@ -495,11 +401,6 @@
    </item>
    <item row="7" column="0">
     <widget class="QLabel" name="multiFilesPathNameLabel">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="text">
       <string>Path / Name</string>
      </property>
@@ -507,11 +408,6 @@
    </item>
    <item row="9" column="1">
     <widget class="QLineEdit" name="inputFileName">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="statusTip">
       <string>Name of Input File, the source file need to read data from this file...</string>
      </property>
@@ -519,11 +415,6 @@
    </item>
    <item row="3" column="0">
     <widget class="QLabel" name="sourceFilesLabel">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="text">
       <string>Source Files</string>
      </property>
@@ -531,11 +422,6 @@
    </item>
    <item row="9" column="2">
     <widget class="QCheckBox" name="standardInputCheck">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="statusTip">
       <string>Redirect to standard input...</string>
      </property>
@@ -546,11 +432,6 @@
    </item>
    <item row="12" column="1" colspan="2">
     <widget class="QLineEdit" name="interactorName">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="statusTip">
       <string>Interactor Name...</string>
      </property>
@@ -563,11 +444,6 @@
      </property>
      <item>
       <widget class="QListWidget" name="compilersList">
-       <property name="font">
-        <font>
-         <pointsize>10</pointsize>
-        </font>
-       </property>
        <property name="statusTip">
         <string>Set compilers...</string>
        </property>
@@ -589,11 +465,6 @@
            <verstretch>0</verstretch>
           </sizepolicy>
          </property>
-         <property name="font">
-          <font>
-           <pointsize>10</pointsize>
-          </font>
-         </property>
          <property name="text">
           <string>Configuration:</string>
          </property>
@@ -603,11 +474,6 @@
         <widget class="QComboBox" name="configurationSelect">
          <property name="enabled">
           <bool>false</bool>
-         </property>
-         <property name="font">
-          <font>
-           <pointsize>10</pointsize>
-          </font>
          </property>
          <property name="statusTip">
           <string>Set compiler configurations (&quot;disable&quot; means banishment of this type of files)...</string>
@@ -626,11 +492,6 @@
        <verstretch>0</verstretch>
       </sizepolicy>
      </property>
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="text">
       <string>Answer Extension</string>
      </property>
@@ -645,12 +506,6 @@
          <horstretch>0</horstretch>
          <verstretch>0</verstretch>
         </sizepolicy>
-       </property>
-       <property name="font">
-        <font>
-         <pointsize>10</pointsize>
-         <bold>false</bold>
-        </font>
        </property>
        <property name="text">
         <string>Compiler Settings</string>
@@ -680,12 +535,6 @@
        <verstretch>0</verstretch>
       </sizepolicy>
      </property>
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-       <bold>false</bold>
-      </font>
-     </property>
      <property name="text">
       <string>Comparison Mode</string>
      </property>
@@ -693,11 +542,6 @@
    </item>
    <item row="11" column="1" colspan="2">
     <widget class="FileLineEdit" name="interactorPath">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="statusTip">
       <string>Interactor Path...</string>
      </property>
@@ -711,12 +555,6 @@
        <verstretch>0</verstretch>
       </sizepolicy>
      </property>
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-       <bold>false</bold>
-      </font>
-     </property>
      <property name="text">
       <string>Source File Name</string>
      </property>
@@ -724,12 +562,6 @@
    </item>
    <item row="12" column="0">
     <widget class="QLabel" name="interactorNameLabel">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-       <bold>false</bold>
-      </font>
-     </property>
      <property name="text">
       <string>Interactor Name</string>
      </property>
@@ -743,11 +575,6 @@
        <verstretch>0</verstretch>
       </sizepolicy>
      </property>
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="text">
       <string>Input File Name</string>
      </property>
@@ -755,11 +582,6 @@
    </item>
    <item row="10" column="2">
     <widget class="QCheckBox" name="standardOutputCheck">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="statusTip">
       <string>Redirect to standard output...</string>
      </property>
@@ -776,11 +598,6 @@
        <verstretch>0</verstretch>
       </sizepolicy>
      </property>
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="statusTip">
       <string>Extension of Contestant's Answer File, only in Answer-only task...</string>
      </property>
@@ -790,20 +607,10 @@
     <layout class="QHBoxLayout" name="horizontalLayout_5">
      <item>
       <widget class="QLineEdit" name="multiFilesPathLineEdit">
-       <property name="font">
-        <font>
-         <pointsize>10</pointsize>
-        </font>
-       </property>
       </widget>
      </item>
      <item>
       <widget class="QLineEdit" name="multiFilesNameLineEdit">
-       <property name="font">
-        <font>
-         <pointsize>10</pointsize>
-        </font>
-       </property>
       </widget>
      </item>
     </layout>
@@ -812,11 +619,6 @@
     <layout class="QVBoxLayout" name="verticalLayout_7">
      <item>
       <widget class="QPushButton" name="graderFilesAppendButton">
-       <property name="font">
-        <font>
-         <pointsize>10</pointsize>
-        </font>
-       </property>
        <property name="text">
         <string>Append</string>
        </property>
@@ -828,11 +630,6 @@
      </item>
      <item>
       <widget class="QPushButton" name="graderFilesRemoveButton">
-       <property name="font">
-        <font>
-         <pointsize>10</pointsize>
-        </font>
-       </property>
        <property name="text">
         <string>Remove</string>
        </property>
@@ -853,11 +650,6 @@
       <layout class="QHBoxLayout" name="horizontalLayout">
        <item>
         <widget class="QRadioButton" name="traditionalButton">
-         <property name="font">
-          <font>
-           <pointsize>10</pointsize>
-          </font>
-         </property>
          <property name="statusTip">
           <string>Traditional Task...</string>
          </property>
@@ -868,11 +660,6 @@
        </item>
        <item>
         <widget class="QRadioButton" name="answersOnlyButton">
-         <property name="font">
-          <font>
-           <pointsize>10</pointsize>
-          </font>
-         </property>
          <property name="statusTip">
           <string>Answer-Only Task...</string>
          </property>
@@ -883,11 +670,6 @@
        </item>
        <item>
         <widget class="QRadioButton" name="interactionButton">
-         <property name="font">
-          <font>
-           <pointsize>10</pointsize>
-          </font>
-         </property>
          <property name="statusTip">
           <string>Interaction Task...</string>
          </property>
@@ -902,12 +684,6 @@
       <layout class="QHBoxLayout" name="horizontalLayout_2">
        <item>
         <widget class="QRadioButton" name="communicationButton">
-         <property name="font">
-          <font>
-           <pointsize>10</pointsize>
-           <bold>false</bold>
-          </font>
-         </property>
          <property name="statusTip">
           <string>Communication Task...</string>
          </property>

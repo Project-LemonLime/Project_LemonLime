@@ -26,12 +26,8 @@
     </property>
     <item>
      <widget class="QLabel" name="stepOneLabel">
-      <property name="font">
-       <font>
-        <pointsize>14</pointsize>
-        <weight>75</weight>
-        <bold>true</bold>
-       </font>
+      <property name="role" stdset="0">
+       <string notr="true">title</string>
       </property>
       <property name="text">
        <string>Step 1/3: Input the full score, time limit and memory limit for each new test case.</string>
@@ -51,13 +47,6 @@
       </property>
       <item row="0" column="0">
        <widget class="QLabel" name="fullScoreLabel">
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-          <weight>50</weight>
-          <bold>false</bold>
-         </font>
-        </property>
         <property name="text">
          <string>Full Score</string>
         </property>
@@ -79,11 +68,6 @@
             <height>22</height>
            </size>
           </property>
-          <property name="font">
-           <font>
-            <pointsize>10</pointsize>
-           </font>
-          </property>
          </widget>
         </item>
         <item>
@@ -103,13 +87,6 @@
       </item>
       <item row="1" column="0">
        <widget class="QLabel" name="timeLimitLabel">
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-          <weight>50</weight>
-          <bold>false</bold>
-         </font>
-        </property>
         <property name="text">
          <string>Time Limit</string>
         </property>
@@ -134,20 +111,10 @@
             <height>22</height>
            </size>
           </property>
-          <property name="font">
-           <font>
-            <pointsize>10</pointsize>
-           </font>
-          </property>
          </widget>
         </item>
         <item>
          <widget class="QLabel" name="msLabel">
-          <property name="font">
-           <font>
-            <pointsize>10</pointsize>
-           </font>
-          </property>
           <property name="text">
            <string>ms</string>
           </property>
@@ -170,13 +137,6 @@
       </item>
       <item row="2" column="0">
        <widget class="QLabel" name="memoryLimitLabel">
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-          <weight>50</weight>
-          <bold>false</bold>
-         </font>
-        </property>
         <property name="text">
          <string>Memory Limit</string>
         </property>
@@ -201,20 +161,10 @@
             <height>22</height>
            </size>
           </property>
-          <property name="font">
-           <font>
-            <pointsize>10</pointsize>
-           </font>
-          </property>
          </widget>
         </item>
         <item>
          <widget class="QLabel" name="mbLabel">
-          <property name="font">
-           <font>
-            <pointsize>10</pointsize>
-           </font>
-          </property>
           <property name="text">
            <string>MiB</string>
           </property>
@@ -259,12 +209,8 @@
     </property>
     <item>
      <widget class="QLabel" name="stepTwoLabel">
-      <property name="font">
-       <font>
-        <pointsize>14</pointsize>
-        <weight>75</weight>
-        <bold>true</bold>
-       </font>
+      <property name="role" stdset="0">
+       <string notr="true">title</string>
       </property>
       <property name="text">
        <string>Step 2/3: Input patterns for input files and output files. Use argument &lt;1&gt;, &lt;2&gt;, etc. to represent a regular expression. Files will in the same subtask when their matched parts of checked expressions are identical.</string>
@@ -284,11 +230,6 @@
       </property>
       <item row="0" column="0">
        <widget class="QLabel" name="inputFilesPatternLabel">
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-         </font>
-        </property>
         <property name="text">
          <string>Input Files Pattern</string>
         </property>
@@ -296,20 +237,10 @@
       </item>
       <item row="0" column="1">
        <widget class="QLineEdit" name="inputFilesPattern">
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-         </font>
-        </property>
        </widget>
       </item>
       <item row="1" column="0">
        <widget class="QLabel" name="outputFilesPatternLabel">
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-         </font>
-        </property>
         <property name="text">
          <string>Output Files Pattern</string>
         </property>
@@ -317,11 +248,6 @@
       </item>
       <item row="1" column="1">
        <widget class="QLineEdit" name="outputFilesPattern">
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-         </font>
-        </property>
        </widget>
       </item>
      </layout>
@@ -333,11 +259,6 @@
       </property>
       <item>
        <widget class="QTableWidget" name="argumentList">
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-         </font>
-        </property>
         <property name="selectionMode">
          <enum>QAbstractItemView::SingleSelection</enum>
         </property>
@@ -363,20 +284,10 @@
          <property name="text">
           <string>Argument</string>
          </property>
-         <property name="font">
-          <font>
-           <pointsize>10</pointsize>
-          </font>
-         </property>
         </column>
         <column>
          <property name="text">
           <string>Regular Expression</string>
-         </property>
-         <property name="font">
-          <font>
-           <pointsize>10</pointsize>
-          </font>
          </property>
         </column>
        </widget>
@@ -468,13 +379,8 @@
     </property>
     <item>
      <widget class="QLabel" name="stepThreeLabel">
-      <property name="font">
-       <font>
-        <family>Cantarell</family>
-        <pointsize>14</pointsize>
-        <weight>75</weight>
-        <bold>true</bold>
-       </font>
+      <property name="role" stdset="0">
+       <string notr="true">title</string>
       </property>
       <property name="text">
        <string>Step 3/3: Preview the result and finish the wizard.</string>
@@ -486,11 +392,6 @@
     </item>
     <item>
      <widget class="QTreeWidget" name="testCasesViewer">
-      <property name="font">
-       <font>
-        <pointsize>10</pointsize>
-       </font>
-      </property>
       <property name="columnCount">
        <number>2</number>
       </property>

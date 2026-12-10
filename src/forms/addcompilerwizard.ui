@@ -16,11 +16,6 @@
     <height>450</height>
    </size>
   </property>
-  <property name="font">
-   <font>
-    <pointsize>10</pointsize>
-   </font>
-  </property>
   <property name="windowTitle">
    <string>Add Compilers Wizard</string>
   </property>
@@ -31,12 +26,8 @@
     </property>
     <item>
      <widget class="QLabel" name="stepOneLabel">
-      <property name="font">
-       <font>
-        <pointsize>14</pointsize>
-        <weight>75</weight>
-        <bold>true</bold>
-       </font>
+      <property name="role" stdset="0">
+       <string notr="true">title</string>
       </property>
       <property name="text">
        <string>Step 1/3: Setup compilers. Use built-in configuration or customize yourself.</string>
@@ -55,11 +46,6 @@
         </property>
         <item>
          <widget class="QRadioButton" name="customRadioButton">
-          <property name="font">
-           <font>
-            <pointsize>10</pointsize>
-           </font>
-          </property>
           <property name="text">
            <string>&amp;Custom Configuration</string>
           </property>
@@ -72,11 +58,6 @@
           </property>
           <item>
            <widget class="QRadioButton" name="builtinRadioButton">
-            <property name="font">
-             <font>
-              <pointsize>10</pointsize>
-             </font>
-            </property>
             <property name="text">
              <string>Built-&amp;in Configuration (Tick the compilers you want to add)</string>
             </property>
@@ -114,11 +95,6 @@
               <layout class="QHBoxLayout" name="horizontalLayout">
                <item>
                 <widget class="QCheckBox" name="gccCheck">
-                 <property name="font">
-                  <font>
-                   <pointsize>10</pointsize>
-                  </font>
-                 </property>
                  <property name="text">
                   <string notr="true">gcc</string>
                  </property>
@@ -129,11 +105,6 @@
                </item>
                <item>
                 <widget class="QCheckBox" name="gppCheck">
-                 <property name="font">
-                  <font>
-                   <pointsize>10</pointsize>
-                  </font>
-                 </property>
                  <property name="text">
                   <string notr="true">g++</string>
                  </property>
@@ -144,11 +115,6 @@
                </item>
                <item>
                 <widget class="QCheckBox" name="fpcCheck">
-                 <property name="font">
-                  <font>
-                   <pointsize>10</pointsize>
-                  </font>
-                 </property>
                  <property name="text">
                   <string notr="true">fpc</string>
                  </property>
@@ -159,11 +125,6 @@
                </item>
                <item>
                 <widget class="QCheckBox" name="fbcCheck">
-                 <property name="font">
-                  <font>
-                   <pointsize>10</pointsize>
-                  </font>
-                 </property>
                  <property name="text">
                   <string notr="true">fbc</string>
                  </property>
@@ -171,11 +132,6 @@
                </item>
                <item>
                 <widget class="QCheckBox" name="jdkCheck">
-                 <property name="font">
-                  <font>
-                   <pointsize>10</pointsize>
-                  </font>
-                 </property>
                  <property name="text">
                   <string notr="true">jdk</string>
                  </property>
@@ -183,11 +139,6 @@
                </item>
                <item>
                 <widget class="QCheckBox" name="pythonCheck">
-                 <property name="font">
-                  <font>
-                   <pointsize>10</pointsize>
-                  </font>
-                 </property>
                  <property name="text">
                   <string notr="true">python</string>
                  </property>
@@ -239,12 +190,8 @@
     </property>
     <item>
      <widget class="QLabel" name="stepTwoLabel">
-      <property name="font">
-       <font>
-        <pointsize>14</pointsize>
-        <weight>75</weight>
-        <bold>true</bold>
-       </font>
+      <property name="role" stdset="0">
+       <string notr="true">title</string>
       </property>
       <property name="text">
        <string>Step 2/3: Select compiler's location to configure it.</string>
@@ -264,11 +211,6 @@
       </property>
       <item row="0" column="0">
        <widget class="QLabel" name="compilerNameLabel">
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-         </font>
-        </property>
         <property name="text">
          <string>Compiler Name</string>
         </property>
@@ -288,20 +230,10 @@
           <height>16777215</height>
          </size>
         </property>
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-         </font>
-        </property>
        </widget>
       </item>
       <item row="1" column="0">
        <widget class="QLabel" name="compilerTypeLabel">
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-         </font>
-        </property>
         <property name="text">
          <string>Compiler Type</string>
         </property>
@@ -309,11 +241,6 @@
       </item>
       <item row="1" column="1" colspan="2">
        <widget class="QComboBox" name="typeSelect">
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-         </font>
-        </property>
         <item>
          <property name="text">
           <string>Typical (Generate executable file)</string>
@@ -333,11 +260,6 @@
       </item>
       <item row="2" column="0">
        <widget class="QLabel" name="compilerLocationLabel">
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-         </font>
-        </property>
         <property name="text">
          <string>Compiler's Location</string>
         </property>
@@ -345,20 +267,10 @@
       </item>
       <item row="2" column="1">
        <widget class="QLineEdit" name="compilerLocation">
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-         </font>
-        </property>
        </widget>
       </item>
       <item row="2" column="2">
        <widget class="QToolButton" name="compilerSelectButton">
-        <property name="font">
-         <font>
-          <pointsize>7</pointsize>
-         </font>
-        </property>
         <property name="text">
          <string notr="true">...</string>
         </property>
@@ -368,11 +280,6 @@
        <widget class="QLabel" name="interpreterLocationLabel">
         <property name="enabled">
          <bool>false</bool>
-        </property>
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-         </font>
         </property>
         <property name="text">
          <string>Interpreter's Location</string>
@@ -384,22 +291,12 @@
         <property name="enabled">
          <bool>false</bool>
         </property>
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-         </font>
-        </property>
        </widget>
       </item>
       <item row="3" column="2">
        <widget class="QToolButton" name="interpreterSelectButton">
         <property name="enabled">
          <bool>false</bool>
-        </property>
-        <property name="font">
-         <font>
-          <pointsize>7</pointsize>
-         </font>
         </property>
         <property name="text">
          <string notr="true">...</string>
@@ -408,11 +305,6 @@
       </item>
       <item row="4" column="0">
        <widget class="QLabel" name="sourceFileExtensionsLabel">
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-         </font>
-        </property>
         <property name="text">
          <string>Source File Extensions</string>
         </property>
@@ -432,22 +324,12 @@
           <height>16777215</height>
          </size>
         </property>
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-         </font>
-        </property>
        </widget>
       </item>
       <item row="5" column="0">
        <widget class="QLabel" name="bytecodeFileExtensionsLabel">
         <property name="enabled">
          <bool>false</bool>
-        </property>
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-         </font>
         </property>
         <property name="text">
          <string>Byte-code File Extensions</string>
@@ -471,20 +353,10 @@
           <height>16777215</height>
          </size>
         </property>
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-         </font>
-        </property>
        </widget>
       </item>
       <item row="6" column="0">
        <widget class="QLabel" name="defaultCompilerArgumentsLabel">
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-         </font>
-        </property>
         <property name="text">
          <string>Default Compiler's Arguments</string>
         </property>
@@ -492,22 +364,12 @@
       </item>
       <item row="6" column="1" colspan="2">
        <widget class="QLineEdit" name="defaultCompilerArguments">
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-         </font>
-        </property>
        </widget>
       </item>
       <item row="7" column="0">
        <widget class="QLabel" name="defaultInterpreterArgumentsLabel">
         <property name="enabled">
          <bool>false</bool>
-        </property>
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-         </font>
         </property>
         <property name="text">
          <string>Default Interpreter's Arguments</string>
@@ -518,11 +380,6 @@
        <widget class="QLineEdit" name="defaultInterpreterArguments">
         <property name="enabled">
          <bool>false</bool>
-        </property>
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-         </font>
         </property>
        </widget>
       </item>
@@ -550,12 +407,8 @@
     </property>
     <item>
      <widget class="QLabel" name="stepTwoLabel_2">
-      <property name="font">
-       <font>
-        <pointsize>14</pointsize>
-        <weight>75</weight>
-        <bold>true</bold>
-       </font>
+      <property name="role" stdset="0">
+       <string notr="true">title</string>
       </property>
       <property name="text">
        <string>Step 2/3: Select compilers' locations to configure them.</string>
@@ -581,11 +434,6 @@
           <verstretch>0</verstretch>
          </sizepolicy>
         </property>
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-         </font>
-        </property>
         <property name="title">
          <string notr="true">gcc</string>
         </property>
@@ -600,11 +448,6 @@
            </item>
            <item>
             <widget class="QToolButton" name="gccSelectButton">
-             <property name="font">
-              <font>
-               <pointsize>7</pointsize>
-              </font>
-             </property>
              <property name="text">
               <string notr="true">...</string>
              </property>
@@ -639,11 +482,6 @@
           <height>16777215</height>
          </size>
         </property>
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-         </font>
-        </property>
         <property name="title">
          <string notr="true">g++</string>
         </property>
@@ -658,11 +496,6 @@
            </item>
            <item>
             <widget class="QToolButton" name="gppSelectButton">
-             <property name="font">
-              <font>
-               <pointsize>7</pointsize>
-              </font>
-             </property>
              <property name="text">
               <string notr="true">...</string>
              </property>
@@ -694,11 +527,6 @@
           <verstretch>0</verstretch>
          </sizepolicy>
         </property>
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-         </font>
-        </property>
         <property name="title">
          <string notr="true">fpc</string>
         </property>
@@ -713,11 +541,6 @@
            </item>
            <item>
             <widget class="QToolButton" name="fpcSelectButton">
-             <property name="font">
-              <font>
-               <pointsize>7</pointsize>
-              </font>
-             </property>
              <property name="text">
               <string notr="true">...</string>
              </property>
@@ -749,11 +572,6 @@
           <verstretch>0</verstretch>
          </sizepolicy>
         </property>
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-         </font>
-        </property>
         <property name="title">
          <string notr="true">fbc</string>
         </property>
@@ -768,11 +586,6 @@
            </item>
            <item>
             <widget class="QToolButton" name="fbcSelectButton">
-             <property name="font">
-              <font>
-               <pointsize>7</pointsize>
-              </font>
-             </property>
              <property name="text">
               <string notr="true">...</string>
              </property>
@@ -813,11 +626,6 @@
           <height>0</height>
          </size>
         </property>
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-         </font>
-        </property>
         <property name="title">
          <string notr="true">Java</string>
         </property>
@@ -839,11 +647,6 @@
            </item>
            <item row="0" column="2">
             <widget class="QToolButton" name="javacSelectButton">
-             <property name="font">
-              <font>
-               <pointsize>7</pointsize>
-              </font>
-             </property>
              <property name="text">
               <string notr="true">...</string>
              </property>
@@ -861,11 +664,6 @@
            </item>
            <item row="1" column="2">
             <widget class="QToolButton" name="javaSelectButton">
-             <property name="font">
-              <font>
-               <pointsize>7</pointsize>
-              </font>
-             </property>
              <property name="text">
               <string notr="true">...</string>
              </property>
@@ -940,11 +738,6 @@
           <verstretch>0</verstretch>
          </sizepolicy>
         </property>
-        <property name="font">
-         <font>
-          <pointsize>10</pointsize>
-         </font>
-        </property>
         <property name="title">
          <string notr="true">Python</string>
         </property>
@@ -959,11 +752,6 @@
            </item>
            <item>
             <widget class="QToolButton" name="pythonSelectButton">
-             <property name="font">
-              <font>
-               <pointsize>7</pointsize>
-              </font>
-             </property>
              <property name="text">
               <string notr="true">...</string>
              </property>
@@ -1011,12 +799,8 @@
     </property>
     <item>
      <widget class="QLabel" name="stepThreeLabel">
-      <property name="font">
-       <font>
-        <pointsize>14</pointsize>
-        <weight>75</weight>
-        <bold>true</bold>
-       </font>
+      <property name="role" stdset="0">
+       <string notr="true">title</string>
       </property>
       <property name="text">
        <string>Step 3/3: Check the result and start using LemonLime.</string>
@@ -1033,11 +817,6 @@
         <width>310</width>
         <height>220</height>
        </size>
-      </property>
-      <property name="font">
-       <font>
-        <pointsize>10</pointsize>
-       </font>
       </property>
       <property name="textInteractionFlags">
        <set>Qt::TextSelectableByKeyboard|Qt::TextSelectableByMouse</set>

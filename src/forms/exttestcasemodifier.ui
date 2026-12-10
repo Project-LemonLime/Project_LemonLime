@@ -16,11 +16,6 @@
   <layout class="QGridLayout" name="gridLayout">
    <item row="3" column="1">
     <widget class="QPushButton" name="buttonModify">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="text">
       <string>Modify</string>
      </property>
@@ -28,11 +23,6 @@
    </item>
    <item row="6" column="1">
     <spacer name="verticalSpacer_2">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="orientation">
       <enum>Qt::Vertical</enum>
      </property>
@@ -46,11 +36,6 @@
    </item>
    <item row="12" column="1">
     <spacer name="verticalSpacer_3">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="orientation">
       <enum>Qt::Vertical</enum>
      </property>
@@ -64,11 +49,6 @@
    </item>
    <item row="8" column="1">
     <widget class="QPushButton" name="buttonSplit">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="text">
       <string>Split</string>
      </property>
@@ -76,11 +56,6 @@
    </item>
    <item row="0" column="1">
     <widget class="QPushButton" name="buttonNewSub">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="text">
       <string>New Subtask</string>
      </property>
@@ -88,20 +63,10 @@
    </item>
    <item row="0" column="0" rowspan="13">
     <widget class="ExtTestCaseTable" name="testCaseTable">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
     </widget>
    </item>
    <item row="7" column="1">
     <widget class="QPushButton" name="buttonMerge">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="text">
       <string>Merge</string>
      </property>
@@ -109,11 +74,6 @@
    </item>
    <item row="1" column="1">
     <widget class="QPushButton" name="buttonNewCase">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="text">
       <string>New Case</string>
      </property>
@@ -121,11 +81,6 @@
    </item>
    <item row="2" column="1">
     <spacer name="verticalSpacer">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="orientation">
       <enum>Qt::Vertical</enum>
      </property>
@@ -139,11 +94,6 @@
    </item>
    <item row="5" column="1">
     <widget class="QPushButton" name="buttonDown">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="text">
       <string>Move Down</string>
      </property>
@@ -151,11 +101,6 @@
    </item>
    <item row="10" column="1">
     <widget class="QPushButton" name="buttonRemove">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="text">
       <string>Remove</string>
      </property>
@@ -163,11 +108,6 @@
    </item>
    <item row="4" column="1">
     <widget class="QPushButton" name="buttonUp">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="text">
       <string>Move Up</string>
      </property>
@@ -175,11 +115,6 @@
    </item>
    <item row="9" column="1">
     <spacer name="verticalSpacer_4">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="orientation">
       <enum>Qt::Vertical</enum>
      </property>

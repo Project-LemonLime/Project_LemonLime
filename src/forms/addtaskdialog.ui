@@ -28,13 +28,6 @@
    </property>
    <item row="1" column="0">
     <widget class="QLabel" name="fullScoreLabel">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-       <weight>50</weight>
-       <bold>false</bold>
-      </font>
-     </property>
      <property name="text">
       <string>Full Score</string>
      </property>
@@ -42,13 +35,6 @@
    </item>
    <item row="3" column="0">
     <widget class="QLabel" name="memoryLimitLabel">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-       <weight>50</weight>
-       <bold>false</bold>
-      </font>
-     </property>
      <property name="text">
       <string>Memory Limit</string>
      </property>
@@ -56,11 +42,6 @@
    </item>
    <item row="2" column="2">
     <widget class="QLabel" name="msLabel">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="text">
       <string>ms</string>
      </property>
@@ -78,11 +59,6 @@
    </item>
    <item row="3" column="2">
     <widget class="QLabel" name="mbLabel">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
      <property name="text">
       <string>MiB</string>
      </property>
@@ -128,11 +104,6 @@
        <height>22</height>
       </size>
      </property>
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
     </widget>
    </item>
    <item row="1" column="1">
@@ -148,11 +119,6 @@
        <width>96</width>
        <height>22</height>
       </size>
-     </property>
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
      </property>
     </widget>
    </item>
@@ -170,22 +136,10 @@
        <height>22</height>
       </size>
      </property>
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
     </widget>
    </item>
    <item row="0" column="0">
     <widget class="QLabel" name="taskLabel">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-       <weight>50</weight>
-       <bold>false</bold>
-      </font>
-     </property>
      <property name="text">
       <string>Task</string>
      </property>
@@ -193,13 +147,6 @@
    </item>
    <item row="2" column="0">
     <widget class="QLabel" name="timeLimitLabel">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-       <weight>50</weight>
-       <bold>false</bold>
-      </font>
-     </property>
      <property name="text">
       <string>Time Limit</string>
      </property>
@@ -207,11 +154,6 @@
    </item>
    <item row="0" column="1" colspan="3">
     <widget class="QComboBox" name="taskBox">
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
     </widget>
    </item>
   </layout>

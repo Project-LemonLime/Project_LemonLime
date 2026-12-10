@@ -25,22 +25,28 @@
   </property>
   <widget class="QWidget" name="centralWidget">
    <layout class="QHBoxLayout" name="horizontalLayout">
+    <property name="leftMargin">
+     <number>8</number>
+    </property>
+    <property name="topMargin">
+     <number>2</number>
+    </property>
+    <property name="rightMargin">
+     <number>8</number>
+    </property>
+    <property name="bottomMargin">
+     <number>8</number>
+    </property>
     <item>
      <widget class="QTabWidget" name="tabWidget">
       <property name="enabled">
        <bool>true</bool>
       </property>
-      <property name="font">
-       <font>
-        <pointsize>10</pointsize>
-        <bold>true</bold>
-       </font>
-      </property>
       <property name="autoFillBackground">
        <bool>false</bool>
       </property>
       <property name="tabPosition">
-       <enum>QTabWidget::TabPosition::West</enum>
+       <enum>QTabWidget::TabPosition::North</enum>
       </property>
       <property name="tabShape">
        <enum>QTabWidget::TabShape::Rounded</enum>
@@ -88,12 +94,6 @@
           <layout class="QVBoxLayout" name="verticalLayout_2">
            <item>
             <widget class="SummaryTree" name="summary">
-             <property name="font">
-              <font>
-               <pointsize>10</pointsize>
-               <bold>false</bold>
-              </font>
-             </property>
              <property name="contextMenuPolicy">
               <enum>Qt::ContextMenuPolicy::DefaultContextMenu</enum>
              </property>
@@ -166,12 +166,6 @@
             <verstretch>0</verstretch>
            </sizepolicy>
           </property>
-          <property name="font">
-           <font>
-            <pointsize>10</pointsize>
-            <bold>false</bold>
-           </font>
-          </property>
           <property name="title">
            <string>Detail</string>
           </property>
@@ -204,12 +198,6 @@
        <layout class="QVBoxLayout" name="verticalLayout">
         <item>
          <widget class="ResultViewer" name="resultViewer">
-          <property name="font">
-           <font>
-            <pointsize>10</pointsize>
-            <bold>false</bold>
-           </font>
-          </property>
           <property name="statusTip">
            <string>Contestant List...</string>
           </property>
@@ -267,12 +255,6 @@
               <height>0</height>
              </size>
             </property>
-            <property name="font">
-             <font>
-              <pointsize>10</pointsize>
-              <bold>false</bold>
-             </font>
-            </property>
             <property name="statusTip">
              <string>Cleanup the files of all contestants...</string>
             </property>
@@ -306,12 +288,6 @@
               <height>0</height>
              </size>
             </property>
-            <property name="font">
-             <font>
-              <pointsize>10</pointsize>
-              <bold>false</bold>
-             </font>
-            </property>
             <property name="statusTip">
              <string>Refresh the contestant list...</string>
             </property>
@@ -338,12 +314,6 @@
               <height>0</height>
              </size>
             </property>
-            <property name="font">
-             <font>
-              <pointsize>10</pointsize>
-              <bold>false</bold>
-             </font>
-            </property>
             <property name="statusTip">
              <string>Judge unjudged...</string>
             </property>
@@ -366,12 +336,6 @@
               <width>120</width>
               <height>0</height>
              </size>
-            </property>
-            <property name="font">
-             <font>
-              <pointsize>10</pointsize>
-              <bold>false</bold>
-             </font>
             </property>
             <property name="statusTip">
              <string>Judge selected area...</string>
@@ -396,12 +360,6 @@
               <height>0</height>
              </size>
             </property>
-            <property name="font">
-             <font>
-              <pointsize>10</pointsize>
-              <bold>false</bold>
-             </font>
-            </property>
             <property name="statusTip">
              <string>Judge all contestants...</string>
             </property>
@@ -425,12 +383,6 @@
        <layout class="QHBoxLayout" name="horizontalLayout_3">
         <item>
          <widget class="StatisticsBrowser" name="statisticsBrowser" native="true">
-          <property name="font">
-           <font>
-            <pointsize>10</pointsize>
-            <bold>false</bold>
-           </font>
-          </property>
           <property name="statusTip">
            <string>The Statistics Browser...</string>
           </property>
@@ -452,11 +404,6 @@
     </rect>
    </property>
    <widget class="QMenu" name="fileMenu">
-    <property name="font">
-     <font>
-      <pointsize>10</pointsize>
-     </font>
-    </property>
     <property name="statusTip">
      <string>Open / Close / Rename contest and etc</string>
     </property>
@@ -492,22 +439,12 @@
     <addaction name="actionExportStatistics"/>
    </widget>
    <widget class="QMenu" name="toolsMenu">
-    <property name="font">
-     <font>
-      <pointsize>10</pointsize>
-     </font>
-    </property>
     <property name="title">
      <string>&amp;Tools</string>
     </property>
     <addaction name="optionsAction"/>
    </widget>
    <widget class="QMenu" name="helpMenu">
-    <property name="font">
-     <font>
-      <pointsize>10</pointsize>
-     </font>
-    </property>
     <property name="title">
      <string>&amp;Help</string>
     </property>

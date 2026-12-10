@@ -30,11 +30,6 @@
      </property>
      <item>
       <widget class="QListWidget" name="compilerList">
-       <property name="font">
-        <font>
-         <pointsize>10</pointsize>
-        </font>
-       </property>
        <property name="editTriggers">
         <set>QAbstractItemView::NoEditTriggers</set>
        </property>
@@ -211,11 +206,6 @@
      </property>
      <item row="0" column="0">
       <widget class="QLabel" name="compilerNameLabel">
-       <property name="font">
-        <font>
-         <pointsize>10</pointsize>
-        </font>
-       </property>
        <property name="text">
         <string>Compiler Name</string>
        </property>
@@ -223,20 +213,10 @@
      </item>
      <item row="0" column="1">
       <widget class="QLineEdit" name="compilerName">
-       <property name="font">
-        <font>
-         <pointsize>10</pointsize>
-        </font>
-       </property>
       </widget>
      </item>
      <item row="1" column="0">
       <widget class="QLabel" name="sourceExtensionsLabel">
-       <property name="font">
-        <font>
-         <pointsize>10</pointsize>
-        </font>
-       </property>
        <property name="text">
         <string>Source Extensions</string>
        </property>
@@ -244,11 +224,6 @@
      </item>
      <item row="1" column="1">
       <widget class="QLineEdit" name="sourceExtensions">
-       <property name="font">
-        <font>
-         <pointsize>10</pointsize>
-        </font>
-       </property>
       </widget>
      </item>
     </layout>
@@ -270,11 +245,6 @@
      </item>
      <item>
       <widget class="QPushButton" name="advancedButton">
-       <property name="font">
-        <font>
-         <pointsize>10</pointsize>
-        </font>
-       </property>
        <property name="text">
         <string>Advanced</string>
        </property>

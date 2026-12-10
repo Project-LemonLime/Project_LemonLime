@@ -7,6 +7,7 @@
 
 #include "LemonBaseApplication.hpp"
 //
+#include "base/LemonFont.hpp"
 #include "base/LemonLog.hpp"
 #include "base/LemonTranslator.hpp"
 #include "base/settings.h" // TODO: Config Refactor
@@ -39,6 +40,7 @@ auto LemonBaseApplication::Initialize() -> bool {
 	Settings *settings = new Settings;
 	settings->loadSettings();
 	QGuiApplication::styleHints()->setColorScheme(settings->getColorScheme());
+	UiFont::initialize(*this);
 	LemonLimeTranslator = std::make_unique<LemonTranslator>();
 	const auto allTranslations = LemonLimeTranslator->GetAvailableLanguages();
 	const auto osLanguage = QLocale::system().name();
