@@ -30,15 +30,11 @@ class ExportUtil : public QObject {
 	static void writeSmallerHtml(QTextStream &, Contest *);
 
   private:
-	static QString getContestantHtmlCode(Contest *, Contestant *, int);
-	static QString getSmallerContestantHtmlCode(Contest *, Contestant *);
+	static QString getContestantHtmlCode(Contest *, Contestant *, int num = -1);
 	static void exportHtml(QWidget *, Contest *, const QString &);
 	static void exportSmallerHtml(QWidget *, Contest *, const QString &);
 	static void exportCsv(QWidget *, Contest *, const QString &);
 #ifdef ENABLE_XLS_EXPORT
 	static void exportXls(QWidget *, Contest *, const QString &);
 #endif
-  signals:
-
-  public slots:
 };

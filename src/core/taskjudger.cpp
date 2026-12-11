@@ -5,8 +5,6 @@
  *
  */
 #include "core/taskjudger.h"
-#include "base/LemonLog.hpp"
-#include "base/LemonType.hpp"
 #include "base/compiler.h"
 #include "base/settings.h"
 #include "core/casejudger.h"
@@ -17,14 +15,11 @@
 #include "core/windowssandbox.h"
 #endif
 
-#include <QSysInfo>
 #include <QtMath>
 
 #include <algorithm>
 #include <memory>
 #include <utility>
-
-#define LEMON_MODULE_NAME "TaskJudger"
 
 TaskJudger::TaskJudger(QObject *parent) : QObject(parent) { compileState = NoValidSourceFile; }
 
@@ -87,7 +82,6 @@ auto TaskJudger::traditionalTaskPrepare() -> bool {
 		QStringList sourceNames;
 		QStringList graderPaths;
 		QStringList graderNames;
-		QString mainGraderPath;
 		QString mainGraderName;
 
 		if (sourceFile.isEmpty())
@@ -229,7 +223,6 @@ auto TaskJudger::traditionalTaskPrepare() -> bool {
 				for (auto k : graderPaths) {
 					QString name = k.section(QDir::separator(), -1);
 					if (filters.contains(name)) {
-						mainGraderPath = k;
 						mainGraderName = name;
 						found = 1;
 						break;
@@ -376,7 +369,6 @@ int TaskJudger::judge() {
 		overallStatus.append(maxDependValue);
 		message.append(QStringList());
 		inputFiles.append(QStringList());
-		testCaseScore.append(task->getTestCase(i)->getFullScore());
 
 		for (int j = 0; j < task->getTestCase(i)->getInputFiles().size(); j++) {
 			timeUsed[i].append(-1);
@@ -422,9 +414,6 @@ int TaskJudger::judge() {
 				return 0;
 			inputFiles[i][j] = QFileInfo(curTestCase->getInputFiles().at(j)).fileName();
 
-			testCaseScore[i] =
-			    qMin(testCaseScore[i], statusToScore(overallStatus[i], curTestCase->getFullScore()));
-
 			if (overallStatus[i] < 0 || isSkipped) {
 				overallStatus[i] = -1;
 				taskSkipped(std::make_pair(i, j++));
@@ -433,14 +422,13 @@ int TaskJudger::judge() {
 
 			QString workingDirectory =
 			    QDir::toNativeSeparators(QDir(QDir::toNativeSeparators(temporaryDir.path()) +
-			                                  QDir::separator() + QString("_%1.%2").arg(i).arg(j))
-			                                 .absolutePath()) +
+				                              QDir::separator() + QString("_%1.%2").arg(i).arg(j))
+				                             .absolutePath()) +
 			    QDir::separator();
 			if (! QDir(temporaryDir.path()).mkdir(QString("_%1.%2").arg(i).arg(j))) {
 				result[i][j] = FileError;
 				message[i][j] = tr("Cannot create testcase working directory: %1").arg(workingDirectory);
 				overallStatus[i] = -1;
-				testCaseScore[i] = 0;
 				emit singleCaseFinished(contestantName, curTestCase->getTimeLimit(), i, j, int(FileError), 0,
 				                        timeUsed[i][j], memoryUsed[i][j]);
 				continue;
@@ -528,7 +516,7 @@ int TaskJudger::judge() {
 			result[i][j] = caseJudger->getResult();
 			overallStatus[i] =
 			    qMin(overallStatus[i], stateToStatus(caseJudger->getResult(), caseJudger->getScore(),
-			                                         caseJudger->getFullScore()));
+				                                     caseJudger->getFullScore()));
 			message[i][j] = caseJudger->getMessage();
 			caseJudger.reset();
 			int nowScore = score[i][j];
@@ -546,9 +534,6 @@ int TaskJudger::judge() {
 			    contestantName, task->getTestCase(i)->getTimeLimit(), i, j, int(result[i][j]),
 			    (j + 1 == task->getTestCase(i)->getInputFiles().size() ? 1 : -1) * nowScore, timeUsed[i][j],
 			    memoryUsed[i][j]);
-
-			if (score[i][j] < testCaseScore[i])
-				testCaseScore[i] = score[i][j];
 		}
 	}
 

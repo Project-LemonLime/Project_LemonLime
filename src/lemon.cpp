@@ -23,7 +23,6 @@
 #include "core/contestant.h"
 #include "core/task.h"
 #include "core/testcase.h"
-#include "detaildialog.h"
 #include "newcontestdialog.h"
 #include "opencontestdialog.h"
 #include "optionsdialog.h"
@@ -39,7 +38,6 @@
 #include <QProgressDialog>
 #include <QStatusBar>
 #include <QStyleHints>
-#include <QTextBrowser>
 #include <QUrl>
 #include <algorithm>
 #include <chrono>
@@ -57,8 +55,6 @@ LemonLime::LemonLime(QWidget *parent) : QMainWindow(parent), ui(new Ui::LemonLim
 	ui->actionChangeContestName->setEnabled(false);
 	dataDirWatcher = nullptr;
 	settings->loadSettings();
-	TaskMenu = new QMenu();
-	signalMapper = new QSignalMapper();
 	ui->summary->setSettings(settings);
 	ui->taskEdit->setSettings(settings);
 	ui->testCaseEdit->setSettings(settings);
@@ -109,10 +105,7 @@ LemonLime::LemonLime(QWidget *parent) : QMainWindow(parent), ui(new Ui::LemonLim
 	autoSaveTimer.start(30s);
 }
 
-LemonLime::~LemonLime() {
-	delete TaskMenu;
-	delete ui;
-}
+LemonLime::~LemonLime() { delete ui; }
 
 void LemonLime::changeEvent(QEvent *event) {
 	if (event->type() == QEvent::LanguageChange) {
@@ -183,13 +176,6 @@ void LemonLime::resetDataWatcher() {
 	connect(dataDirWatcher, &QFileSystemWatcher::fileChanged, this, &LemonLime::dataPathChanged);
 	connect(dataDirWatcher, &QFileSystemWatcher::directoryChanged, this, &LemonLime::dataPathChanged);
 	emit dataPathChanged();
-}
-
-void LemonLime::refreshSummary() {
-	if (! ui->summary->isEnabled())
-		return;
-
-	ui->summary->setContest(curContest);
 }
 
 void LemonLime::summarySelectionChanged() {
@@ -315,7 +301,7 @@ void LemonLime::cleanupButtonClicked() {
 	text += tr("Reading guide are recommended.") + "<br>";
 	QMessageBox::StandardButton res =
 	    QMessageBox::warning(this, tr("Clean up Files"), text,
-	                         QMessageBox::Yes | QMessageBox::No | QMessageBox::Abort, QMessageBox::No);
+		                     QMessageBox::Yes | QMessageBox::No | QMessageBox::Abort, QMessageBox::No);
 
 	if (res == QMessageBox::Yes) {
 		QDir basDir(Settings::sourcePath());
@@ -614,14 +600,6 @@ void LemonLime::saveContest(const QString &fileName) {
 	QJsonObject out;
 	curContest->writeToJson(out);
 	file.write(QJsonDocument(out).toJson(QJsonDocument::Compact));
-	/* QByteArray data;
-	QDataStream _out(&data, QIODevice::WriteOnly);
-	curContest->writeToStream(_out);
-	data = qCompress(data);
-	QDataStream out(&file);
-	out << unsigned(MagicNumber) << qChecksum(QByteArrayView(data))
-	    << static_cast<int>(data.length()); // Qt 6+ uses qsizetype for length
-	out.writeRawData(data.data(), data.length()); */
 	QApplication::restoreOverrideCursor();
 	ui->statusBar->showMessage(tr("Saved"), 1000);
 }
@@ -832,28 +810,6 @@ void LemonLime::getFiles(const QString &path, const QStringList &filters, QMap<Q
 
 	for (auto &i : list) {
 		files.insert(i.completeBaseName(), i.fileName());
-	}
-}
-
-void LemonLime::addTask(const QString &title, const QList<std::pair<QString, QString>> &testCases,
-                        int fullScore, int timeLimit, int memoryLimit) {
-	Task *newTask = new Task;
-	newTask->setProblemTitle(title);
-	newTask->setSourceFileName(title);
-	newTask->setInputFileName(title + ".in");
-	newTask->setOutputFileName(title + ".out");
-	newTask->refreshCompilerConfiguration(settings);
-	newTask->setAnswerFileExtension(settings->getDefaultOutputFileExtension());
-	curContest->addTask(newTask);
-
-	for (const auto &testCase : testCases) {
-		auto *newTestCase = new TestCase;
-		newTestCase->setFullScore(fullScore);
-		newTestCase->setTimeLimit(timeLimit);
-		newTestCase->setMemoryLimit(memoryLimit);
-		newTestCase->addSingleCase(title + QDir::separator() + testCase.first,
-		                           title + QDir::separator() + testCase.second);
-		newTask->addTestCase(newTestCase);
 	}
 }
 

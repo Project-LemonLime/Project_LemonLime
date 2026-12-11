@@ -17,6 +17,7 @@ namespace Ui {
 }
 
 class Compiler;
+class QLineEdit;
 
 class AddCompilerWizard : public QWizard {
 	Q_OBJECT
@@ -32,16 +33,8 @@ class AddCompilerWizard : public QWizard {
 	QList<Compiler *> compilerList;
 	int nextId() const;
 	bool validateCurrentPage();
+	void selectExecutablePath(QLineEdit *, const QString &, const QString &);
 
   private slots:
 	void compilerTypeChanged();
-	void selectCompilerLocation();
-	void selectInterpreterLocation();
-	void selectGccPath();
-	void selectGppPath();
-	void selectFpcPath();
-	void selectFbcPath();
-	void selectJavacPath();
-	void selectJavaPath();
-	void selectPythonPath();
 };

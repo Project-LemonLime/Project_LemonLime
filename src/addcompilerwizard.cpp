@@ -16,8 +16,6 @@
 #include <QMessageBox>
 #include <QStandardPaths>
 
-#include <iostream>
-
 AddCompilerWizard::AddCompilerWizard(QWidget *parent) : QWizard(parent), ui(new Ui::AddCompilerWizard) {
 
 	setWizardStyle(ModernStyle);
@@ -50,17 +48,29 @@ AddCompilerWizard::AddCompilerWizard(QWidget *parent) : QWizard(parent), ui(new 
 	setIfEmpty(ui->pythonPath, {"python"});
 	connect(ui->typeSelect, qOverload<int>(&QComboBox::currentIndexChanged), this,
 	        &AddCompilerWizard::compilerTypeChanged);
-	connect(ui->compilerSelectButton, &QToolButton::clicked, this,
-	        &AddCompilerWizard::selectCompilerLocation);
-	connect(ui->interpreterSelectButton, &QToolButton::clicked, this,
-	        &AddCompilerWizard::selectInterpreterLocation);
-	connect(ui->gccSelectButton, &QToolButton::clicked, this, &AddCompilerWizard::selectGccPath);
-	connect(ui->gppSelectButton, &QToolButton::clicked, this, &AddCompilerWizard::selectGppPath);
-	connect(ui->fpcSelectButton, &QToolButton::clicked, this, &AddCompilerWizard::selectFpcPath);
-	connect(ui->fbcSelectButton, &QToolButton::clicked, this, &AddCompilerWizard::selectFbcPath);
-	connect(ui->javacSelectButton, &QToolButton::clicked, this, &AddCompilerWizard::selectJavacPath);
-	connect(ui->javaSelectButton, &QToolButton::clicked, this, &AddCompilerWizard::selectJavaPath);
-	connect(ui->pythonSelectButton, &QToolButton::clicked, this, &AddCompilerWizard::selectPythonPath);
+#ifdef Q_OS_WIN32
+	const QString execFilter = tr("Executable files (*.exe)");
+	const auto toolFilter = [](const char *name) { return QString("%1 (%1.exe)").arg(name); };
+#else
+	const QString execFilter = tr("Executable files (*.*)");
+	const auto toolFilter = [](const char *name) { return QString("%1 (%1)").arg(name); };
+#endif
+	const QString compilerTitle = tr("Select Compiler's Location");
+	const QString interpreterTitle = tr("Select Interpreter's Location");
+	const auto bindSelect = [this](QToolButton *button, QLineEdit *target, const QString &title,
+	                               const QString &filter) {
+		connect(button, &QToolButton::clicked, this,
+		        [this, target, title, filter]() { selectExecutablePath(target, title, filter); });
+	};
+	bindSelect(ui->compilerSelectButton, ui->compilerLocation, compilerTitle, execFilter);
+	bindSelect(ui->interpreterSelectButton, ui->interpreterLocation, interpreterTitle, execFilter);
+	bindSelect(ui->gccSelectButton, ui->gccPath, compilerTitle, toolFilter("gcc"));
+	bindSelect(ui->gppSelectButton, ui->gppPath, compilerTitle, toolFilter("g++"));
+	bindSelect(ui->fpcSelectButton, ui->fpcPath, compilerTitle, toolFilter("fpc"));
+	bindSelect(ui->fbcSelectButton, ui->fbcPath, compilerTitle, toolFilter("fbc"));
+	bindSelect(ui->javacSelectButton, ui->javacPath, compilerTitle, toolFilter("javac"));
+	bindSelect(ui->javaSelectButton, ui->javaPath, interpreterTitle, toolFilter("java"));
+	bindSelect(ui->pythonSelectButton, ui->pythonPath, interpreterTitle, toolFilter("python"));
 }
 
 AddCompilerWizard::~AddCompilerWizard() { delete ui; }
@@ -286,138 +296,11 @@ void AddCompilerWizard::compilerTypeChanged() {
 	}
 }
 
-void AddCompilerWizard::selectCompilerLocation() {
-#ifdef Q_OS_WIN32
-	QString location = QFileDialog::getOpenFileName(this, tr("Select Compiler\'s Location"), QDir::rootPath(),
-	                                                tr("Executable files (*.exe)"));
-#else
-	QString location = QFileDialog::getOpenFileName(this, tr("Select Compiler\'s Location"), QDir::rootPath(),
-	                                                tr("Executable files (*.*)"));
-#endif
-
+void AddCompilerWizard::selectExecutablePath(QLineEdit *target, const QString &title, const QString &filter) {
+	QString location = QFileDialog::getOpenFileName(this, title, QDir::rootPath(), filter);
 	if (! location.isEmpty()) {
-		location = location.replace('/', QDir::separator());
-		ui->compilerLocation->setText(location);
-	}
-}
-
-void AddCompilerWizard::selectInterpreterLocation() {
-#ifdef Q_OS_WIN32
-	QString location = QFileDialog::getOpenFileName(this, tr("Select Interpreter\'s Location"),
-	                                                QDir::rootPath(), tr("Executable files (*.exe)"));
-#else
-	QString location = QFileDialog::getOpenFileName(this, tr("Select Interpreter\'s Location"),
-	                                                QDir::rootPath(), tr("Executable files (*.*)"));
-#endif
-
-	if (! location.isEmpty()) {
-		location = location.replace('/', QDir::separator());
-		ui->interpreterLocation->setText(location);
-	}
-}
-
-void AddCompilerWizard::selectGccPath() {
-#ifdef Q_OS_WIN32
-	QString location = QFileDialog::getOpenFileName(this, tr("Select Compiler\'s Location"), QDir::rootPath(),
-	                                                "gcc (gcc.exe)");
-#else
-	QString location =
-	    QFileDialog::getOpenFileName(this, tr("Select Compiler\'s Location"), QDir::rootPath(), "gcc (gcc)");
-#endif
-
-	if (! location.isEmpty()) {
-		location = location.replace('/', QDir::separator());
-		ui->gccPath->setText(location);
-	}
-}
-
-void AddCompilerWizard::selectGppPath() {
-#ifdef Q_OS_WIN32
-	QString location = QFileDialog::getOpenFileName(this, tr("Select Compiler\'s Location"), QDir::rootPath(),
-	                                                "g++ (g++.exe)");
-#else
-	QString location =
-	    QFileDialog::getOpenFileName(this, tr("Select Compiler\'s Location"), QDir::rootPath(), "g++ (g++)");
-#endif
-
-	if (! location.isEmpty()) {
-		location = location.replace('/', QDir::separator());
-		ui->gppPath->setText(location);
-	}
-}
-
-void AddCompilerWizard::selectFpcPath() {
-#ifdef Q_OS_WIN32
-	QString location = QFileDialog::getOpenFileName(this, tr("Select Compiler\'s Location"), QDir::rootPath(),
-	                                                "fpc (fpc.exe)");
-#else
-	QString location =
-	    QFileDialog::getOpenFileName(this, tr("Select Compiler\'s Location"), QDir::rootPath(), "fpc (fpc)");
-#endif
-
-	if (! location.isEmpty()) {
-		location = location.replace('/', QDir::separator());
-		ui->fpcPath->setText(location);
-	}
-}
-
-void AddCompilerWizard::selectFbcPath() {
-#ifdef Q_OS_WIN32
-	QString location = QFileDialog::getOpenFileName(this, tr("Select Compiler\'s Location"), QDir::rootPath(),
-	                                                "fbc (fbc.exe)");
-#else
-	QString location =
-	    QFileDialog::getOpenFileName(this, tr("Select Compiler\'s Location"), QDir::rootPath(), "fbc (fbc)");
-#endif
-
-	if (! location.isEmpty()) {
-		location = location.replace('/', QDir::separator());
-		ui->fbcPath->setText(location);
-	}
-}
-
-void AddCompilerWizard::selectJavacPath() {
-#ifdef Q_OS_WIN32
-	QString location = QFileDialog::getOpenFileName(this, tr("Select Compiler\'s Location"), QDir::rootPath(),
-	                                                "javac (javac.exe)");
-#else
-	QString location = QFileDialog::getOpenFileName(this, tr("Select Compiler\'s Location"), QDir::rootPath(),
-	                                                "javac (javac)");
-#endif
-
-	if (! location.isEmpty()) {
-		location = location.replace('/', QDir::separator());
-		ui->javacPath->setText(location);
-	}
-}
-
-void AddCompilerWizard::selectJavaPath() {
-#ifdef Q_OS_WIN32
-	QString location = QFileDialog::getOpenFileName(this, tr("Select Interpreter\'s Location"),
-	                                                QDir::rootPath(), "java (java.exe)");
-#else
-	QString location = QFileDialog::getOpenFileName(this, tr("Select Interpreter\'s Location"),
-	                                                QDir::rootPath(), "java (java)");
-#endif
-
-	if (! location.isEmpty()) {
-		location = location.replace('/', QDir::separator());
-		ui->javaPath->setText(location);
-	}
-}
-
-void AddCompilerWizard::selectPythonPath() {
-#ifdef Q_OS_WIN32
-	QString location = QFileDialog::getOpenFileName(this, tr("Select Interpreter\'s Location"),
-	                                                QDir::rootPath(), "python (python.exe)");
-#else
-	QString location = QFileDialog::getOpenFileName(this, tr("Select Interpreter\'s Location"),
-	                                                QDir::rootPath(), "python (python)");
-#endif
-
-	if (! location.isEmpty()) {
-		location = location.replace('/', QDir::separator());
-		ui->pythonPath->setText(location);
+		location.replace('/', QDir::separator());
+		target->setText(location);
 	}
 }
 

@@ -16,9 +16,6 @@
 #include "core/subtaskdependencelib.h"
 #include "core/task.h"
 #include "core/testcase.h"
-#include "settings.h"
-#include "visualmainsettings.h"
-#include "visualsettings.h"
 
 #include <QApplication>
 #include <QFileDialog>
@@ -26,7 +23,6 @@
 #include <QTextStream>
 #include <algorithm>
 #include <cmath>
-#include <iostream>
 #include <ranges>
 
 namespace {
@@ -70,16 +66,19 @@ const auto resultStateMap = []() {
 	return resMap;
 }();
 auto ExportUtil::getContestantHtmlCode(Contest *contest, Contestant *contestant, int num) -> QString {
+	const bool compact = num < 0;
+	const QString closeBlock = compact ? QStringLiteral("</p>") : QStringLiteral("</p></div>");
 	QString htmlCode;
 	QList<Task *> taskList = contest->getTaskList();
 
 	for (int i = 0; i < taskList.size(); i++) {
-		htmlCode += QString(R"(<div id="c%1p%2"><p><span>)").arg(num).arg(i);
+		htmlCode += compact ? QStringLiteral("<p><span style=\"font-weight:bold; font-size:large;\">")
+		                    : QString(R"(<div id="c%1p%2"><p><span>)").arg(num).arg(i);
 		htmlCode +=
 		    QString("%1 %2</span><br>").arg(tr("Task"), taskList[i]->getProblemTitle().toHtmlEscaped());
 
 		if (! contestant->getCheckJudged(i)) {
-			htmlCode += QString("&nbsp;&nbsp;%1</p></div>").arg(tr("Not judged"));
+			htmlCode += QString("&nbsp;&nbsp;%1%2").arg(tr("Not judged"), closeBlock);
 			continue;
 		}
 
@@ -90,13 +89,14 @@ auto ExportUtil::getContestantHtmlCode(Contest *contest, Contestant *contestant,
 			if (contestant->getCompileState(i) != CompileSuccessfully) {
 				switch (contestant->getCompileState(i)) {
 					case NoValidGraderFile:
-						htmlCode += QString("&nbsp;&nbsp;%1</p></div>")
-						                .arg(tr("Main grader (grader.*) cannot be found"));
+						htmlCode += QString("&nbsp;&nbsp;%1%2")
+						                .arg(tr("Main grader (grader.*) cannot be found"),
+						                     compact ? QStringLiteral("</p></a>") : closeBlock);
 						break;
 
 					case NoValidSourceFile:
 						htmlCode +=
-						    QString("&nbsp;&nbsp;%1</p></div>").arg(tr("Cannot find valid source file"));
+						    QString("&nbsp;&nbsp;%1%2").arg(tr("Cannot find valid source file"), closeBlock);
 						break;
 
 					case CompileTimeLimitExceeded:
@@ -104,11 +104,12 @@ auto ExportUtil::getContestantHtmlCode(Contest *contest, Contestant *contestant,
 						                .arg(tr("Source file: "))
 						                .arg(contestant->getSourceFile(i).toHtmlEscaped());
 						htmlCode +=
-						    QString("&nbsp;&nbsp;%1</p></div>").arg(tr("Compile time limit exceeded"));
+						    QString("&nbsp;&nbsp;%1%2").arg(tr("Compile time limit exceeded"), closeBlock);
 						break;
 
 					case InvalidCompiler:
-						htmlCode += QString("&nbsp;&nbsp;%1</p></div>").arg(tr("Cannot run given compiler"));
+						htmlCode +=
+						    QString("&nbsp;&nbsp;%1%2").arg(tr("Cannot run given compiler"), closeBlock);
 						break;
 
 					case CompileError:
@@ -126,13 +127,14 @@ auto ExportUtil::getContestantHtmlCode(Contest *contest, Contestant *contestant,
 							if (compileMessage.endsWith("<br>"))
 								compileMessage.chop(4);
 
-							htmlCode += R"(<table border="1"  cellpadding="1">)";
+							htmlCode += compact ? R"(<table border="1" cellpadding="1">)"
+							                    : R"(<table border="1"  cellpadding="1">)";
 							htmlCode += "<tr><td style=\"padding: 0.5em; text-align: left;\"><code>";
 							htmlCode += compileMessage;
 							htmlCode += "</code></td></tr></table>";
 						}
 
-						htmlCode += "</p></div>";
+						htmlCode += closeBlock;
 						break;
 
 					default:
@@ -146,13 +148,15 @@ auto ExportUtil::getContestantHtmlCode(Contest *contest, Contestant *contestant,
 			                .arg(tr("Source file: "), contestant->getSourceFile(i).toHtmlEscaped());
 		}
 
-		htmlCode += "<table><tr>";
-		htmlCode += QString(R"(<th>%1</th>)").arg(tr("Test Case"));
-		htmlCode += QString(R"(<th>%1</th>)").arg(tr("Input File"));
-		htmlCode += QString(R"(<th>%1</th>)").arg(tr("Result"));
-		htmlCode += QString(R"(<th>%1</th>)").arg(tr("Time Used"));
-		htmlCode += QString(R"(<th>%1</th>)").arg(tr("Memory Used"));
-		htmlCode += QString(R"(<th>%1</th></tr>)").arg(tr("Score"));
+		const QString thTag =
+		    compact ? QStringLiteral("<th scope=\"col\">%1</th>") : QStringLiteral("<th>%1</th>");
+		htmlCode += compact ? R"(<table border="1"  cellpadding="1"><tr>)" : "<table><tr>";
+		htmlCode += thTag.arg(tr("Test Case"));
+		htmlCode += thTag.arg(tr("Input File"));
+		htmlCode += thTag.arg(tr("Result"));
+		htmlCode += thTag.arg(tr("Time Used"));
+		htmlCode += thTag.arg(tr("Memory Used"));
+		htmlCode += thTag.arg(tr("Score")) + "</tr>";
 		QList<TestCase *> testCases = taskList[i]->getTestCaseList();
 		QList<QStringList> inputFiles = contestant->getInputFiles(i);
 		QList<QList<ResultState>> result = contestant->getResult(i);
@@ -181,7 +185,9 @@ auto ExportUtil::getContestantHtmlCode(Contest *contest, Contestant *contestant,
 				QString text, bgColor, frColor;
 				Settings::setTextAndColor(result[j][k], text, frColor, bgColor);
 				htmlCode +=
-				    QString("<td class=\"result%2\">%1").arg(text).arg(static_cast<int>(result[j][k]));
+				    compact
+				        ? QString("<td>%1").arg(text)
+						: QString("<td class=\"result%2\">%1").arg(text).arg(static_cast<int>(result[j][k]));
 
 				if (! message[j][k].isEmpty()) {
 					htmlCode +=
@@ -214,25 +220,31 @@ auto ExportUtil::getContestantHtmlCode(Contest *contest, Contestant *contestant,
 					const int minv = std::ranges::min(score[j] | std::views::take(inputFiles[j].size()));
 					int maxv = testCases[j]->getFullScore();
 
-					QString bgClass = "zero-score";
-
-					if (minv >= maxv)
-						bgClass = "full-score";
-					else if (minv > 0)
-						bgClass = "partial-score";
-
-					htmlCode += QString(R"(<td rowspan="%1" class="%2"><span class="c">%3</span> / %4</td>)")
-					                .arg(inputFiles[j].size())
-					                .arg(bgClass)
-					                .arg(minv)
-					                .arg(maxv);
+					if (compact) {
+						htmlCode += QString(R"(<td rowspan="%1"><span class="c">%2</span> / %3</td>)")
+						                .arg(inputFiles[j].size())
+						                .arg(minv)
+						                .arg(maxv);
+					} else {
+						QString bgClass = "zero-score";
+						if (minv >= maxv)
+							bgClass = "full-score";
+						else if (minv > 0)
+							bgClass = "partial-score";
+						htmlCode +=
+						    QString(R"(<td rowspan="%1" class="%2"><span class="c">%3</span> / %4</td>)")
+						        .arg(inputFiles[j].size())
+						        .arg(bgClass)
+						        .arg(minv)
+						        .arg(maxv);
+					}
 				}
 
 				htmlCode += "</tr>";
 			}
 		}
 
-		htmlCode += "</table><br></p></div>";
+		htmlCode += "</table><br>" + closeBlock;
 	}
 
 	htmlCode += QString("<p><a href=\"#top\">%1</a></p>").arg(tr("Return to top"));
@@ -319,15 +331,9 @@ void ExportUtil::writeHtml(QTextStream &out, Contest *contest) {
 		           .arg(contestant->getContestantName().toHtmlEscaped());
 
 		if (allScore >= 0) {
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
 			float h = NAN;
 			float s = NAN;
 			float l = NAN;
-#else
-			double h = NAN;
-			double s = NAN;
-			double l = NAN;
-#endif
 			colors.getColorGrand(allScore, sfullScore).getHslF(&h, &s, &l);
 			h *= 360, s *= 100, l *= 100;
 			out << QString("<td class=\"td-2\" style=\"background: hsl(%2,%3%,%4%); border: 2px solid "
@@ -345,15 +351,9 @@ void ExportUtil::writeHtml(QTextStream &out, Contest *contest) {
 			int score = contestant->getTaskScore(j);
 
 			if (score != -1) {
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
 				float h = NAN;
 				float s = NAN;
 				float l = NAN;
-#else
-				double h = NAN;
-				double s = NAN;
-				double l = NAN;
-#endif
 				QColor col = colors.getColorPer(score, fullScore[j]);
 				col.getHslF(&h, &s, &l);
 
@@ -408,167 +408,6 @@ void ExportUtil::writeHtml(QTextStream &out, Contest *contest) {
 	)";
 	out << "</body>";
 	out << "</html>";
-}
-
-auto ExportUtil::getSmallerContestantHtmlCode(Contest *contest, Contestant *contestant) -> QString {
-	QString htmlCode;
-	QList<Task *> taskList = contest->getTaskList();
-
-	for (int i = 0; i < taskList.size(); i++) {
-		htmlCode += "<p><span style=\"font-weight:bold; font-size:large;\">";
-		htmlCode +=
-		    QString("%1 %2</span><br>").arg(tr("Task"), taskList[i]->getProblemTitle().toHtmlEscaped());
-
-		if (! contestant->getCheckJudged(i)) {
-			htmlCode += QString("&nbsp;&nbsp;%1</p>").arg(tr("Not judged"));
-			continue;
-		}
-
-		if (taskList[i]->getTaskType() == Task::Traditional ||
-		    taskList[i]->getTaskType() == Task::Interaction ||
-		    taskList[i]->getTaskType() == Task::Communication ||
-		    taskList[i]->getTaskType() == Task::CommunicationExec) {
-			if (contestant->getCompileState(i) != CompileSuccessfully) {
-				switch (contestant->getCompileState(i)) {
-					case NoValidGraderFile:
-						htmlCode += QString("&nbsp;&nbsp;%1</p></a>")
-						                .arg(tr("Main grader (grader.*) cannot be found"));
-						break;
-
-					case NoValidSourceFile:
-						htmlCode += QString("&nbsp;&nbsp;%1</p>").arg(tr("Cannot find valid source file"));
-						break;
-
-					case CompileTimeLimitExceeded:
-						htmlCode += QString("&nbsp;&nbsp;%1%2<br>")
-						                .arg(tr("Source file: "))
-						                .arg(contestant->getSourceFile(i).toHtmlEscaped());
-						htmlCode += QString("&nbsp;&nbsp;%1</p>").arg(tr("Compile time limit exceeded"));
-						break;
-
-					case InvalidCompiler:
-						htmlCode += QString("&nbsp;&nbsp;%1</p>").arg(tr("Cannot run given compiler"));
-						break;
-
-					case CompileError:
-						htmlCode += QString("&nbsp;&nbsp;%1%2<br>")
-						                .arg(tr("Source file: "))
-						                .arg(contestant->getSourceFile(i).toHtmlEscaped());
-						htmlCode += QString("&nbsp;&nbsp;%1").arg(tr("Compile error"));
-
-						if (! contestant->getCompileMessage(i).isEmpty()) {
-							QString compileMessage = contestant->getCompileMessage(i).toHtmlEscaped();
-							compileMessage.replace("\r\n", "<br>");
-							compileMessage.replace("\n", "<br>");
-							compileMessage.replace("\r", "<br>");
-
-							if (compileMessage.endsWith("<br>"))
-								compileMessage.chop(4);
-
-							htmlCode += R"(<table border="1" cellpadding="1">)";
-							htmlCode += "<tr><td style=\"padding: 0.5em; text-align: left;\"><code>";
-							htmlCode += compileMessage;
-							htmlCode += "</code></td></tr></table>";
-						}
-
-						htmlCode += "</p>";
-						break;
-
-					default:
-						break;
-				}
-
-				continue;
-			}
-
-			htmlCode += QString("&nbsp;&nbsp;%1%2")
-			                .arg(tr("Source file: "), contestant->getSourceFile(i).toHtmlEscaped());
-		}
-
-		htmlCode += R"(<table border="1"  cellpadding="1"><tr>)";
-		htmlCode += QString("<th scope=\"col\">%1</th>").arg(tr("Test Case"));
-		htmlCode += QString("<th scope=\"col\">%1</th>").arg(tr("Input File"));
-		htmlCode += QString("<th scope=\"col\">%1</th>").arg(tr("Result"));
-		htmlCode += QString("<th scope=\"col\">%1</th>").arg(tr("Time Used"));
-		htmlCode += QString("<th scope=\"col\">%1</th>").arg(tr("Memory Used"));
-		htmlCode += QString("<th scope=\"col\">%1</th></tr>").arg(tr("Score"));
-		QList<TestCase *> testCases = taskList[i]->getTestCaseList();
-		QList<QStringList> inputFiles = contestant->getInputFiles(i);
-		QList<QList<ResultState>> result = contestant->getResult(i);
-		QList<QStringList> message = contestant->getMessage(i);
-		QList<QList<int>> timeUsed = contestant->getTimeUsed(i);
-		QList<QList<qint64>> memoryUsed = contestant->getMemoryUsed(i);
-		QList<QList<int>> score = contestant->getScore(i);
-
-		for (int j = 0; j < inputFiles.size(); j++) {
-			for (int k = 0; k < inputFiles[j].size(); k++) {
-				htmlCode += "<tr>";
-
-				if (k == 0) {
-					if (score[j].size() == inputFiles[j].size())
-						htmlCode +=
-						    QString("<td rowspan=\"%1\">#%2</td>").arg(inputFiles[j].size()).arg(j + 1);
-					else
-						htmlCode += QString("<td rowspan=\"%1\">#%2<br>%3:%4</td>")
-						                .arg(inputFiles[j].size())
-						                .arg(j + 1)
-						                .arg(tr("Subtask Dependence Status"))
-						                .arg(statusRankingText(score[j].back()));
-				}
-
-				htmlCode += QString("<td>%1</td>").arg(inputFiles[j][k].toHtmlEscaped());
-				QString text;
-				QString bgColor;
-				QString frColor;
-				Settings::setTextAndColor(result[j][k], text, frColor, bgColor);
-				htmlCode += QString("<td>%1").arg(text);
-
-				if (! message[j][k].isEmpty()) {
-					htmlCode +=
-					    QString(
-					        R"(<a href="#" data-message="%1" onclick="alert(this.dataset.message); return false;"> (...)</a>)")
-					        .arg(message[j][k].toHtmlEscaped());
-				}
-
-				htmlCode += "</td>";
-				htmlCode += "<td>";
-
-				if (timeUsed[j][k] != -1) {
-					htmlCode += QString("").asprintf("%.3lf s", double(timeUsed[j][k]) / 1000);
-				} else {
-					htmlCode += tr("Invalid");
-				}
-
-				htmlCode += "</td>";
-				htmlCode += "<td>";
-
-				if (memoryUsed[j][k] != -1) {
-					htmlCode += QString("").asprintf("%.3lf MiB", double(memoryUsed[j][k]) / 1024 / 1024);
-				} else {
-					htmlCode += tr("Invalid");
-				}
-
-				htmlCode += "</td>";
-
-				if (k == 0) {
-					const int minv = std::ranges::min(score[j] | std::views::take(inputFiles[j].size()));
-					int maxv = testCases[j]->getFullScore();
-
-					htmlCode += QString(R"(<td rowspan="%1"><span class="c">%2</span> / %3</td>)")
-					                .arg(inputFiles[j].size())
-					                .arg(minv)
-					                .arg(maxv);
-				}
-
-				htmlCode += "</tr>";
-			}
-		}
-
-		htmlCode += "</table><br></p>";
-	}
-
-	htmlCode += QString("<p><a href=\"#top\">%1</a></p>").arg(tr("Return to top"));
-	return htmlCode;
 }
 
 void ExportUtil::exportSmallerHtml(QWidget *widget, Contest *contest, const QString &fileName) {
@@ -643,7 +482,7 @@ void ExportUtil::writeSmallerHtml(QTextStream &out, Contest *contest) {
 	for (int i = 0; i < contestantList.size(); i++) {
 		out << QString("<a name=\"c%1\"><hr><a>").arg(i) << "<span class=\"d\">";
 		out << tr("Contestant: %1").arg(contestantList[i]->getContestantName().toHtmlEscaped()) << "</span>";
-		out << getSmallerContestantHtmlCode(contest, contestantList[i]);
+		out << getContestantHtmlCode(contest, contestantList[i]);
 	}
 
 	out << "</body></html>";

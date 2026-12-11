@@ -11,7 +11,6 @@
 
 #include "base/LemonLog.hpp"
 #include "base/LemonUtils.hpp"
-#include "base/compiler.h"
 #include "base/settings.h"
 #include "core/contestant.h"
 #include "core/judgingcontroller.h"
@@ -22,8 +21,6 @@
 #include <QDataStream>
 #include <QEventLoop>
 #include <QJsonObject>
-#include <QMessageBox>
-#include <algorithm>
 #include <utility>
 
 #define LEMON_MODULE_NAME "Contest"
@@ -144,29 +141,6 @@ void Contest::deleteContestant(const QString &name) {
 
 	delete contestantList[name];
 	contestantList.remove(name);
-}
-
-void Contest::clearPath(const QString &curDir) {
-	QDir dir(curDir);
-	QStringList fileList = dir.entryList(QDir::Files);
-
-	for (int i = 0; i < fileList.size(); i++) {
-		if (! dir.remove(fileList[i])) {
-#ifdef Q_OS_WIN32
-			QProcess::execute(QString("attrib"), QStringList("-R") + QStringList(curDir + fileList[i]));
-#else
-			QProcess::execute(QString("chmod"), QStringList("+w") + QStringList(curDir + fileList[i]));
-#endif
-			dir.remove(fileList[i]);
-		}
-	}
-
-	QStringList dirList = dir.entryList(QDir::AllDirs | QDir::NoDotAndDotDot);
-
-	for (int i = 0; i < dirList.size(); i++) {
-		clearPath(curDir + dirList[i] + QDir::separator());
-		dir.rmdir(dirList[i]);
-	}
 }
 
 void Contest::judge(const QVector<std::pair<Contestant *, int>> &judgingTasks) {

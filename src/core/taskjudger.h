@@ -13,7 +13,6 @@
 
 #include <QFuture>
 #include <QList>
-#include <QMap>
 #include <QObject>
 #include <QProcessEnvironment>
 #include <QPromise>
@@ -28,17 +27,11 @@ class TaskJudger : public QObject {
 	Q_OBJECT
   public:
 	TaskJudger(QObject *parent = nullptr);
-	// void setCheckRejudgeMode(bool);
-	void setNeedRejudge(const QList<std::pair<int, int>> &);
 	void setSettings(const Settings *);
 	void setTask(const Task *);
 	void setContestantName(QString);
-	CompileState getCompileState() const;
-	// const QList< std::pair<int, int> >& getNeedRejudge() const;
 
   private:
-	// bool checkRejudgeMode;
-
 	const QString commExecGrader = "grader";
 	bool interpreterFlag{};
 	const Settings *settings{};
@@ -50,7 +43,6 @@ class TaskJudger : public QObject {
 	QString sourceFile;
 	QString executableFile;
 	QString arguments;
-	QString diffPath;
 	double compilerTimeLimitRatio{};
 	double compilerMemoryLimitRatio{};
 	bool disableMemoryLimitCheck{};
@@ -67,9 +59,7 @@ class TaskJudger : public QObject {
 	QList<QStringList> message;
 	QList<QStringList> inputFiles;
 
-	QList<int> testCaseScore;
 	bool traditionalTaskPrepare();
-	void assign();
 	void taskSkipped(const std::pair<int, int> &);
 	void makeDialogAlert(QString);
 	int judge();
