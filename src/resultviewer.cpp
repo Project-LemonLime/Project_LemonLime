@@ -21,7 +21,6 @@
 #include <QApplication>
 #include <QCheckBox>
 #include <QDir>
-#include <QGridLayout>
 #include <QHeaderView>
 #include <QMenu>
 #include <QMessageBox>
@@ -224,7 +223,7 @@ void ResultViewer::refreshColors() {
 			           contestant->getCompileState(task) != CompileSuccessfully) {
 				scoreItem->setBackground(contestant->getCompileState(task) == NoValidSourceFile
 				                             ? colors.getColorNf()
-				                             : colors.getColorCe());
+											 : colors.getColorCe());
 			} else {
 				scoreItem->setBackground(colors.getColorPer(score, tasks[task]->getTotalScore()));
 			}
@@ -236,6 +235,18 @@ void ResultViewer::refreshColors() {
 			    score == -1 ? QBrush() : QBrush(colors.getColorGrand(score, curContest->getTotalScore())));
 		}
 	}
+}
+
+void ResultViewer::runJudging(const QList<std::pair<QString, QVector<int>>> &judgeList, bool all) {
+	JudgingDialog dialog(this);
+	dialog.setModal(true);
+	dialog.setContest(curContest);
+	dialog.show();
+	if (all)
+		dialog.judgeAll();
+	else
+		dialog.judge(judgeList);
+	refreshViewer();
 }
 
 void ResultViewer::judgeSelected() {
@@ -263,116 +274,59 @@ void ResultViewer::judgeSelected() {
 		judgeList.append(std::make_pair(i.key(), QVector<int>(i.value().constBegin(), i.value().constEnd())));
 	}
 
-	auto *dialog = new JudgingDialog(this);
-	dialog->setModal(true);
-	dialog->setContest(curContest);
-	dialog->show();
-	dialog->judge(judgeList);
-	delete dialog;
-	refreshViewer();
+	runJudging(judgeList);
 }
 
-void ResultViewer::judgeAll() {
-	auto *dialog = new JudgingDialog(this);
-	dialog->setModal(true);
-	dialog->setContest(curContest);
-	dialog->show();
-	dialog->judgeAll();
-	delete dialog;
-	refreshViewer();
-}
+void ResultViewer::judgeAll() { runJudging({}, true); }
 
 void ResultViewer::judgeUnjudged() {
 	QMap<QString, QVector<int>> mapping;
-	QList<Contestant *> contestantList = curContest->getContestantList();
-	QList<Task *> taskList = curContest->getTaskList();
-	int contestantSize = contestantList.size();
-	int taskSize = taskList.size();
-
+	const int contestantSize = curContest->getContestantList().size();
+	const int taskSize = curContest->getTaskList().size();
 	for (int i = 0; i < contestantSize; i++) {
 		for (int j = 0; j < taskSize; j++) {
-			if (item(i, j + 3)->text() == tr("Invalid")) {
+			if (item(i, j + 3)->text() == tr("Invalid"))
 				mapping[item(i, 1)->text()].push_back(j);
-			}
 		}
 	}
-
 	QList<std::pair<QString, QVector<int>>> judgeList;
-
-	for (QMap<QString, QVector<int>>::const_iterator i = mapping.constBegin(); i != mapping.constEnd(); ++i) {
-		judgeList.push_back({i.key(), i.value()});
-	}
-
-	auto *dialog = new JudgingDialog(this);
-	dialog->setModal(true);
-	dialog->setContest(curContest);
-	dialog->show();
-	dialog->judge(judgeList);
-	delete dialog;
-	refreshViewer();
+	for (auto it = mapping.constBegin(); it != mapping.constEnd(); ++it)
+		judgeList.push_back({it.key(), it.value()});
+	runJudging(judgeList);
 }
 
 void ResultViewer::judgeGrey() {
-	QMap<QString, QVector<int>> mapping;
-	QList<Contestant *> contestantList = curContest->getContestantList();
-	QList<Task *> taskList = curContest->getTaskList();
-	int contestantSize = contestantList.size();
-	int taskSize = taskList.size();
-
-	for (int i = 0; i < contestantSize; i++) {
-		for (int j = 0; j < taskSize; j++) {
-			if (contestantList[i]->getCompileState(j) == NoValidSourceFile) {
-				mapping[contestantList[i]->getContestantName()].push_back(j);
-			}
-		}
-	}
-
+	const QList<Contestant *> contestantList = curContest->getContestantList();
+	const int taskSize = curContest->getTaskList().size();
 	QList<std::pair<QString, QVector<int>>> judgeList;
-
-	for (QMap<QString, QVector<int>>::const_iterator i = mapping.constBegin(); i != mapping.constEnd(); ++i) {
-		judgeList.append(std::make_pair(i.key(), i.value()));
+	for (Contestant *contestant : contestantList) {
+		QVector<int> tasks;
+		for (int j = 0; j < taskSize; j++) {
+			if (contestant->getCompileState(j) == NoValidSourceFile)
+				tasks.push_back(j);
+		}
+		if (! tasks.isEmpty())
+			judgeList.push_back({contestant->getContestantName(), std::move(tasks)});
 	}
-
-	auto *dialog = new JudgingDialog(this);
-	dialog->setModal(true);
-	dialog->setContest(curContest);
-	dialog->show();
-	dialog->judge(judgeList);
-	delete dialog;
-	refreshViewer();
+	runJudging(judgeList);
 }
 
 void ResultViewer::judgeMagenta() {
-	QMap<QString, QVector<int>> mapping;
-	QList<Contestant *> contestantList = curContest->getContestantList();
-	QList<Task *> taskList = curContest->getTaskList();
-	int contestantSize = contestantList.size();
-	int taskSize = taskList.size();
-
-	for (int i = 0; i < contestantSize; i++) {
-		for (int j = 0; j < taskSize; j++) {
-			if (taskList[j]->getTaskType() != Task::AnswersOnly &&
-			    contestantList[i]->getCompileState(j) != CompileSuccessfully &&
-			    contestantList[i]->getCompileState(j) != NoValidSourceFile &&
-			    contestantList[i]->getCompileState(j) != NoValidGraderFile) {
-				mapping[contestantList[i]->getContestantName()].push_back(j);
-			}
-		}
-	}
-
+	const QList<Contestant *> contestantList = curContest->getContestantList();
+	const QList<Task *> taskList = curContest->getTaskList();
 	QList<std::pair<QString, QVector<int>>> judgeList;
-
-	for (QMap<QString, QVector<int>>::const_iterator i = mapping.constBegin(); i != mapping.constEnd(); ++i) {
-		judgeList.append(std::make_pair(i.key(), i.value()));
+	for (Contestant *contestant : contestantList) {
+		QVector<int> tasks;
+		for (int j = 0; j < taskList.size(); j++) {
+			const CompileState state = contestant->getCompileState(j);
+			if (taskList[j]->getTaskType() != Task::AnswersOnly && state != CompileSuccessfully &&
+			    state != NoValidSourceFile && state != NoValidGraderFile)
+				tasks.push_back(j);
+		}
+		if (! tasks.isEmpty())
+			judgeList.push_back({contestant->getContestantName(), std::move(tasks)});
 	}
-
-	auto *dialog = new JudgingDialog(this);
-	dialog->setModal(true);
-	dialog->setContest(curContest);
-	dialog->show();
-	dialog->judge(judgeList);
-	delete dialog;
-	refreshViewer();
+	runJudging(judgeList);
 }
 
 void ResultViewer::clearPath(const QString &curDir) {
@@ -392,19 +346,14 @@ void ResultViewer::clearPath(const QString &curDir) {
 }
 
 void ResultViewer::deleteContestant() {
-	auto *messageBox = new QMessageBox(QMessageBox::Warning, tr("LemonLime"),
-	                                   QString("<span style=\"font-size:large\">") +
-	                                       tr("Are you sure to delete selected contestant(s)?") + "</span>",
-	                                   QMessageBox::Ok | QMessageBox::Cancel, this);
-	// QHBoxLayout *layout = new QHBoxLayout;
+	QMessageBox messageBox(QMessageBox::Warning, tr("LemonLime"),
+	                       QString("<span style=\"font-size:large\">") +
+	                           tr("Are you sure to delete selected contestant(s)?") + "</span>",
+	                       QMessageBox::Ok | QMessageBox::Cancel, this);
 	auto *checkBox = new QCheckBox(tr("Delete data in the disk as well"));
-	// layout->addWidget(checkBox);
-	// layout->setAlignment(checkBox, Qt::AlignHCenter);
-	// dynamic_cast<QGridLayout*>(messageBox->layout())->addLayout(layout, 1, 1);
-	// dynamic_cast<QGridLayout*>(messageBox->layout())->setVerticalSpacing(10);
-	messageBox->setCheckBox(checkBox);
+	messageBox.setCheckBox(checkBox);
 
-	if (messageBox->exec() != QMessageBox::Ok)
+	if (messageBox.exec() != QMessageBox::Ok)
 		return;
 
 	QList<QTableWidgetSelectionRange> selectionRange = selectedRanges();
@@ -420,8 +369,6 @@ void ResultViewer::deleteContestant() {
 		}
 	}
 
-	delete checkBox;
-	delete messageBox;
 	refreshViewer();
 	emit contestantDeleted();
 }

@@ -5,6 +5,7 @@
  *
  */
 #include "core/taskjudger.h"
+#include "base/LemonLog.hpp"
 #include "base/compiler.h"
 #include "base/settings.h"
 #include "core/casejudger.h"
@@ -20,6 +21,8 @@
 #include <algorithm>
 #include <memory>
 #include <utility>
+
+#define LEMON_MODULE_NAME "TaskJudger"
 
 TaskJudger::TaskJudger(QObject *parent) : QObject(parent) { compileState = NoValidSourceFile; }
 

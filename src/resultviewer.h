@@ -38,6 +38,7 @@ class ResultViewer : public QTableWidget {
 	QAction *deleteContestantKeyAction;
 	void refreshColors();
 	void clearPath(const QString &);
+	void runJudging(const QList<std::pair<QString, QVector<int>>> &, bool all = false);
 
   private slots:
 	void deleteContestant();

@@ -30,18 +30,4 @@ class GeneralSettings : public QWidget {
   private:
 	Ui::GeneralSettings *ui;
 	Settings *editSettings{};
-
-  private slots:
-	void defaultFullScoreChanged(const QString &);
-	void defaultTimeLimitChanged(const QString &);
-	void defaultExtraTimeRatioChanged(const QString &);
-	void defaultMemoryLimitChanged(const QString &);
-	void compileTimeLimitChanged(const QString &);
-	void specialJudgeTimeLimitChanged(const QString &);
-	void fileSizeLimitChanged(const QString &);
-	void rejudgeTimesChanged(const QString &);
-	void maxJudgingThreadsChanged(const QString &);
-	void inputFileExtensionsChanged(const QString &);
-	void outputFileExtensionsChanged(const QString &);
-	void onLanguageComboBoxChanged(const QString &);
 };

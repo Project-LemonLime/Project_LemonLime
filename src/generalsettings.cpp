@@ -45,24 +45,26 @@ GeneralSettings::GeneralSettings(QWidget *parent) : QWidget(parent), ui(new Ui::
 	    new QRegularExpressionValidator(QRegularExpression("(\\w+;)*\\w+"), this));
 	ui->outputFileExtensions->setValidator(
 	    new QRegularExpressionValidator(QRegularExpression("(\\w+;)*\\w+"), this));
-	connect(ui->defaultFullScore, &QLineEdit::textChanged, this, &GeneralSettings::defaultFullScoreChanged);
-	connect(ui->defaultTimeLimit, &QLineEdit::textChanged, this, &GeneralSettings::defaultTimeLimitChanged);
+	const auto bindInt = [this](QLineEdit *edit, void (Settings::*setter)(int)) {
+		connect(edit, &QLineEdit::textChanged, this,
+		        [this, setter](const QString &text) { (editSettings->*setter)(text.toInt()); });
+	};
+	bindInt(ui->defaultFullScore, &Settings::setDefaultFullScore);
+	bindInt(ui->defaultTimeLimit, &Settings::setDefaultTimeLimit);
+	bindInt(ui->defaultMemoryLimit, &Settings::setDefaultMemoryLimit);
+	bindInt(ui->compileTimeLimit, &Settings::setCompileTimeLimit);
+	bindInt(ui->specialJudgeTimeLimit, &Settings::setSpecialJudgeTimeLimit);
+	bindInt(ui->fileSizeLimit, &Settings::setFileSizeLimit);
+	bindInt(ui->rejudgeTimes, &Settings::setRejudgeTimes);
+	bindInt(ui->maxJudgingThreads, &Settings::setMaxJudgingThreads);
 	connect(ui->defaultExtraTimeRatio, &QLineEdit::textChanged, this,
-	        &GeneralSettings::defaultExtraTimeRatioChanged);
-	connect(ui->defaultMemoryLimit, &QLineEdit::textChanged, this,
-	        &GeneralSettings::defaultMemoryLimitChanged);
-	connect(ui->compileTimeLimit, &QLineEdit::textChanged, this, &GeneralSettings::compileTimeLimitChanged);
-	connect(ui->specialJudgeTimeLimit, &QLineEdit::textChanged, this,
-	        &GeneralSettings::specialJudgeTimeLimitChanged);
-	connect(ui->fileSizeLimit, &QLineEdit::textChanged, this, &GeneralSettings::fileSizeLimitChanged);
-	connect(ui->rejudgeTimes, &QLineEdit::textChanged, this, &GeneralSettings::rejudgeTimesChanged);
-	connect(ui->maxJudgingThreads, &QLineEdit::textChanged, this, &GeneralSettings::maxJudgingThreadsChanged);
+	        [this](const QString &text) { editSettings->setDefaultExtraTimeRatio(text.toDouble()); });
 	connect(ui->inputFileExtensions, &QLineEdit::textChanged, this,
-	        &GeneralSettings::inputFileExtensionsChanged);
+	        [this](const QString &text) { editSettings->setInputFileExtensions(text); });
 	connect(ui->outputFileExtensions, &QLineEdit::textChanged, this,
-	        &GeneralSettings::outputFileExtensionsChanged);
-	connect(ui->languageComboBox, qOverload<const QString &>(&QComboBox::currentTextChanged), this,
-	        &GeneralSettings::onLanguageComboBoxChanged);
+	        [this](const QString &text) { editSettings->setOutputFileExtensions(text); });
+	connect(ui->languageComboBox, &QComboBox::currentTextChanged, this,
+	        [this](const QString &text) { editSettings->setUiLanguage(text); });
 	connect(ui->preventSleepWhileJudging, &QCheckBox::toggled, this,
 	        [this](bool checked) { editSettings->setPreventSleepWhileJudging(checked); });
 }
@@ -86,98 +88,20 @@ void GeneralSettings::resetEditSettings(Settings *settings) {
 	ui->preventSleepWhileJudging->setChecked(editSettings->getPreventSleepWhileJudging());
 }
 
-void GeneralSettings::onLanguageComboBoxChanged(const QString &arg) { editSettings->setUiLanguage(arg); }
-
 auto GeneralSettings::checkValid() -> bool {
-	if (ui->defaultFullScore->text().isEmpty()) {
-		ui->defaultFullScore->setFocus();
-		QMessageBox::warning(this, tr("Error"), tr("Empty default full score!"), QMessageBox::Close);
+	const auto requireField = [this](QLineEdit *field, const QString &message) {
+		if (! field->text().isEmpty())
+			return true;
+		field->setFocus();
+		QMessageBox::warning(this, tr("Error"), message, QMessageBox::Close);
 		return false;
-	}
-
-	if (ui->defaultTimeLimit->text().isEmpty()) {
-		ui->defaultTimeLimit->setFocus();
-		QMessageBox::warning(this, tr("Error"), tr("Empty default time limit!"), QMessageBox::Close);
-		return false;
-	}
-
-	if (ui->defaultExtraTimeRatio->text().isEmpty()) {
-		ui->defaultExtraTimeRatio->setFocus();
-		QMessageBox::warning(this, tr("Error"), tr("Empty default extra time ratio!"), QMessageBox::Close);
-		return false;
-	}
-
-	if (ui->defaultMemoryLimit->text().isEmpty()) {
-		ui->defaultMemoryLimit->setFocus();
-		QMessageBox::warning(this, tr("Error"), tr("Empty default memory limit!"), QMessageBox::Close);
-		return false;
-	}
-
-	if (ui->compileTimeLimit->text().isEmpty()) {
-		ui->compileTimeLimit->setFocus();
-		QMessageBox::warning(this, tr("Error"), tr("Empty compile time limit!"), QMessageBox::Close);
-		return false;
-	}
-
-	if (ui->specialJudgeTimeLimit->text().isEmpty()) {
-		ui->specialJudgeTimeLimit->setFocus();
-		QMessageBox::warning(this, tr("Error"), tr("Empty special judge time limit!"), QMessageBox::Close);
-		return false;
-	}
-
-	if (ui->fileSizeLimit->text().isEmpty()) {
-		ui->fileSizeLimit->setFocus();
-		QMessageBox::warning(this, tr("Error"), tr("Empty source file size limit!"), QMessageBox::Close);
-		return false;
-	}
-
-	if (ui->rejudgeTimes->text().isEmpty()) {
-		ui->rejudgeTimes->setFocus();
-		QMessageBox::warning(this, tr("Error"), tr("Empty maximum rejudge times!"), QMessageBox::Close);
-		return false;
-	}
-
-	return true;
-}
-
-void GeneralSettings::defaultFullScoreChanged(const QString &text) {
-	editSettings->setDefaultFullScore(text.toInt());
-}
-
-void GeneralSettings::defaultTimeLimitChanged(const QString &text) {
-	editSettings->setDefaultTimeLimit(text.toInt());
-}
-void GeneralSettings::defaultExtraTimeRatioChanged(const QString &text) {
-	editSettings->setDefaultExtraTimeRatio(text.toDouble());
-}
-void GeneralSettings::defaultMemoryLimitChanged(const QString &text) {
-	editSettings->setDefaultMemoryLimit(text.toInt());
-}
-
-void GeneralSettings::compileTimeLimitChanged(const QString &text) {
-	editSettings->setCompileTimeLimit(text.toInt());
-}
-
-void GeneralSettings::specialJudgeTimeLimitChanged(const QString &text) {
-	editSettings->setSpecialJudgeTimeLimit(text.toInt());
-}
-
-void GeneralSettings::fileSizeLimitChanged(const QString &text) {
-	editSettings->setFileSizeLimit(text.toInt());
-}
-
-void GeneralSettings::rejudgeTimesChanged(const QString &text) {
-	editSettings->setRejudgeTimes(text.toInt());
-}
-
-void GeneralSettings::maxJudgingThreadsChanged(const QString &text) {
-	editSettings->setMaxJudgingThreads(text.toInt());
-}
-
-void GeneralSettings::inputFileExtensionsChanged(const QString &text) {
-	editSettings->setInputFileExtensions(text);
-}
-
-void GeneralSettings::outputFileExtensionsChanged(const QString &text) {
-	editSettings->setOutputFileExtensions(text);
+	};
+	return requireField(ui->defaultFullScore, tr("Empty default full score!")) &&
+	       requireField(ui->defaultTimeLimit, tr("Empty default time limit!")) &&
+	       requireField(ui->defaultExtraTimeRatio, tr("Empty default extra time ratio!")) &&
+	       requireField(ui->defaultMemoryLimit, tr("Empty default memory limit!")) &&
+	       requireField(ui->compileTimeLimit, tr("Empty compile time limit!")) &&
+	       requireField(ui->specialJudgeTimeLimit, tr("Empty special judge time limit!")) &&
+	       requireField(ui->fileSizeLimit, tr("Empty source file size limit!")) &&
+	       requireField(ui->rejudgeTimes, tr("Empty maximum rejudge times!"));
 }
