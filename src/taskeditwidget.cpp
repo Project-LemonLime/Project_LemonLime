@@ -48,7 +48,6 @@ TaskEditWidget::TaskEditWidget(QWidget *parent) : QWidget(parent), ui(new Ui::Ta
 	ui->answerFileExtension->setValidator(new QRegularExpressionValidator(QRegularExpression("\\w+"), this));
 	ui->sourceFilesTable->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
 	ui->graderFilesTable->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
-	// ui->interactionButton->setVisible(false); //rebuilding interaction, remove it temporarily
 	for (const auto &[button, type] : taskTypeButtons(*ui)) {
 		connect(button, &QRadioButton::toggled, this, [this, type](bool checked) {
 			if (checked && editTask) {
@@ -77,23 +76,30 @@ TaskEditWidget::TaskEditWidget(QWidget *parent) : QWidget(parent), ui(new Ui::Ta
 	bindText(ui->answerFileExtension, &Task::setAnswerFileExtension);
 
 	connect(ui->sourceFileName, &QLineEdit::textChanged, this, &TaskEditWidget::sourceFileNameChanged);
-	connect(ui->subFolderCheck, &QCheckBox::checkStateChanged, this, &TaskEditWidget::subFolderCheckChanged);
+	connect(ui->subFolderCheck, &QCheckBox::checkStateChanged, this, [this]() {
+		if (editTask)
+			editTask->setSubFolderCheck(ui->subFolderCheck->isChecked());
+	});
 	connect(ui->standardInputCheck, &QCheckBox::checkStateChanged, this,
 	        &TaskEditWidget::standardInputCheckChanged);
 	connect(ui->standardOutputCheck, &QCheckBox::checkStateChanged, this,
 	        &TaskEditWidget::standardOutputCheckChanged);
 	connect(ui->comparisonMode, qOverload<int>(&QComboBox::currentIndexChanged), this,
 	        &TaskEditWidget::comparisonModeChanged);
-	connect(ui->realPrecision, qOverload<int>(&QSpinBox::valueChanged), this,
-	        &TaskEditWidget::realPrecisionChanged);
+	connect(ui->realPrecision, qOverload<int>(&QSpinBox::valueChanged), this, [this](int precision) {
+		if (editTask)
+			editTask->setRealPrecision(precision);
+	});
 	connect(ui->compilersList, &QListWidget::currentRowChanged, this,
 	        &TaskEditWidget::compilerSelectionChanged);
 	connect(ui->configurationSelect, qOverload<int>(&QComboBox::currentIndexChanged), this,
 	        &TaskEditWidget::configurationSelectionChanged);
-	connect(ui->sourceFilesAppendButton, &QPushButton::clicked, this, &TaskEditWidget::addSourceFileClicked);
-	connect(ui->graderFilesAppendButton, &QPushButton::clicked, this, &TaskEditWidget::addGraderFileClicked);
-	connect(ui->sourceFilesRemoveButton, &QPushButton::clicked, this, &TaskEditWidget::rmSourceFileClicked);
-	connect(ui->graderFilesRemoveButton, &QPushButton::clicked, this, &TaskEditWidget::rmGraderFileClicked);
+	connect(ui->sourceFilesAppendButton, &QPushButton::clicked, this, [this]() { appendMultiFile(false); });
+	connect(ui->graderFilesAppendButton, &QPushButton::clicked, this, [this]() { appendMultiFile(true); });
+	connect(ui->sourceFilesRemoveButton, &QPushButton::clicked, this,
+	        [this]() { removeSelectedMultiFile(false); });
+	connect(ui->graderFilesRemoveButton, &QPushButton::clicked, this,
+	        [this]() { removeSelectedMultiFile(true); });
 }
 
 TaskEditWidget::~TaskEditWidget() { delete ui; }
@@ -143,10 +149,6 @@ void TaskEditWidget::setEditTask(Task *task) {
 	ui->graderPath->setText(editTask->getGrader());
 	ui->standardInputCheck->setChecked(editTask->getStandardInputCheck());
 	ui->standardOutputCheck->setChecked(editTask->getStandardOutputCheck());
-	// ui->interactorPathLabel->setVisible(editTask->getTaskType() == Task::Interaction);
-	// ui->interactorPath->setVisible(editTask->getTaskType() == Task::Interaction);
-	// ui->graderPathLabel->setVisible(editTask->getTaskType() == Task::Interaction);
-	// ui->graderPath->setVisible(editTask->getTaskType() == Task::Interaction);
 	ui->answerFileExtension->setText(editTask->getAnswerFileExtension());
 	refreshCompilerConfiguration();
 
@@ -218,14 +220,6 @@ void TaskEditWidget::sourceFileNameChanged(const QString &text) {
 	}
 }
 
-void TaskEditWidget::subFolderCheckChanged() {
-	if (! editTask)
-		return;
-
-	bool check = ui->subFolderCheck->isChecked();
-	editTask->setSubFolderCheck(check);
-}
-
 void TaskEditWidget::standardInputCheckChanged() {
 	if (! editTask)
 		return;
@@ -249,13 +243,6 @@ void TaskEditWidget::comparisonModeChanged() {
 		return;
 
 	editTask->setComparisonMode(Task::ComparisonMode(ui->comparisonMode->currentIndex()));
-}
-
-void TaskEditWidget::realPrecisionChanged(int precision) {
-	if (! editTask)
-		return;
-
-	editTask->setRealPrecision(precision);
 }
 
 void TaskEditWidget::refreshProblemTitle(const QString &title) {
@@ -331,54 +318,18 @@ void TaskEditWidget::multiFilesRefresh() {
 	if (editTask->getTaskType() != Task::Communication && editTask->getTaskType() != Task::CommunicationExec)
 		return;
 
-	QStringList sourcePaths = editTask->getSourceFilesPath();
-	QStringList sourceNames = editTask->getSourceFilesName();
-	ui->sourceFilesTable->setRowCount(sourcePaths.length());
-
-	for (int i = 0; i < sourcePaths.length(); i++) {
-		ui->sourceFilesTable->setItem(i, 0, new QTableWidgetItem(sourcePaths[i]));
-		ui->sourceFilesTable->setItem(i, 1, new QTableWidgetItem(sourceNames[i]));
-	}
-
-	QStringList graderPaths = editTask->getGraderFilesPath();
-	QStringList graderNames = editTask->getGraderFilesName();
-	ui->graderFilesTable->setRowCount(graderPaths.length());
-
-	for (int i = 0; i < graderPaths.length(); i++) {
-		ui->graderFilesTable->setItem(i, 0, new QTableWidgetItem(graderPaths[i]));
-		ui->graderFilesTable->setItem(i, 1, new QTableWidgetItem(graderNames[i]));
-	}
+	const auto fillTable = [](QTableWidget *table, const QStringList &paths, const QStringList &names) {
+		table->setRowCount(paths.length());
+		for (int i = 0; i < paths.length(); i++) {
+			table->setItem(i, 0, new QTableWidgetItem(paths[i]));
+			table->setItem(i, 1, new QTableWidgetItem(names[i]));
+		}
+	};
+	fillTable(ui->sourceFilesTable, editTask->getSourceFilesPath(), editTask->getSourceFilesName());
+	fillTable(ui->graderFilesTable, editTask->getGraderFilesPath(), editTask->getGraderFilesName());
 }
 
-void TaskEditWidget::addSourceFiles(const QString &path, const QString &name) {
-	if (! editTask)
-		return;
-
-	editTask->appendSourceFiles(path, name);
-}
-
-void TaskEditWidget::rmSourceFilesAt(int loca) {
-	if (! editTask)
-		return;
-
-	editTask->removeSourceFilesAt(loca);
-}
-
-void TaskEditWidget::rmGraderFilesAt(int loca) {
-	if (! editTask)
-		return;
-
-	editTask->removeGraderFilesAt(loca);
-}
-
-void TaskEditWidget::addGraderFiles(const QString &path, const QString &name) {
-	if (! editTask)
-		return;
-
-	editTask->appendGraderFiles(path, name);
-}
-
-void TaskEditWidget::addSourceFileClicked() {
+void TaskEditWidget::appendMultiFile(bool isGrader) {
 	if (! editTask)
 		return;
 
@@ -388,50 +339,28 @@ void TaskEditWidget::addSourceFileClicked() {
 	if (path.length() <= 0 || name.length() <= 0)
 		return;
 
-	addSourceFiles(path, name);
+	if (isGrader)
+		editTask->appendGraderFiles(path, name);
+	else
+		editTask->appendSourceFiles(path, name);
 	ui->multiFilesPathLineEdit->clear();
 	ui->multiFilesNameLineEdit->clear();
 	multiFilesRefresh();
 }
 
-void TaskEditWidget::addGraderFileClicked() {
+void TaskEditWidget::removeSelectedMultiFile(bool isGrader) {
 	if (! editTask)
 		return;
 
-	QString path = ui->multiFilesPathLineEdit->text();
-	QString name = ui->multiFilesNameLineEdit->text();
-
-	if (path.length() <= 0 || name.length() <= 0)
-		return;
-
-	addGraderFiles(path, name);
-	ui->multiFilesPathLineEdit->clear();
-	ui->multiFilesNameLineEdit->clear();
-	multiFilesRefresh();
-}
-
-void TaskEditWidget::rmSourceFileClicked() {
-	if (! editTask)
-		return;
-
-	QList<QTableWidgetSelectionRange> ranges = ui->sourceFilesTable->selectedRanges();
+	QTableWidget *table = isGrader ? ui->graderFilesTable : ui->sourceFilesTable;
+	QList<QTableWidgetSelectionRange> ranges = table->selectedRanges();
 
 	if (ranges.length() <= 0)
 		return;
 
-	rmSourceFilesAt(ranges.at(0).topRow());
-	multiFilesRefresh();
-}
-
-void TaskEditWidget::rmGraderFileClicked() {
-	if (! editTask)
-		return;
-
-	QList<QTableWidgetSelectionRange> ranges = ui->graderFilesTable->selectedRanges();
-
-	if (ranges.length() <= 0)
-		return;
-
-	rmGraderFilesAt(ranges.at(0).topRow());
+	if (isGrader)
+		editTask->removeGraderFilesAt(ranges.at(0).topRow());
+	else
+		editTask->removeSourceFilesAt(ranges.at(0).topRow());
 	multiFilesRefresh();
 }

@@ -34,27 +34,19 @@ class TaskEditWidget : public QWidget {
 	Settings *settings{};
 	Task *editTask;
 	void refreshWidgetState();
-	void addSourceFiles(const QString &, const QString &);
-	void addGraderFiles(const QString &, const QString &);
-	void rmSourceFilesAt(int);
-	void rmGraderFilesAt(int);
 	void multiFilesRefresh();
+	void appendMultiFile(bool isGrader);
+	void removeSelectedMultiFile(bool isGrader);
 
   private slots:
 	void sourceFileNameChanged(const QString &);
-	void subFolderCheckChanged();
 	void standardInputCheckChanged();
 	void standardOutputCheckChanged();
 	void comparisonModeChanged();
-	void realPrecisionChanged(int);
 	void refreshProblemTitle(const QString &);
 	void refreshCompilerConfiguration();
 	void compilerSelectionChanged();
 	void configurationSelectionChanged();
-	void addSourceFileClicked();
-	void addGraderFileClicked();
-	void rmSourceFileClicked();
-	void rmGraderFileClicked();
 
   signals:
 	void dataPathChanged();

@@ -13,6 +13,7 @@
 #include <QDialog>
 
 class Compiler;
+class QLineEdit;
 
 namespace Ui {
 	class AdvancedCompilerSettingsDialog;
@@ -31,23 +32,13 @@ class AdvancedCompilerSettingsDialog : public QDialog {
 	Ui::AdvancedCompilerSettingsDialog *ui;
 	Compiler *editCompiler;
 	int configCount{};
+	void selectExecutablePath(QLineEdit *, const QString &);
 
   private slots:
 	void okayButtonClicked();
 	void compilerTypeChanged();
-	void compilerLocationChanged();
-	void interpreterLocationChanged();
-	void selectCompilerLocation();
-	void selectInterpreterLocation();
-	void bytecodeExtensionsChanged();
-	void timeLimitRatioChanged();
-	void memoryLimitRatioChanged();
-	void disableMemoryLimitCheckChanged();
-	void interpreterAsWatcherCheckChanged();
 	void configurationIndexChanged();
 	void configurationTextChanged();
 	void deleteConfiguration();
-	void compilerArgumentsChanged();
-	void interpreterArgumentsChanged();
 	void environmentVariablesButtonClicked();
 };

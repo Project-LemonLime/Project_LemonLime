@@ -15,6 +15,7 @@
 #include <QFileDialog>
 #include <QMessageBox>
 #include <QStandardPaths>
+#include <initializer_list>
 
 AddCompilerWizard::AddCompilerWizard(QWidget *parent) : QWizard(parent), ui(new Ui::AddCompilerWizard) {
 
@@ -93,37 +94,24 @@ auto AddCompilerWizard::nextId() const -> int {
 }
 
 auto AddCompilerWizard::validateCurrentPage() -> bool {
+	const auto requireField = [this](bool enabled, QLineEdit *field, const QString &message) {
+		if (! enabled || ! field->text().isEmpty())
+			return true;
+		field->setFocus();
+		QMessageBox::warning(this, tr("Error"), message, QMessageBox::Close);
+		return false;
+	};
+
 	if (currentId() == 1) {
-		if (ui->compilerName->text().isEmpty()) {
-			ui->compilerName->setFocus();
-			QMessageBox::warning(this, tr("Error"), tr("Empty compiler name!"), QMessageBox::Close);
+		if (! requireField(true, ui->compilerName, tr("Empty compiler name!")) ||
+		    ! requireField(ui->compilerLocation->isEnabled(), ui->compilerLocation,
+		                   tr("Empty compiler location!")) ||
+		    ! requireField(ui->interpreterLocation->isEnabled(), ui->interpreterLocation,
+		                   tr("Empty interpreter location!")) ||
+		    ! requireField(true, ui->sourceFileExtensions, tr("Empty source file extensions!")) ||
+		    ! requireField(ui->bytecodeFileExtensions->isEnabled(), ui->bytecodeFileExtensions,
+		                   tr("Empty byte-code file extensions!")))
 			return false;
-		}
-
-		if (ui->compilerLocation->isEnabled() && ui->compilerLocation->text().isEmpty()) {
-			ui->compilerLocation->setFocus();
-			QMessageBox::warning(this, tr("Error"), tr("Empty compiler location!"), QMessageBox::Close);
-			return false;
-		}
-
-		if (ui->interpreterLocation->isEnabled() && ui->interpreterLocation->text().isEmpty()) {
-			ui->interpreterLocation->setFocus();
-			QMessageBox::warning(this, tr("Error"), tr("Empty interpreter location!"), QMessageBox::Close);
-			return false;
-		}
-
-		if (ui->sourceFileExtensions->text().isEmpty()) {
-			ui->sourceFileExtensions->setFocus();
-			QMessageBox::warning(this, tr("Error"), tr("Empty source file extensions!"), QMessageBox::Close);
-			return false;
-		}
-
-		if (ui->bytecodeFileExtensions->isEnabled() && ui->bytecodeFileExtensions->text().isEmpty()) {
-			ui->bytecodeFileExtensions->setFocus();
-			QMessageBox::warning(this, tr("Error"), tr("Empty byte-code file extensions!"),
-			                     QMessageBox::Close);
-			return false;
-		}
 
 		QString text;
 		text += tr("[Custom Compiler]") + "\n";
@@ -156,47 +144,14 @@ auto AddCompilerWizard::validateCurrentPage() -> bool {
 	}
 
 	if (currentId() == 2) {
-		if (ui->gccGroupBox->isEnabled() && ui->gccPath->text().isEmpty()) {
-			ui->gccPath->setFocus();
-			QMessageBox::warning(this, tr("Error"), tr("Empty gcc path!"), QMessageBox::Close);
+		if (! requireField(ui->gccGroupBox->isEnabled(), ui->gccPath, tr("Empty gcc path!")) ||
+		    ! requireField(ui->gppGroupBox->isEnabled(), ui->gppPath, tr("Empty g++ path!")) ||
+		    ! requireField(ui->fpcGroupBox->isEnabled(), ui->fpcPath, tr("Empty fpc path!")) ||
+		    ! requireField(ui->fbcGroupBox->isEnabled(), ui->fbcPath, tr("Empty fbc path!")) ||
+		    ! requireField(ui->javaGroupBox->isEnabled(), ui->javacPath, tr("Empty javac path!")) ||
+		    ! requireField(ui->javaGroupBox->isEnabled(), ui->javaPath, tr("Empty java path!")) ||
+		    ! requireField(ui->pythonGroupBox->isEnabled(), ui->pythonPath, tr("Empty python path!")))
 			return false;
-		}
-
-		if (ui->gppGroupBox->isEnabled() && ui->gppPath->text().isEmpty()) {
-			ui->gppPath->setFocus();
-			QMessageBox::warning(this, tr("Error"), tr("Empty g++ path!"), QMessageBox::Close);
-			return false;
-		}
-
-		if (ui->fpcGroupBox->isEnabled() && ui->fpcPath->text().isEmpty()) {
-			ui->fpcPath->setFocus();
-			QMessageBox::warning(this, tr("Error"), tr("Empty fpc path!"), QMessageBox::Close);
-			return false;
-		}
-
-		if (ui->fbcGroupBox->isEnabled() && ui->fbcPath->text().isEmpty()) {
-			ui->fbcPath->setFocus();
-			QMessageBox::warning(this, tr("Error"), tr("Empty fbc path!"), QMessageBox::Close);
-			return false;
-		}
-
-		if (ui->javaGroupBox->isEnabled() && ui->javacPath->text().isEmpty()) {
-			ui->javacPath->setFocus();
-			QMessageBox::warning(this, tr("Error"), tr("Empty javac path!"), QMessageBox::Close);
-			return false;
-		}
-
-		if (ui->javaGroupBox->isEnabled() && ui->javaPath->text().isEmpty()) {
-			ui->javaPath->setFocus();
-			QMessageBox::warning(this, tr("Error"), tr("Empty java path!"), QMessageBox::Close);
-			return false;
-		}
-
-		if (ui->pythonGroupBox->isEnabled() && ui->pythonPath->text().isEmpty()) {
-			ui->pythonPath->setFocus();
-			QMessageBox::warning(this, tr("Error"), tr("Empty python path!"), QMessageBox::Close);
-			return false;
-		}
 
 		QString text;
 
@@ -259,41 +214,16 @@ auto AddCompilerWizard::validateCurrentPage() -> bool {
 }
 
 void AddCompilerWizard::compilerTypeChanged() {
-	if (ui->typeSelect->currentIndex() == 0) {
-		ui->interpreterLocationLabel->setEnabled(false);
-		ui->interpreterLocation->setEnabled(false);
-		ui->interpreterSelectButton->setEnabled(false);
-		ui->defaultInterpreterArgumentsLabel->setEnabled(false);
-		ui->defaultInterpreterArguments->setEnabled(false);
-	} else {
-		ui->interpreterLocationLabel->setEnabled(true);
-		ui->interpreterLocation->setEnabled(true);
-		ui->interpreterSelectButton->setEnabled(true);
-		ui->defaultInterpreterArgumentsLabel->setEnabled(true);
-		ui->defaultInterpreterArguments->setEnabled(true);
-	}
-
-	if (ui->typeSelect->currentIndex() == 1) {
-		ui->bytecodeFileExtensionsLabel->setEnabled(true);
-		ui->bytecodeFileExtensions->setEnabled(true);
-	} else {
-		ui->bytecodeFileExtensionsLabel->setEnabled(false);
-		ui->bytecodeFileExtensions->setEnabled(false);
-	}
-
-	if (ui->typeSelect->currentIndex() == 2) {
-		ui->compilerLocationLabel->setEnabled(false);
-		ui->compilerLocation->setEnabled(false);
-		ui->compilerSelectButton->setEnabled(false);
-		ui->defaultCompilerArgumentsLabel->setEnabled(false);
-		ui->defaultCompilerArguments->setEnabled(false);
-	} else {
-		ui->compilerLocationLabel->setEnabled(true);
-		ui->compilerLocation->setEnabled(true);
-		ui->compilerSelectButton->setEnabled(true);
-		ui->defaultCompilerArgumentsLabel->setEnabled(true);
-		ui->defaultCompilerArguments->setEnabled(true);
-	}
+	const int type = ui->typeSelect->currentIndex();
+	const auto setEnabled = [](bool enabled, std::initializer_list<QWidget *> widgets) {
+		for (auto *widget : widgets)
+			widget->setEnabled(enabled);
+	};
+	setEnabled(type != 0, {ui->interpreterLocationLabel, ui->interpreterLocation, ui->interpreterSelectButton,
+	                       ui->defaultInterpreterArgumentsLabel, ui->defaultInterpreterArguments});
+	setEnabled(type == 1, {ui->bytecodeFileExtensionsLabel, ui->bytecodeFileExtensions});
+	setEnabled(type != 2, {ui->compilerLocationLabel, ui->compilerLocation, ui->compilerSelectButton,
+	                       ui->defaultCompilerArgumentsLabel, ui->defaultCompilerArguments});
 }
 
 void AddCompilerWizard::selectExecutablePath(QLineEdit *target, const QString &title, const QString &filter) {
@@ -319,99 +249,65 @@ void AddCompilerWizard::accept() {
 	}
 
 	if (ui->builtinRadioButton->isChecked()) {
-		if (ui->gccGroupBox->isEnabled()) {
+		struct GnuStandard {
+			const char *label;
+			const char *flag;
+			bool withO3;
+		};
+		const auto addGnuCompiler = [this](const QString &name, const QString &location,
+		                                   const QString &extensions, bool addRecommended,
+		                                   std::initializer_list<GnuStandard> standards) {
 			auto *compiler = new Compiler;
-			compiler->setCompilerName("gcc");
-			compiler->setCompilerLocation(ui->gccPath->text());
-			compiler->setSourceExtensions("c");
-			QString stackArg = "";
+			compiler->setCompilerName(name);
+			compiler->setCompilerLocation(location);
+			compiler->setSourceExtensions(extensions);
 #ifdef Q_OS_WIN32
-			stackArg = " -Wl,--stack=2147483647";
+			const QString stackArg = " -Wl,--stack=2147483647";
+#else
+			const QString stackArg;
 #endif
 			compiler->addConfiguration("default", "-o %s %s.* -lm" + stackArg, "");
-
-			if (ui->gccRecommendedCheck->isChecked()) {
-				compiler->addConfiguration("C89", "-o %s %s.* -lm -std=c89" + stackArg, "");
-				compiler->addConfiguration("C89 O2", "-o %s %s.* -lm -std=c89 -O2" + stackArg, "");
-				compiler->addConfiguration("C99", "-o %s %s.* -lm -std=c99" + stackArg, "");
-				compiler->addConfiguration("C99 O2", "-o %s %s.* -lm -std=c99 -O2" + stackArg, "");
-				compiler->addConfiguration("C11", "-o %s %s.* -lm -std=c11" + stackArg, "");
-				compiler->addConfiguration("C11 O2", "-o %s %s.* -lm -std=c11 -O2" + stackArg, "");
-				compiler->addConfiguration("C17", "-o %s %s.* -lm -std=c17" + stackArg, "");
-				compiler->addConfiguration("C17 O2", "-o %s %s.* -lm -std=c17 -O2" + stackArg, "");
-				compiler->addConfiguration("C17 O3", "-o %s %s.* -lm -std=c17 -O3" + stackArg, "");
+			if (addRecommended) {
+				for (const auto &std : standards) {
+					const QString base = QString("-o %s %s.* -lm -std=%1").arg(std.flag);
+					compiler->addConfiguration(std.label, base + stackArg, "");
+					compiler->addConfiguration(QString("%1 O2").arg(std.label), base + " -O2" + stackArg, "");
+					if (std.withO3)
+						compiler->addConfiguration(QString("%1 O3").arg(std.label), base + " -O3" + stackArg,
+						                           "");
+				}
 #ifdef Q_OS_LINUX
-				compiler->addConfiguration("C89 UB Catching",
-				                           "-o %s %s.* -lm -std=c89 -fsanitize=undefined" + stackArg, "");
-				compiler->addConfiguration("C99 UB Catching",
-				                           "-o %s %s.* -lm -std=c99 -fsanitize=undefined" + stackArg, "");
-				compiler->addConfiguration("C11 UB Catching",
-				                           "-o %s %s.* -lm -std=c11 -fsanitize=undefined" + stackArg, "");
-				compiler->addConfiguration("C17 UB Catching",
-				                           "-o %s %s.* -lm -std=c17 -fsanitize=undefined" + stackArg, "");
+				for (const auto &std : standards) {
+					compiler->addConfiguration(
+					    QString("%1 UB Catching").arg(std.label),
+					    QString("-o %s %s.* -lm -std=%1 -fsanitize=undefined").arg(std.flag) + stackArg, "");
+				}
 #endif
 			}
-
 #ifdef Q_OS_WIN32
 			QProcessEnvironment environment;
-			QString path = QFileInfo(ui->gccPath->text()).absolutePath();
+			QString path = QFileInfo(location).absolutePath();
 			path.replace('/', QDir::separator());
 			environment.insert("PATH", path);
 			compiler->setEnvironment(environment);
 #endif
 			compilerList.append(compiler);
+		};
+
+		if (ui->gccGroupBox->isEnabled()) {
+			addGnuCompiler(
+			    "gcc", ui->gccPath->text(), "c", ui->gccRecommendedCheck->isChecked(),
+			    {{"C89", "c89", false}, {"C99", "c99", false}, {"C11", "c11", false}, {"C17", "c17", true}});
 		}
 
 		if (ui->gppGroupBox->isEnabled()) {
-			auto *compiler = new Compiler;
-			compiler->setCompilerName("g++");
-			compiler->setCompilerLocation(ui->gppPath->text());
-			compiler->setSourceExtensions("cpp;cc;cxx");
-			QString stackArg = "";
-#ifdef Q_OS_WIN32
-			stackArg = " -Wl,--stack=2147483647";
-#endif
-			compiler->addConfiguration("default", "-o %s %s.* -lm" + stackArg, "");
-
-			if (ui->gppRecommendedCheck->isChecked()) {
-				compiler->addConfiguration("C++98", "-o %s %s.* -lm -std=c++98" + stackArg, "");
-				compiler->addConfiguration("C++98 O2", "-o %s %s.* -lm -std=c++98 -O2" + stackArg, "");
-				compiler->addConfiguration("C++03", "-o %s %s.* -lm -std=c++03" + stackArg, "");
-				compiler->addConfiguration("C++03 O2", "-o %s %s.* -lm -std=c++03 -O2" + stackArg, "");
-				compiler->addConfiguration("C++11", "-o %s %s.* -lm -std=c++11" + stackArg, "");
-				compiler->addConfiguration("C++11 O2", "-o %s %s.* -lm -std=c++11 -O2" + stackArg, "");
-				compiler->addConfiguration("C++14", "-o %s %s.* -lm -std=c++14" + stackArg, "");
-				compiler->addConfiguration("C++14 O2", "-o %s %s.* -lm -std=c++14 -O2" + stackArg, "");
-				compiler->addConfiguration("C++17", "-o %s %s.* -lm -std=c++17" + stackArg, "");
-				compiler->addConfiguration("C++17 O2", "-o %s %s.* -lm -std=c++17 -O2" + stackArg, "");
-				compiler->addConfiguration("C++17 O3", "-o %s %s.* -lm -std=c++17 -O3" + stackArg, "");
-				compiler->addConfiguration("C++20", "-o %s %s.* -lm -std=c++20" + stackArg, "");
-				compiler->addConfiguration("C++20 O2", "-o %s %s.* -lm -std=c++20 -O2" + stackArg, "");
-				compiler->addConfiguration("C++20 O3", "-o %s %s.* -lm -std=c++20 -O3" + stackArg, "");
-#ifdef Q_OS_LINUX
-				compiler->addConfiguration("C++98 UB Catching",
-				                           "-o %s %s.* -lm -std=c++98 -fsanitize=undefined" + stackArg, "");
-				compiler->addConfiguration("C++03 UB Catching",
-				                           "-o %s %s.* -lm -std=c++03 -fsanitize=undefined" + stackArg, "");
-				compiler->addConfiguration("C++11 UB Catching",
-				                           "-o %s %s.* -lm -std=c++11 -fsanitize=undefined" + stackArg, "");
-				compiler->addConfiguration("C++14 UB Catching",
-				                           "-o %s %s.* -lm -std=c++14 -fsanitize=undefined" + stackArg, "");
-				compiler->addConfiguration("C++17 UB Catching",
-				                           "-o %s %s.* -lm -std=c++17 -fsanitize=undefined" + stackArg, "");
-				compiler->addConfiguration("C++20 UB Catching",
-				                           "-o %s %s.* -lm -std=c++20 -fsanitize=undefined" + stackArg, "");
-#endif
-			}
-
-#ifdef Q_OS_WIN32
-			QProcessEnvironment environment;
-			QString path = QFileInfo(ui->gppPath->text()).absolutePath();
-			path.replace('/', QDir::separator());
-			environment.insert("PATH", path);
-			compiler->setEnvironment(environment);
-#endif
-			compilerList.append(compiler);
+			addGnuCompiler("g++", ui->gppPath->text(), "cpp;cc;cxx", ui->gppRecommendedCheck->isChecked(),
+			               {{"C++98", "c++98", false},
+			                {"C++03", "c++03", false},
+			                {"C++11", "c++11", false},
+			                {"C++14", "c++14", false},
+			                {"C++17", "c++17", true},
+			                {"C++20", "c++20", true}});
 		}
 
 		if (ui->fpcGroupBox->isEnabled()) {

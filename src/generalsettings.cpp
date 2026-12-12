@@ -45,18 +45,22 @@ GeneralSettings::GeneralSettings(QWidget *parent) : QWidget(parent), ui(new Ui::
 	    new QRegularExpressionValidator(QRegularExpression("(\\w+;)*\\w+"), this));
 	ui->outputFileExtensions->setValidator(
 	    new QRegularExpressionValidator(QRegularExpression("(\\w+;)*\\w+"), this));
-	const auto bindInt = [this](QLineEdit *edit, void (Settings::*setter)(int)) {
-		connect(edit, &QLineEdit::textChanged, this,
-		        [this, setter](const QString &text) { (editSettings->*setter)(text.toInt()); });
-	};
-	bindInt(ui->defaultFullScore, &Settings::setDefaultFullScore);
-	bindInt(ui->defaultTimeLimit, &Settings::setDefaultTimeLimit);
-	bindInt(ui->defaultMemoryLimit, &Settings::setDefaultMemoryLimit);
-	bindInt(ui->compileTimeLimit, &Settings::setCompileTimeLimit);
-	bindInt(ui->specialJudgeTimeLimit, &Settings::setSpecialJudgeTimeLimit);
-	bindInt(ui->fileSizeLimit, &Settings::setFileSizeLimit);
-	bindInt(ui->rejudgeTimes, &Settings::setRejudgeTimes);
-	bindInt(ui->maxJudgingThreads, &Settings::setMaxJudgingThreads);
+	connect(ui->defaultFullScore, &QLineEdit::textChanged, this,
+	        [this](const QString &text) { editSettings->setDefaultFullScore(text.toInt()); });
+	connect(ui->defaultTimeLimit, &QLineEdit::textChanged, this,
+	        [this](const QString &text) { editSettings->setDefaultTimeLimit(text.toInt()); });
+	connect(ui->defaultMemoryLimit, &QLineEdit::textChanged, this,
+	        [this](const QString &text) { editSettings->setDefaultMemoryLimit(text.toInt()); });
+	connect(ui->compileTimeLimit, &QLineEdit::textChanged, this,
+	        [this](const QString &text) { editSettings->setCompileTimeLimit(text.toInt()); });
+	connect(ui->specialJudgeTimeLimit, &QLineEdit::textChanged, this,
+	        [this](const QString &text) { editSettings->setSpecialJudgeTimeLimit(text.toInt()); });
+	connect(ui->fileSizeLimit, &QLineEdit::textChanged, this,
+	        [this](const QString &text) { editSettings->setFileSizeLimit(text.toInt()); });
+	connect(ui->rejudgeTimes, &QLineEdit::textChanged, this,
+	        [this](const QString &text) { editSettings->setRejudgeTimes(text.toInt()); });
+	connect(ui->maxJudgingThreads, &QLineEdit::textChanged, this,
+	        [this](const QString &text) { editSettings->setMaxJudgingThreads(text.toInt()); });
 	connect(ui->defaultExtraTimeRatio, &QLineEdit::textChanged, this,
 	        [this](const QString &text) { editSettings->setDefaultExtraTimeRatio(text.toDouble()); });
 	connect(ui->inputFileExtensions, &QLineEdit::textChanged, this,
