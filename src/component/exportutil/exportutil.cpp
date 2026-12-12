@@ -187,7 +187,7 @@ auto ExportUtil::getContestantHtmlCode(Contest *contest, Contestant *contestant,
 				htmlCode +=
 				    compact
 				        ? QString("<td>%1").arg(text)
-						: QString("<td class=\"result%2\">%1").arg(text).arg(static_cast<int>(result[j][k]));
+				        : QString("<td class=\"result%2\">%1").arg(text).arg(static_cast<int>(result[j][k]));
 
 				if (! message[j][k].isEmpty()) {
 					htmlCode +=

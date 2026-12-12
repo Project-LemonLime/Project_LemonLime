@@ -318,9 +318,9 @@ void Settings::setTextAndColor(ResultState result, QString &text, QString &frCol
 	    {RunTimeError, QT_TR_NOOP("Run Time Error"), "rgb(0, 0, 0)", "rgb(255, 192, 255)"},
 	    {InvalidSpecialJudge, QT_TR_NOOP("Invalid Special Judge"), "rgb(255, 255, 255)", "rgb(128, 0, 0)"},
 	    {SpecialJudgeTimeLimitExceeded, QT_TR_NOOP("Special Judge Time Limit Exceeded"), "rgb(255, 255, 255)",
-		 "rgb(128, 128, 0)"},
+	     "rgb(128, 128, 0)"},
 	    {SpecialJudgeRunTimeError, QT_TR_NOOP("Special Judge Run Time Error"), "rgb(255, 255, 255)",
-		 "rgb(128, 0, 128)"},
+	     "rgb(128, 0, 128)"},
 	    {Skipped, QT_TR_NOOP("Skipped"), "rgb(192, 192, 192)", "rgb(255, 255, 255)"},
 	    {InteractorError, QT_TR_NOOP("Interactor Error"), "rgb(255, 255, 255)", "rgb(0, 0, 128)"},
 	}};

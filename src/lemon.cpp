@@ -301,7 +301,7 @@ void LemonLime::cleanupButtonClicked() {
 	text += tr("Reading guide are recommended.") + "<br>";
 	QMessageBox::StandardButton res =
 	    QMessageBox::warning(this, tr("Clean up Files"), text,
-		                     QMessageBox::Yes | QMessageBox::No | QMessageBox::Abort, QMessageBox::No);
+	                         QMessageBox::Yes | QMessageBox::No | QMessageBox::Abort, QMessageBox::No);
 
 	if (res == QMessageBox::Yes) {
 		QDir basDir(Settings::sourcePath());

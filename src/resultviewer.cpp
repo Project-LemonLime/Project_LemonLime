@@ -223,7 +223,7 @@ void ResultViewer::refreshColors() {
 			           contestant->getCompileState(task) != CompileSuccessfully) {
 				scoreItem->setBackground(contestant->getCompileState(task) == NoValidSourceFile
 				                             ? colors.getColorNf()
-											 : colors.getColorCe());
+				                             : colors.getColorCe());
 			} else {
 				scoreItem->setBackground(colors.getColorPer(score, tasks[task]->getTotalScore()));
 			}
