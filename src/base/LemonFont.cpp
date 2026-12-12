@@ -27,7 +27,8 @@ namespace Lemon::UiFont {
 	}
 
 	void initialize(QApplication &app) {
-		app.setFont(defaultFont());
+		// Installing the first style sheet reloads the platform fonts for menus and item views.
 		app.setStyleSheet(roleStyleSheet());
+		app.setFont(defaultFont());
 	}
 } // namespace Lemon::UiFont
