@@ -16,10 +16,6 @@ ExtTestCaseModifierDialog::ExtTestCaseModifierDialog(QWidget *parent)
     : QDialog(parent), ui(new Ui::ExtTestCaseModifierDialog) {
 	ui->setupUi(this);
 	setWindowTitle(QString(tr("Advanced Test Case Modifier")));
-	connect(ui->buttonBox->button(QDialogButtonBox::Ok), &QPushButton::clicked, this,
-	        &ExtTestCaseModifierDialog::accept);
-	connect(ui->buttonBox->button(QDialogButtonBox::Cancel), &QPushButton::clicked, this,
-	        &ExtTestCaseModifierDialog::reject);
 }
 
 ExtTestCaseModifierDialog::~ExtTestCaseModifierDialog() { delete ui; }

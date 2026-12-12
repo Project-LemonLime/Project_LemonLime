@@ -35,7 +35,6 @@ JudgingDialog::JudgingDialog(QWidget *parent) : QDialog(parent), ui(new Ui::Judg
 	ui->setupUi(this);
 	ui->progressBar->setValue(0);
 	cursor = QTextCursor(ui->logViewer->document());
-	connect(ui->cancelButton, &QPushButton::clicked, this, &JudgingDialog::stopJudgingSlot);
 }
 
 JudgingDialog::~JudgingDialog() { delete ui; }
@@ -373,6 +372,4 @@ void JudgingDialog::compileError(int progress, int compileState) {
 	ui->progressBar->setValue(ui->progressBar->value() + progress);
 }
 
-void JudgingDialog::stopJudgingSlot() { emit stopJudgingSignal(); }
-
-void JudgingDialog::reject() { stopJudgingSlot(); }
+void JudgingDialog::reject() { emit stopJudgingSignal(); }

@@ -10,12 +10,6 @@
     <height>320</height>
    </rect>
   </property>
-  <property name="minimumSize">
-   <size>
-    <width>450</width>
-    <height>320</height>
-   </size>
-  </property>
   <property name="windowTitle">
    <string>Open an Existing Contest</string>
   </property>
@@ -39,6 +33,9 @@
    <extends>QWidget</extends>
    <header>opencontestwidget.h</header>
    <container>1</container>
+   <slots>
+    <signal>rowDoubleClicked()</signal>
+   </slots>
   </customwidget>
  </customwidgets>
  <resources/>
@@ -48,32 +45,18 @@
    <signal>accepted()</signal>
    <receiver>OpenContestDialog</receiver>
    <slot>accept()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>224</x>
-     <y>294</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>224</x>
-     <y>159</y>
-    </hint>
-   </hints>
   </connection>
   <connection>
    <sender>buttonBox</sender>
    <signal>rejected()</signal>
    <receiver>OpenContestDialog</receiver>
    <slot>reject()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>224</x>
-     <y>294</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>224</x>
-     <y>159</y>
-    </hint>
-   </hints>
+  </connection>
+  <connection>
+   <sender>openContestWidget</sender>
+   <signal>rowDoubleClicked()</signal>
+   <receiver>OpenContestDialog</receiver>
+   <slot>accept()</slot>
   </connection>
  </connections>
 </ui>

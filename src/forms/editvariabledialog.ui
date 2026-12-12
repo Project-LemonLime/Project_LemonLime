@@ -2,30 +2,13 @@
 <ui version="4.0">
  <class>EditVariableDialog</class>
  <widget class="QDialog" name="EditVariableDialog">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>325</width>
-    <height>128</height>
-   </rect>
-  </property>
-  <property name="minimumSize">
-   <size>
-    <width>325</width>
-    <height>128</height>
-   </size>
-  </property>
-  <property name="maximumSize">
-   <size>
-    <width>325</width>
-    <height>128</height>
-   </size>
-  </property>
   <property name="windowTitle">
    <string>Dialog</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="sizeConstraint">
+    <enum>QLayout::SetFixedSize</enum>
+   </property>
    <property name="spacing">
     <number>8</number>
    </property>
@@ -80,32 +63,12 @@
    <signal>accepted()</signal>
    <receiver>EditVariableDialog</receiver>
    <slot>accept()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>248</x>
-     <y>254</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>157</x>
-     <y>274</y>
-    </hint>
-   </hints>
   </connection>
   <connection>
    <sender>buttonBox</sender>
    <signal>rejected()</signal>
    <receiver>EditVariableDialog</receiver>
    <slot>reject()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>316</x>
-     <y>260</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>286</x>
-     <y>274</y>
-    </hint>
-   </hints>
   </connection>
  </connections>
 </ui>

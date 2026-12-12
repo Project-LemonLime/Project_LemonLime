@@ -10,12 +10,6 @@
     <height>437</height>
    </rect>
   </property>
-  <property name="minimumSize">
-   <size>
-    <width>533</width>
-    <height>437</height>
-   </size>
-  </property>
   <property name="windowTitle">
    <string>Options</string>
   </property>
@@ -78,19 +72,15 @@
  <connections>
   <connection>
    <sender>buttonBox</sender>
+   <signal>accepted()</signal>
+   <receiver>OptionsDialog</receiver>
+   <slot>accept()</slot>
+  </connection>
+  <connection>
+   <sender>buttonBox</sender>
    <signal>rejected()</signal>
    <receiver>OptionsDialog</receiver>
    <slot>reject()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>176</x>
-     <y>414</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>176</x>
-     <y>219</y>
-    </hint>
-   </hints>
   </connection>
  </connections>
 </ui>

@@ -19,8 +19,6 @@
 OptionsDialog::OptionsDialog(QWidget *parent) : QDialog(parent), ui(new Ui::OptionsDialog) {
 	ui->setupUi(this);
 	editSettings = new Settings();
-	connect(ui->buttonBox->button(QDialogButtonBox::Ok), &QPushButton::clicked, this,
-	        &OptionsDialog::okayButtonClicked);
 }
 
 OptionsDialog::~OptionsDialog() { delete ui; }
@@ -35,7 +33,7 @@ void OptionsDialog::resetEditSettings(Settings *settings) {
 	ui->tabWidget->setCurrentIndex(0);
 }
 
-void OptionsDialog::okayButtonClicked() {
+void OptionsDialog::accept() {
 	ui->tabWidget->setCurrentIndex(0);
 
 	if (! ui->generalSettings->checkValid())
@@ -46,5 +44,5 @@ void OptionsDialog::okayButtonClicked() {
 	if (! ui->compilerSettings->checkValid())
 		return;
 
-	accept();
+	QDialog::accept();
 }

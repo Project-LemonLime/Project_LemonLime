@@ -2,14 +2,6 @@
 <ui version="4.0">
  <class>TaskEditWidget</class>
  <widget class="QWidget" name="TaskEditWidget">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>664</width>
-    <height>837</height>
-   </rect>
-  </property>
   <property name="windowTitle">
    <string>Form</string>
   </property>
@@ -37,12 +29,6 @@
    </item>
    <item row="10" column="0">
     <widget class="QLabel" name="outputFileNameLabel">
-     <property name="sizePolicy">
-      <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-       <horstretch>0</horstretch>
-       <verstretch>0</verstretch>
-      </sizepolicy>
-     </property>
      <property name="text">
       <string>Output File Name</string>
      </property>
@@ -57,12 +43,6 @@
    </item>
    <item row="5" column="1">
     <widget class="QTableWidget" name="graderFilesTable">
-     <property name="maximumSize">
-      <size>
-       <width>16777215</width>
-       <height>16777215</height>
-      </size>
-     </property>
      <property name="editTriggers">
       <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
      </property>
@@ -119,18 +99,6 @@
    </item>
    <item row="0" column="0">
     <widget class="QLabel" name="problemTitleLabel">
-     <property name="sizePolicy">
-      <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-       <horstretch>0</horstretch>
-       <verstretch>0</verstretch>
-      </sizepolicy>
-     </property>
-     <property name="minimumSize">
-      <size>
-       <width>150</width>
-       <height>0</height>
-      </size>
-     </property>
      <property name="text">
       <string>Problem Title</string>
      </property>
@@ -138,12 +106,6 @@
    </item>
    <item row="1" column="0">
     <widget class="QLabel" name="taskTypeLabel">
-     <property name="sizePolicy">
-      <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-       <horstretch>0</horstretch>
-       <verstretch>0</verstretch>
-      </sizepolicy>
-     </property>
      <property name="text">
       <string>Task Type</string>
      </property>
@@ -225,10 +187,7 @@
    <item row="17" column="1" colspan="2">
     <widget class="QStackedWidget" name="comparisonSetting">
      <property name="sizePolicy">
-      <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-       <horstretch>0</horstretch>
-       <verstretch>0</verstretch>
-      </sizepolicy>
+      <sizepolicy hsizetype="Preferred" vsizetype="Fixed"/>
      </property>
      <property name="currentIndex">
       <number>3</number>
@@ -242,12 +201,6 @@
       <layout class="QHBoxLayout" name="horizontalLayout_3">
        <item>
         <widget class="QLabel" name="argumentsLabel">
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
-           <horstretch>0</horstretch>
-           <verstretch>0</verstretch>
-          </sizepolicy>
-         </property>
          <property name="text">
           <string>Arguments:</string>
          </property>
@@ -259,15 +212,9 @@
       </layout>
      </widget>
      <widget class="QWidget" name="realNumberMode">
-      <layout class="QHBoxLayout" name="horizontalLayout_9">
+      <layout class="QHBoxLayout" name="horizontalLayout_9" stretch="0,0,1">
        <item>
         <widget class="QLabel" name="precisionLabel">
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
-           <horstretch>0</horstretch>
-           <verstretch>0</verstretch>
-          </sizepolicy>
-         </property>
          <property name="text">
           <string>Absolute or Relative error does not exceed 10 ^ (minus</string>
          </property>
@@ -283,31 +230,12 @@
          </property>
         </widget>
        </item>
-       <item>
+       <item alignment="Qt::AlignLeft">
         <widget class="QLabel" name="digitsLabel">
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
-           <horstretch>0</horstretch>
-           <verstretch>0</verstretch>
-          </sizepolicy>
-         </property>
          <property name="text">
           <string>)</string>
          </property>
         </widget>
-       </item>
-       <item>
-        <spacer name="horizontalSpacer_2">
-         <property name="orientation">
-          <enum>Qt::Orientation::Horizontal</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>96</width>
-           <height>20</height>
-          </size>
-         </property>
-        </spacer>
        </item>
       </layout>
      </widget>
@@ -315,12 +243,6 @@
       <layout class="QHBoxLayout" name="horizontalLayout_10">
        <item>
         <widget class="QLabel" name="lemonSpecialJudgeLabel">
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
-           <horstretch>0</horstretch>
-           <verstretch>0</verstretch>
-          </sizepolicy>
-         </property>
          <property name="text">
           <string>Exec File Path:</string>
          </property>
@@ -333,15 +255,9 @@
       </layout>
      </widget>
      <widget class="QWidget" name="testlibSpecialJudgeMode">
-      <layout class="QHBoxLayout" name="horizontalLayout_10">
+      <layout class="QHBoxLayout" name="testlibSpecialJudgeLayout">
        <item>
         <widget class="QLabel" name="testlibSpecialJudgeLabel">
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
-           <horstretch>0</horstretch>
-           <verstretch>0</verstretch>
-          </sizepolicy>
-         </property>
          <property name="text">
           <string>Exec File Path:</string>
          </property>
@@ -357,18 +273,6 @@
    </item>
    <item row="3" column="1">
     <widget class="QTableWidget" name="sourceFilesTable">
-     <property name="sizePolicy">
-      <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
-       <horstretch>0</horstretch>
-       <verstretch>0</verstretch>
-      </sizepolicy>
-     </property>
-     <property name="maximumSize">
-      <size>
-       <width>16777215</width>
-       <height>16777215</height>
-      </size>
-     </property>
      <property name="editTriggers">
       <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
      </property>
@@ -459,12 +363,6 @@
          <property name="enabled">
           <bool>false</bool>
          </property>
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
-           <horstretch>0</horstretch>
-           <verstretch>0</verstretch>
-          </sizepolicy>
-         </property>
          <property name="text">
           <string>Configuration:</string>
          </property>
@@ -486,55 +384,20 @@
    </item>
    <item row="8" column="0">
     <widget class="QLabel" name="answerFileExtensionLabel">
-     <property name="sizePolicy">
-      <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-       <horstretch>0</horstretch>
-       <verstretch>0</verstretch>
-      </sizepolicy>
-     </property>
      <property name="text">
       <string>Answer Extension</string>
      </property>
     </widget>
    </item>
-   <item row="21" column="0">
-    <layout class="QVBoxLayout" name="verticalLayout_3">
-     <item>
-      <widget class="QLabel" name="compilerSettingsLabel">
-       <property name="sizePolicy">
-        <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-         <horstretch>0</horstretch>
-         <verstretch>0</verstretch>
-        </sizepolicy>
-       </property>
-       <property name="text">
-        <string>Compiler Settings</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <spacer name="verticalSpacer">
-       <property name="orientation">
-        <enum>Qt::Orientation::Vertical</enum>
-       </property>
-       <property name="sizeHint" stdset="0">
-        <size>
-         <width>20</width>
-         <height>40</height>
-        </size>
-       </property>
-      </spacer>
-     </item>
-    </layout>
+   <item row="21" column="0" alignment="Qt::AlignTop">
+    <widget class="QLabel" name="compilerSettingsLabel">
+     <property name="text">
+      <string>Compiler Settings</string>
+     </property>
+    </widget>
    </item>
    <item row="16" column="0">
     <widget class="QLabel" name="comparisonModeLabel">
-     <property name="sizePolicy">
-      <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-       <horstretch>0</horstretch>
-       <verstretch>0</verstretch>
-      </sizepolicy>
-     </property>
      <property name="text">
       <string>Comparison Mode</string>
      </property>
@@ -549,12 +412,6 @@
    </item>
    <item row="2" column="0">
     <widget class="QLabel" name="sourceFileNameLabel">
-     <property name="sizePolicy">
-      <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-       <horstretch>0</horstretch>
-       <verstretch>0</verstretch>
-      </sizepolicy>
-     </property>
      <property name="text">
       <string>Source File Name</string>
      </property>
@@ -569,12 +426,6 @@
    </item>
    <item row="9" column="0">
     <widget class="QLabel" name="inputFileNameLabel">
-     <property name="sizePolicy">
-      <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-       <horstretch>0</horstretch>
-       <verstretch>0</verstretch>
-      </sizepolicy>
-     </property>
      <property name="text">
       <string>Input File Name</string>
      </property>
@@ -592,12 +443,6 @@
    </item>
    <item row="8" column="1">
     <widget class="QLineEdit" name="answerFileExtension">
-     <property name="sizePolicy">
-      <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
-       <horstretch>0</horstretch>
-       <verstretch>0</verstretch>
-      </sizepolicy>
-     </property>
      <property name="statusTip">
       <string>Extension of Contestant's Answer File, only in Answer-only task...</string>
      </property>
@@ -751,16 +596,6 @@
    <signal>currentIndexChanged(int)</signal>
    <receiver>comparisonSetting</receiver>
    <slot>setCurrentIndex(int)</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>329</x>
-     <y>202</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>329</x>
-     <y>245</y>
-    </hint>
-   </hints>
   </connection>
  </connections>
 </ui>

@@ -1210,10 +1210,6 @@ Depends: </source>
         <translation>%v / %m ms (%p%)</translation>
     </message>
     <message>
-        <source>Skip</source>
-        <translation>跳過這一題</translation>
-    </message>
-    <message>
         <source>Cancel</source>
         <translation>停止測試</translation>
     </message>
@@ -1620,10 +1616,6 @@ Depends: </source>
         <translation>在 ./data 裡尋找題目，並且自動新增它們…</translation>
     </message>
     <message>
-        <source>&amp;Make Self-testing Folder</source>
-        <translation>建立批處理測試資料夾(&amp;M)</translation>
-    </message>
-    <message>
         <source>&amp;Export Result</source>
         <translation>匯出成績(&amp;E)</translation>
     </message>
@@ -1652,64 +1644,8 @@ Depends: </source>
         <translation>儲存這個比賽…</translation>
     </message>
     <message>
-        <source>Interaction</source>
-        <translation>互動題</translation>
-    </message>
-    <message>
-        <source>How to make Interaction Tasks...</source>
-        <translation>如何新增互動題…</translation>
-    </message>
-    <message>
-        <source>Subtasks</source>
-        <translation>打包的測試點</translation>
-    </message>
-    <message>
-        <source>How to make Subtasks...</source>
-        <translation>如何建立打包的測試點（Subtasks）…</translation>
-    </message>
-    <message>
         <source>Clean up Files</source>
         <translation>整理檔案</translation>
-    </message>
-    <message>
-        <source>What is Cleanup Files...</source>
-        <translation>什麼是整理檔案…</translation>
-    </message>
-    <message>
-        <source>Compile Features</source>
-        <translation>編譯選項</translation>
-    </message>
-    <message>
-        <source>The difference in compiling between Lemon and LemonLime...</source>
-        <translation>LemonLime 編譯檔案的不同…</translation>
-    </message>
-    <message>
-        <source>Skip</source>
-        <translation>跳過這一題</translation>
-    </message>
-    <message>
-        <source>What is Skip...</source>
-        <translation>什麼是“跳過這一題”…</translation>
-    </message>
-    <message>
-        <source>Special Judge</source>
-        <translation>客製化校驗器(SPJ)</translation>
-    </message>
-    <message>
-        <source>How to write Special Judge...</source>
-        <translation>如何寫一個校驗器…</translation>
-    </message>
-    <message>
-        <source>Single &amp;Judge</source>
-        <translation>測試某一題(&amp;J)</translation>
-    </message>
-    <message>
-        <source>Export Result</source>
-        <translation>匯出成績</translation>
-    </message>
-    <message>
-        <source>New features of Exporting Result...</source>
-        <translation>LemonLime 新加的關於匯出檔案的特性…</translation>
     </message>
     <message>
         <source>More</source>
@@ -1750,14 +1686,6 @@ Depends: </source>
     <message>
         <source>&amp;Refresh</source>
         <translation>重新整理(&amp;R)</translation>
-    </message>
-    <message>
-        <source>Communication</source>
-        <translation>通訊題</translation>
-    </message>
-    <message>
-        <source>How to make Communication Tasks...</source>
-        <translation>如何新增通訊題…</translation>
     </message>
     <message>
         <source>Export &amp;Statistics</source>

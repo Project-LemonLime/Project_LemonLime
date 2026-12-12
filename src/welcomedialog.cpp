@@ -20,7 +20,6 @@ WelcomeDialog::WelcomeDialog(QWidget *parent) : QDialog(parent), ui(new Ui::Welc
 	connect(ui->newContestWidget, &NewContestWidget::informationChanged, this,
 	        &WelcomeDialog::informationChanged);
 	connect(ui->tabWidget, &QTabWidget::currentChanged, this, &WelcomeDialog::tabIndexChanged);
-	connect(ui->openContestWidget, &OpenContestWidget::rowDoubleClicked, this, &WelcomeDialog::accept);
 }
 
 WelcomeDialog::~WelcomeDialog() { delete ui; }

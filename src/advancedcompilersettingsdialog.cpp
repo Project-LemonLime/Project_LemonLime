@@ -27,8 +27,6 @@ AdvancedCompilerSettingsDialog::AdvancedCompilerSettingsDialog(QWidget *parent)
 	ui->bytecodeExtension->setValidator(
 	    new QRegularExpressionValidator(QRegularExpression("(\\w+;)*\\w+"), this));
 	ui->configurationSelect->setLineEdit(new QLineEdit(this));
-	connect(ui->buttonBox->button(QDialogButtonBox::Ok), &QPushButton::clicked, this,
-	        &AdvancedCompilerSettingsDialog::okayButtonClicked);
 	connect(ui->typeSelect, qOverload<int>(&QComboBox::currentIndexChanged), this,
 	        &AdvancedCompilerSettingsDialog::compilerTypeChanged);
 	connect(ui->compilerLocation, &QLineEdit::textChanged, this,
@@ -73,6 +71,12 @@ AdvancedCompilerSettingsDialog::AdvancedCompilerSettingsDialog(QWidget *parent)
 
 AdvancedCompilerSettingsDialog::~AdvancedCompilerSettingsDialog() { delete ui; }
 
+QSize AdvancedCompilerSettingsDialog::sizeHint() const {
+	const auto content = ui->settingsContents->sizeHint().expandedTo(ui->settingsContents->minimumSizeHint());
+	const auto preferred = QDialog::sizeHint() - ui->settingsScrollArea->sizeHint() + content;
+	return preferred.expandedTo(QSize(667, ui->sandboxGroup->isHidden() ? 490 : 684));
+}
+
 void AdvancedCompilerSettingsDialog::resetEditCompiler(Compiler *compiler) {
 	configCount = 0;
 	editCompiler->copyFrom(compiler);
@@ -106,7 +110,7 @@ void AdvancedCompilerSettingsDialog::resetEditCompiler(Compiler *compiler) {
 
 auto AdvancedCompilerSettingsDialog::getEditCompiler() const -> Compiler * { return editCompiler; }
 
-void AdvancedCompilerSettingsDialog::okayButtonClicked() {
+void AdvancedCompilerSettingsDialog::accept() {
 	SandboxSettings sandbox;
 	sandbox.enabled = ui->sandboxGroup->isChecked();
 	sandbox.runtime = SandboxSettings::Runtime(ui->sandboxRuntime->currentIndex());
@@ -158,7 +162,7 @@ void AdvancedCompilerSettingsDialog::okayButtonClicked() {
 		}
 	}
 
-	accept();
+	QDialog::accept();
 }
 
 void AdvancedCompilerSettingsDialog::compilerTypeChanged() {

@@ -10,12 +10,6 @@
     <height>555</height>
    </rect>
   </property>
-  <property name="minimumSize">
-   <size>
-    <width>470</width>
-    <height>450</height>
-   </size>
-  </property>
   <property name="windowTitle">
    <string>Add Compilers Wizard</string>
   </property>
@@ -26,6 +20,9 @@
     </property>
     <item>
      <widget class="QLabel" name="stepOneLabel">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Minimum" vsizetype="Minimum"/>
+      </property>
       <property name="role" stdset="0">
        <string notr="true">title</string>
       </property>
@@ -68,30 +65,11 @@
           </item>
           <item>
            <layout class="QHBoxLayout" name="horizontalLayout_2">
-            <item>
-             <spacer name="horizontalSpacer">
-              <property name="orientation">
-               <enum>Qt::Horizontal</enum>
-              </property>
-              <property name="sizeType">
-               <enum>QSizePolicy::Fixed</enum>
-              </property>
-              <property name="sizeHint" stdset="0">
-               <size>
-                <width>20</width>
-                <height>20</height>
-               </size>
-              </property>
-             </spacer>
-            </item>
-            <item>
+            <property name="leftMargin">
+             <number>20</number>
+            </property>
+            <item alignment="Qt::AlignVCenter">
              <widget class="QFrame" name="compilersCollection">
-              <property name="sizePolicy">
-               <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                <horstretch>0</horstretch>
-                <verstretch>0</verstretch>
-               </sizepolicy>
-              </property>
               <layout class="QHBoxLayout" name="horizontalLayout">
                <item>
                 <widget class="QCheckBox" name="gccCheck">
@@ -158,12 +136,6 @@
         <property name="orientation">
          <enum>Qt::Horizontal</enum>
         </property>
-        <property name="sizeHint" stdset="0">
-         <size>
-          <width>40</width>
-          <height>20</height>
-         </size>
-        </property>
        </spacer>
       </item>
      </layout>
@@ -172,12 +144,6 @@
      <spacer name="verticalSpacer">
       <property name="orientation">
        <enum>Qt::Vertical</enum>
-      </property>
-      <property name="sizeHint" stdset="0">
-       <size>
-        <width>20</width>
-        <height>26</height>
-       </size>
       </property>
      </spacer>
     </item>
@@ -190,6 +156,9 @@
     </property>
     <item>
      <widget class="QLabel" name="stepTwoLabel">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Minimum" vsizetype="Minimum"/>
+      </property>
       <property name="role" stdset="0">
        <string notr="true">title</string>
       </property>
@@ -217,20 +186,7 @@
        </widget>
       </item>
       <item row="0" column="1">
-       <widget class="QLineEdit" name="compilerName">
-        <property name="minimumSize">
-         <size>
-          <width>96</width>
-          <height>0</height>
-         </size>
-        </property>
-        <property name="maximumSize">
-         <size>
-          <width>150</width>
-          <height>16777215</height>
-         </size>
-        </property>
-       </widget>
+       <widget class="QLineEdit" name="compilerName"/>
       </item>
       <item row="1" column="0">
        <widget class="QLabel" name="compilerTypeLabel">
@@ -311,20 +267,7 @@
        </widget>
       </item>
       <item row="4" column="1">
-       <widget class="QLineEdit" name="sourceFileExtensions">
-        <property name="minimumSize">
-         <size>
-          <width>96</width>
-          <height>0</height>
-         </size>
-        </property>
-        <property name="maximumSize">
-         <size>
-          <width>81</width>
-          <height>16777215</height>
-         </size>
-        </property>
-       </widget>
+       <widget class="QLineEdit" name="sourceFileExtensions"/>
       </item>
       <item row="5" column="0">
        <widget class="QLabel" name="bytecodeFileExtensionsLabel">
@@ -340,18 +283,6 @@
        <widget class="QLineEdit" name="bytecodeFileExtensions">
         <property name="enabled">
          <bool>false</bool>
-        </property>
-        <property name="minimumSize">
-         <size>
-          <width>96</width>
-          <height>0</height>
-         </size>
-        </property>
-        <property name="maximumSize">
-         <size>
-          <width>81</width>
-          <height>16777215</height>
-         </size>
         </property>
        </widget>
       </item>
@@ -390,12 +321,6 @@
       <property name="orientation">
        <enum>Qt::Vertical</enum>
       </property>
-      <property name="sizeHint" stdset="0">
-       <size>
-        <width>20</width>
-        <height>110</height>
-       </size>
-      </property>
      </spacer>
     </item>
    </layout>
@@ -407,6 +332,9 @@
     </property>
     <item>
      <widget class="QLabel" name="stepTwoLabel_2">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Minimum" vsizetype="Minimum"/>
+      </property>
       <property name="role" stdset="0">
        <string notr="true">title</string>
       </property>
@@ -419,376 +347,315 @@
      </widget>
     </item>
     <item>
-     <layout class="QGridLayout" name="gridLayout">
-      <property name="spacing">
-       <number>9</number>
+     <widget class="QScrollArea" name="builtinCompilersScrollArea">
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>220</height>
+       </size>
       </property>
-      <item row="0" column="0">
-       <widget class="QGroupBox" name="gccGroupBox">
-        <property name="enabled">
-         <bool>false</bool>
+      <property name="frameShape">
+       <enum>QFrame::NoFrame</enum>
+      </property>
+      <property name="widgetResizable">
+       <bool>true</bool>
+      </property>
+      <widget class="QWidget" name="builtinCompilersContent">
+       <layout class="QGridLayout" name="gridLayout" rowstretch="0,0,0,1" columnstretch="1,1">
+        <property name="leftMargin">
+         <number>0</number>
         </property>
-        <property name="sizePolicy">
-         <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
-          <horstretch>1</horstretch>
-          <verstretch>0</verstretch>
-         </sizepolicy>
+        <property name="topMargin">
+         <number>0</number>
         </property>
-        <property name="title">
-         <string notr="true">gcc</string>
+        <property name="rightMargin">
+         <number>0</number>
         </property>
-        <layout class="QVBoxLayout" name="verticalLayout_2">
-         <item>
-          <layout class="QHBoxLayout" name="horizontalLayout_3">
-           <property name="spacing">
-            <number>8</number>
-           </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <property name="spacing">
+         <number>9</number>
+        </property>
+        <item row="0" column="0" alignment="Qt::AlignVCenter">
+         <widget class="QGroupBox" name="gccGroupBox">
+          <property name="enabled">
+           <bool>false</bool>
+          </property>
+          <property name="title">
+           <string notr="true">gcc</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_2">
            <item>
-            <widget class="QLineEdit" name="gccPath"/>
+            <layout class="QHBoxLayout" name="horizontalLayout_3">
+             <property name="spacing">
+              <number>8</number>
+             </property>
+             <item>
+              <widget class="QLineEdit" name="gccPath"/>
+             </item>
+             <item>
+              <widget class="QToolButton" name="gccSelectButton">
+               <property name="text">
+                <string notr="true">...</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
            </item>
            <item>
-            <widget class="QToolButton" name="gccSelectButton">
+            <widget class="QCheckBox" name="gccRecommendedCheck">
              <property name="text">
-              <string notr="true">...</string>
+              <string>Add recommended configurations</string>
+             </property>
+             <property name="checked">
+              <bool>true</bool>
              </property>
             </widget>
            </item>
           </layout>
-         </item>
-         <item>
-          <widget class="QCheckBox" name="gccRecommendedCheck">
-           <property name="text">
-            <string>Add recommended configurations</string>
-           </property>
-           <property name="checked">
-            <bool>true</bool>
-           </property>
-          </widget>
-         </item>
-        </layout>
-       </widget>
-      </item>
-      <item row="0" column="1">
-       <widget class="QGroupBox" name="gppGroupBox">
-        <property name="sizePolicy">
-         <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
-          <horstretch>1</horstretch>
-          <verstretch>0</verstretch>
-         </sizepolicy>
-        </property>
-        <property name="maximumSize">
-         <size>
-          <width>16777215</width>
-          <height>16777215</height>
-         </size>
-        </property>
-        <property name="title">
-         <string notr="true">g++</string>
-        </property>
-        <layout class="QVBoxLayout" name="verticalLayout_7">
-         <item>
-          <layout class="QHBoxLayout" name="horizontalLayout_9">
-           <property name="spacing">
-            <number>8</number>
-           </property>
+         </widget>
+        </item>
+        <item row="0" column="1" alignment="Qt::AlignVCenter">
+         <widget class="QGroupBox" name="gppGroupBox">
+          <property name="title">
+           <string notr="true">g++</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_7">
            <item>
-            <widget class="QLineEdit" name="gppPath"/>
+            <layout class="QHBoxLayout" name="horizontalLayout_9">
+             <property name="spacing">
+              <number>8</number>
+             </property>
+             <item>
+              <widget class="QLineEdit" name="gppPath"/>
+             </item>
+             <item>
+              <widget class="QToolButton" name="gppSelectButton">
+               <property name="text">
+                <string notr="true">...</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
            </item>
            <item>
-            <widget class="QToolButton" name="gppSelectButton">
+            <widget class="QCheckBox" name="gppRecommendedCheck">
              <property name="text">
-              <string notr="true">...</string>
+              <string>Add recommended configurations</string>
+             </property>
+             <property name="checked">
+              <bool>true</bool>
              </property>
             </widget>
            </item>
           </layout>
-         </item>
-         <item>
-          <widget class="QCheckBox" name="gppRecommendedCheck">
-           <property name="text">
-            <string>Add recommended configurations</string>
-           </property>
-           <property name="checked">
-            <bool>true</bool>
-           </property>
-          </widget>
-         </item>
-        </layout>
-       </widget>
-      </item>
-      <item row="1" column="0">
-       <widget class="QGroupBox" name="fpcGroupBox">
-        <property name="enabled">
-         <bool>false</bool>
-        </property>
-        <property name="sizePolicy">
-         <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
-          <horstretch>1</horstretch>
-          <verstretch>0</verstretch>
-         </sizepolicy>
-        </property>
-        <property name="title">
-         <string notr="true">fpc</string>
-        </property>
-        <layout class="QVBoxLayout" name="verticalLayout_8">
-         <item>
-          <layout class="QHBoxLayout" name="horizontalLayout_10">
-           <property name="spacing">
-            <number>8</number>
-           </property>
+         </widget>
+        </item>
+        <item row="1" column="0" alignment="Qt::AlignVCenter">
+         <widget class="QGroupBox" name="fpcGroupBox">
+          <property name="enabled">
+           <bool>false</bool>
+          </property>
+          <property name="title">
+           <string notr="true">fpc</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_8">
            <item>
-            <widget class="QLineEdit" name="fpcPath"/>
+            <layout class="QHBoxLayout" name="horizontalLayout_10">
+             <property name="spacing">
+              <number>8</number>
+             </property>
+             <item>
+              <widget class="QLineEdit" name="fpcPath"/>
+             </item>
+             <item>
+              <widget class="QToolButton" name="fpcSelectButton">
+               <property name="text">
+                <string notr="true">...</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
            </item>
            <item>
-            <widget class="QToolButton" name="fpcSelectButton">
+            <widget class="QCheckBox" name="fpcRecommendedCheck">
              <property name="text">
-              <string notr="true">...</string>
+              <string>Add recommended configurations</string>
+             </property>
+             <property name="checked">
+              <bool>true</bool>
              </property>
             </widget>
            </item>
           </layout>
-         </item>
-         <item>
-          <widget class="QCheckBox" name="fpcRecommendedCheck">
-           <property name="text">
-            <string>Add recommended configurations</string>
-           </property>
-           <property name="checked">
-            <bool>true</bool>
-           </property>
-          </widget>
-         </item>
-        </layout>
-       </widget>
-      </item>
-      <item row="1" column="1">
-       <widget class="QGroupBox" name="fbcGroupBox">
-        <property name="enabled">
-         <bool>false</bool>
-        </property>
-        <property name="sizePolicy">
-         <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
-          <horstretch>1</horstretch>
-          <verstretch>0</verstretch>
-         </sizepolicy>
-        </property>
-        <property name="title">
-         <string notr="true">fbc</string>
-        </property>
-        <layout class="QVBoxLayout" name="verticalLayout_9">
-         <item>
-          <layout class="QHBoxLayout" name="horizontalLayout_11">
-           <property name="spacing">
-            <number>8</number>
-           </property>
+         </widget>
+        </item>
+        <item row="1" column="1" alignment="Qt::AlignVCenter">
+         <widget class="QGroupBox" name="fbcGroupBox">
+          <property name="enabled">
+           <bool>false</bool>
+          </property>
+          <property name="title">
+           <string notr="true">fbc</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_9">
            <item>
-            <widget class="QLineEdit" name="fbcPath"/>
+            <layout class="QHBoxLayout" name="horizontalLayout_11">
+             <property name="spacing">
+              <number>8</number>
+             </property>
+             <item>
+              <widget class="QLineEdit" name="fbcPath"/>
+             </item>
+             <item>
+              <widget class="QToolButton" name="fbcSelectButton">
+               <property name="text">
+                <string notr="true">...</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
            </item>
            <item>
-            <widget class="QToolButton" name="fbcSelectButton">
-             <property name="text">
-              <string notr="true">...</string>
-             </property>
-            </widget>
-           </item>
-          </layout>
-         </item>
-         <item>
-          <spacer name="verticalSpacer_2">
-           <property name="orientation">
-            <enum>Qt::Vertical</enum>
-           </property>
-           <property name="sizeHint" stdset="0">
-            <size>
-             <width>20</width>
-             <height>25</height>
-            </size>
-           </property>
-          </spacer>
-         </item>
-        </layout>
-       </widget>
-      </item>
-      <item row="2" column="0">
-       <widget class="QGroupBox" name="javaGroupBox">
-        <property name="enabled">
-         <bool>false</bool>
-        </property>
-        <property name="sizePolicy">
-         <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
-          <horstretch>1</horstretch>
-          <verstretch>0</verstretch>
-         </sizepolicy>
-        </property>
-        <property name="minimumSize">
-         <size>
-          <width>0</width>
-          <height>0</height>
-         </size>
-        </property>
-        <property name="title">
-         <string notr="true">Java</string>
-        </property>
-        <layout class="QVBoxLayout" name="verticalLayout_10">
-         <item>
-          <layout class="QGridLayout" name="gridLayout_2">
-           <property name="horizontalSpacing">
-            <number>8</number>
-           </property>
-           <item row="0" column="0">
-            <widget class="QLabel" name="label">
-             <property name="text">
-              <string notr="true">javac</string>
-             </property>
-            </widget>
-           </item>
-           <item row="0" column="1">
-            <widget class="QLineEdit" name="javacPath"/>
-           </item>
-           <item row="0" column="2">
-            <widget class="QToolButton" name="javacSelectButton">
-             <property name="text">
-              <string notr="true">...</string>
-             </property>
-            </widget>
-           </item>
-           <item row="1" column="0">
-            <widget class="QLabel" name="label_2">
-             <property name="text">
-              <string notr="true">java</string>
-             </property>
-            </widget>
-           </item>
-           <item row="1" column="1">
-            <widget class="QLineEdit" name="javaPath"/>
-           </item>
-           <item row="1" column="2">
-            <widget class="QToolButton" name="javaSelectButton">
-             <property name="text">
-              <string notr="true">...</string>
-             </property>
-            </widget>
-           </item>
-          </layout>
-         </item>
-         <item>
-          <layout class="QHBoxLayout" name="horizontalLayout_13">
-           <property name="spacing">
-            <number>8</number>
-           </property>
-           <item>
-            <widget class="QLabel" name="javaMemoryLimitLabel">
-             <property name="text">
-              <string>Memory Limit</string>
-             </property>
-            </widget>
-           </item>
-           <item>
-            <widget class="QLineEdit" name="javaMemoryLimit">
-             <property name="minimumSize">
-              <size>
-               <width>50</width>
-               <height>0</height>
-              </size>
-             </property>
-             <property name="maximumSize">
-              <size>
-               <width>50</width>
-               <height>16777215</height>
-              </size>
-             </property>
-             <property name="text">
-              <string notr="true">1024</string>
-             </property>
-            </widget>
-           </item>
-           <item>
-            <widget class="QLabel" name="javaMbLabel">
-             <property name="text">
-              <string>MiB</string>
-             </property>
-            </widget>
-           </item>
-           <item>
-            <spacer name="horizontalSpacer_3">
+            <spacer name="verticalSpacer_2">
              <property name="orientation">
-              <enum>Qt::Horizontal</enum>
-             </property>
-             <property name="sizeHint" stdset="0">
-              <size>
-               <width>40</width>
-               <height>20</height>
-              </size>
+              <enum>Qt::Vertical</enum>
              </property>
             </spacer>
            </item>
           </layout>
-         </item>
-        </layout>
-       </widget>
-      </item>
-      <item row="2" column="1">
-       <widget class="QGroupBox" name="pythonGroupBox">
-        <property name="enabled">
-         <bool>false</bool>
-        </property>
-        <property name="sizePolicy">
-         <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
-          <horstretch>1</horstretch>
-          <verstretch>0</verstretch>
-         </sizepolicy>
-        </property>
-        <property name="title">
-         <string notr="true">Python</string>
-        </property>
-        <layout class="QVBoxLayout" name="verticalLayout_11">
-         <item>
-          <layout class="QHBoxLayout" name="horizontalLayout_14">
-           <property name="spacing">
-            <number>8</number>
-           </property>
+         </widget>
+        </item>
+        <item row="2" column="0" alignment="Qt::AlignVCenter">
+         <widget class="QGroupBox" name="javaGroupBox">
+          <property name="enabled">
+           <bool>false</bool>
+          </property>
+          <property name="title">
+           <string notr="true">Java</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_10">
            <item>
-            <widget class="QLineEdit" name="pythonPath"/>
+            <layout class="QGridLayout" name="gridLayout_2">
+             <property name="horizontalSpacing">
+              <number>8</number>
+             </property>
+             <item row="0" column="0">
+              <widget class="QLabel" name="label">
+               <property name="text">
+                <string notr="true">javac</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QLineEdit" name="javacPath"/>
+             </item>
+             <item row="0" column="2">
+              <widget class="QToolButton" name="javacSelectButton">
+               <property name="text">
+                <string notr="true">...</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="0">
+              <widget class="QLabel" name="label_2">
+               <property name="text">
+                <string notr="true">java</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <widget class="QLineEdit" name="javaPath"/>
+             </item>
+             <item row="1" column="2">
+              <widget class="QToolButton" name="javaSelectButton">
+               <property name="text">
+                <string notr="true">...</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
            </item>
            <item>
-            <widget class="QToolButton" name="pythonSelectButton">
-             <property name="text">
-              <string notr="true">...</string>
+            <layout class="QHBoxLayout" name="horizontalLayout_13" stretch="0,1,0">
+             <property name="spacing">
+              <number>8</number>
              </property>
-            </widget>
+             <item>
+              <widget class="QLabel" name="javaMemoryLimitLabel">
+               <property name="text">
+                <string>Memory Limit</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QSpinBox" name="javaMemoryLimit">
+               <property name="buttonSymbols">
+                <enum>QAbstractSpinBox::NoButtons</enum>
+               </property>
+               <property name="minimum">
+                <number>64</number>
+               </property>
+               <property name="maximum">
+                <number>2048</number>
+               </property>
+               <property name="value">
+                <number>1024</number>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="javaMbLabel">
+               <property name="text">
+                <string>MiB</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
            </item>
           </layout>
-         </item>
-         <item>
-          <spacer name="verticalSpacer_6">
-           <property name="orientation">
-            <enum>Qt::Vertical</enum>
-           </property>
-           <property name="sizeHint" stdset="0">
-            <size>
-             <width>20</width>
-             <height>60</height>
-            </size>
-           </property>
-          </spacer>
-         </item>
-        </layout>
-       </widget>
-      </item>
-     </layout>
-    </item>
-    <item>
-     <spacer name="verticalSpacer_7">
-      <property name="orientation">
-       <enum>Qt::Vertical</enum>
-      </property>
-      <property name="sizeHint" stdset="0">
-       <size>
-        <width>20</width>
-        <height>17</height>
-       </size>
-      </property>
-     </spacer>
+         </widget>
+        </item>
+        <item row="2" column="1" alignment="Qt::AlignVCenter">
+         <widget class="QGroupBox" name="pythonGroupBox">
+          <property name="enabled">
+           <bool>false</bool>
+          </property>
+          <property name="title">
+           <string notr="true">Python</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_11">
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_14">
+             <property name="spacing">
+              <number>8</number>
+             </property>
+             <item>
+              <widget class="QLineEdit" name="pythonPath"/>
+             </item>
+             <item>
+              <widget class="QToolButton" name="pythonSelectButton">
+               <property name="text">
+                <string notr="true">...</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <spacer name="verticalSpacer_6">
+             <property name="orientation">
+              <enum>Qt::Vertical</enum>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
     </item>
    </layout>
   </widget>
@@ -833,112 +700,42 @@
    <signal>toggled(bool)</signal>
    <receiver>compilersCollection</receiver>
    <slot>setVisible(bool)</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>79</x>
-     <y>105</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>134</x>
-     <y>149</y>
-    </hint>
-   </hints>
   </connection>
   <connection>
    <sender>gccCheck</sender>
    <signal>toggled(bool)</signal>
    <receiver>gccGroupBox</receiver>
    <slot>setEnabled(bool)</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>68</x>
-     <y>114</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>116</x>
-     <y>74</y>
-    </hint>
-   </hints>
   </connection>
   <connection>
    <sender>gppCheck</sender>
    <signal>toggled(bool)</signal>
    <receiver>gppGroupBox</receiver>
    <slot>setEnabled(bool)</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>118</x>
-     <y>114</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>339</x>
-     <y>74</y>
-    </hint>
-   </hints>
   </connection>
   <connection>
    <sender>fpcCheck</sender>
    <signal>toggled(bool)</signal>
    <receiver>fpcGroupBox</receiver>
    <slot>setEnabled(bool)</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>167</x>
-     <y>114</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>116</x>
-     <y>164</y>
-    </hint>
-   </hints>
   </connection>
   <connection>
    <sender>fbcCheck</sender>
    <signal>toggled(bool)</signal>
    <receiver>fbcGroupBox</receiver>
    <slot>setEnabled(bool)</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>214</x>
-     <y>114</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>339</x>
-     <y>164</y>
-    </hint>
-   </hints>
   </connection>
   <connection>
    <sender>jdkCheck</sender>
    <signal>toggled(bool)</signal>
    <receiver>javaGroupBox</receiver>
    <slot>setEnabled(bool)</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>262</x>
-     <y>114</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>116</x>
-     <y>268</y>
-    </hint>
-   </hints>
   </connection>
   <connection>
    <sender>pythonCheck</sender>
    <signal>toggled(bool)</signal>
    <receiver>pythonGroupBox</receiver>
    <slot>setEnabled(bool)</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>317</x>
-     <y>114</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>339</x>
-     <y>269</y>
-    </hint>
-   </hints>
   </connection>
  </connections>
 </ui>

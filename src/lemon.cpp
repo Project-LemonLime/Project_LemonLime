@@ -48,6 +48,9 @@ LemonLime::LemonLime(QWidget *parent) : QMainWindow(parent), ui(new Ui::LemonLim
 	ui->setupUi(this);
 	curContest = nullptr;
 	settings = new Settings();
+	auto tabPolicy = ui->tabWidget->sizePolicy();
+	tabPolicy.setRetainSizeWhenHidden(true);
+	ui->tabWidget->setSizePolicy(tabPolicy);
 	ui->tabWidget->setVisible(false);
 	ui->closeAction->setEnabled(false);
 	ui->saveAction->setEnabled(false);
@@ -861,9 +864,6 @@ void LemonLime::addTasksAction() {
 	}
 
 	auto *dialog = new AddTaskDialog(this);
-	dialog->resize(dialog->sizeHint());
-	dialog->setMaximumSize(dialog->sizeHint());
-	dialog->setMinimumSize(dialog->sizeHint());
 
 	for (int i = 0; i < nameList.size(); i++) {
 		dialog->addTask(nameList[i], qMax(100, testCases[i].size()), settings->getDefaultTimeLimit(),

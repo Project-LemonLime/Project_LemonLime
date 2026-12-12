@@ -26,7 +26,6 @@ AddCompilerWizard::AddCompilerWizard(QWidget *parent) : QWizard(parent), ui(new 
 	    new QRegularExpressionValidator(QRegularExpression("(\\w+;)*\\w+"), this));
 	ui->bytecodeFileExtensions->setValidator(
 	    new QRegularExpressionValidator(QRegularExpression("(\\w+;)*\\w+"), this));
-	ui->javaMemoryLimit->setValidator(new QIntValidator(64, 2048, this));
 
 	const auto setIfEmpty = [](QLineEdit *target, const QStringList &candidates) {
 		if (! target->text().isEmpty())
@@ -197,7 +196,7 @@ auto AddCompilerWizard::validateCurrentPage() -> bool {
 			text += tr("[Java Compiler]") + "\n";
 			text += tr("javac Path: ") + ui->javacPath->text() + "\n";
 			text += tr("java Path: ") + ui->javaPath->text() + "\n";
-			text += tr("Memory Limit: %1 MiB").arg(ui->javaMemoryLimit->text()) + "\n";
+			text += tr("Memory Limit: %1 MiB").arg(ui->javaMemoryLimit->value()) + "\n";
 			text += "\n";
 		}
 
@@ -344,7 +343,7 @@ void AddCompilerWizard::accept() {
 			compiler->setTimeLimitRatio(5);
 			compiler->setDisableMemoryLimitCheck(true);
 			compiler->addConfiguration("default", "%s.*",
-			                           QString("-Xmx%1m %s").arg(ui->javaMemoryLimit->text()));
+			                           QString("-Xmx%1m %s").arg(ui->javaMemoryLimit->value()));
 			compilerList.append(compiler);
 		}
 

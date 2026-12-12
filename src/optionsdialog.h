@@ -26,11 +26,9 @@ class OptionsDialog : public QDialog {
 	~OptionsDialog();
 	void resetEditSettings(Settings *);
 	Settings *getEditSettings();
+	void accept() override;
 
   private:
 	Ui::OptionsDialog *ui;
 	Settings *editSettings;
-
-  private slots:
-	void okayButtonClicked();
 };

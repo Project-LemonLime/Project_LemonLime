@@ -25,8 +25,10 @@ class AdvancedCompilerSettingsDialog : public QDialog {
   public:
 	explicit AdvancedCompilerSettingsDialog(QWidget *parent = nullptr);
 	~AdvancedCompilerSettingsDialog();
+	QSize sizeHint() const override;
 	void resetEditCompiler(Compiler *);
 	Compiler *getEditCompiler() const;
+	void accept() override;
 
   private:
 	Ui::AdvancedCompilerSettingsDialog *ui;
@@ -35,7 +37,6 @@ class AdvancedCompilerSettingsDialog : public QDialog {
 	void selectExecutablePath(QLineEdit *, const QString &);
 
   private slots:
-	void okayButtonClicked();
 	void compilerTypeChanged();
 	void configurationIndexChanged();
 	void configurationTextChanged();

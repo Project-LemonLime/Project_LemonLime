@@ -62,6 +62,9 @@
    <extends>QWidget</extends>
    <header>opencontestwidget.h</header>
    <container>1</container>
+   <slots>
+    <signal>rowDoubleClicked()</signal>
+   </slots>
   </customwidget>
  </customwidgets>
  <resources/>
@@ -71,32 +74,18 @@
    <signal>accepted()</signal>
    <receiver>WelcomeDialog</receiver>
    <slot>accept()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>234</x>
-     <y>324</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>234</x>
-     <y>174</y>
-    </hint>
-   </hints>
   </connection>
   <connection>
    <sender>buttonBox</sender>
    <signal>rejected()</signal>
    <receiver>WelcomeDialog</receiver>
    <slot>reject()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>234</x>
-     <y>324</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>234</x>
-     <y>174</y>
-    </hint>
-   </hints>
+  </connection>
+  <connection>
+   <sender>openContestWidget</sender>
+   <signal>rowDoubleClicked()</signal>
+   <receiver>WelcomeDialog</receiver>
+   <slot>accept()</slot>
   </connection>
  </connections>
 </ui>

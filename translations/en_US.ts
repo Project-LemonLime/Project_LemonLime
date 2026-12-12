@@ -1188,10 +1188,6 @@ Depends: </source>
         <translation></translation>
     </message>
     <message>
-        <source>Skip</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>Cancel</source>
         <translation></translation>
     </message>
@@ -1595,10 +1591,6 @@ Depends: </source>
         <translation></translation>
     </message>
     <message>
-        <source>&amp;Make Self-testing Folder</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>&amp;Export Result</source>
         <translation></translation>
     </message>
@@ -1627,63 +1619,7 @@ Depends: </source>
         <translation></translation>
     </message>
     <message>
-        <source>Interaction</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>How to make Interaction Tasks...</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Subtasks</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>How to make Subtasks...</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>Clean up Files</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>What is Cleanup Files...</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Compile Features</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>The difference in compiling between Lemon and LemonLime...</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Skip</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>What is Skip...</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Special Judge</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>How to write Special Judge...</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Single &amp;Judge</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Export Result</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>New features of Exporting Result...</source>
         <translation></translation>
     </message>
     <message>
@@ -1724,14 +1660,6 @@ Depends: </source>
     </message>
     <message>
         <source>&amp;Refresh</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Communication</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>How to make Communication Tasks...</source>
         <translation></translation>
     </message>
     <message>

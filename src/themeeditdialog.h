@@ -23,15 +23,13 @@ class ThemeEditDialog : public QDialog {
 	explicit ThemeEditDialog(QWidget *parent = nullptr);
 	void resetEditTheme(ColorTheme *);
 	ColorTheme *getEditTheme();
+	void accept() override;
 
 	~ThemeEditDialog();
 
   private:
 	Ui::ThemeEditDialog *ui;
 	ColorTheme *editTheme{};
-
-  private slots:
-	void okayButtonClicked();
 };
 
 #endif // THEMEEDITDIALOG_H

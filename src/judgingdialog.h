@@ -29,10 +29,9 @@ class JudgingDialog : public QDialog {
 	void setContest(Contest *);
 	void judge(const QList<std::pair<QString, QVector<int>>> &);
 	void judgeAll();
-	void reject();
+	void reject() override;
 
   private slots:
-	void stopJudgingSlot();
 	void sendNotify(QString, QString);
 
   private:

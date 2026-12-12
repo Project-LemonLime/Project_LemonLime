@@ -2,14 +2,6 @@
 <ui version="4.0">
  <class>OpenContestWidget</class>
  <widget class="QWidget" name="OpenContestWidget">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>500</width>
-    <height>300</height>
-   </rect>
-  </property>
   <property name="windowTitle">
    <string>Form</string>
   </property>
@@ -18,6 +10,12 @@
     <layout class="QVBoxLayout" name="verticalLayout_2">
      <item>
       <widget class="QTableWidget" name="recentContest">
+       <property name="minimumSize">
+        <size>
+         <width>320</width>
+         <height>180</height>
+        </size>
+       </property>
        <property name="layoutDirection">
         <enum>Qt::LeftToRight</enum>
        </property>
@@ -72,12 +70,6 @@
        <attribute name="verticalHeaderVisible">
         <bool>false</bool>
        </attribute>
-       <attribute name="verticalHeaderMinimumSectionSize">
-        <number>25</number>
-       </attribute>
-       <attribute name="verticalHeaderDefaultSectionSize">
-        <number>27</number>
-       </attribute>
        <attribute name="verticalHeaderShowSortIndicator" stdset="0">
         <bool>true</bool>
        </attribute>
@@ -94,28 +86,9 @@
       </widget>
      </item>
      <item>
-      <layout class="QHBoxLayout" name="horizontalLayout_3">
-       <item>
-        <spacer name="horizontalSpacer">
-         <property name="orientation">
-          <enum>Qt::Horizontal</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>40</width>
-           <height>20</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-       <item>
+      <layout class="QHBoxLayout" name="horizontalLayout_3" stretch="1,0">
+       <item alignment="Qt::AlignRight">
         <widget class="QToolButton" name="addButton">
-         <property name="minimumSize">
-          <size>
-           <width>96</width>
-           <height>32</height>
-          </size>
-         </property>
          <property name="text">
           <string>&amp;Add</string>
          </property>
@@ -132,12 +105,6 @@
         <widget class="QToolButton" name="deleteButton">
          <property name="enabled">
           <bool>false</bool>
-         </property>
-         <property name="minimumSize">
-          <size>
-           <width>96</width>
-           <height>32</height>
-          </size>
          </property>
          <property name="text">
           <string>&amp;Hide</string>

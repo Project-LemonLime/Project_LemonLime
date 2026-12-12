@@ -10,12 +10,6 @@
     <height>600</height>
    </rect>
   </property>
-  <property name="minimumSize">
-   <size>
-    <width>725</width>
-    <height>510</height>
-   </size>
-  </property>
   <property name="windowTitle">
    <string>LemonLime</string>
   </property>
@@ -73,21 +67,9 @@
        <attribute name="title">
         <string>Tasks</string>
        </attribute>
-       <layout class="QHBoxLayout" name="horizontalLayout_2">
+       <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="1,3">
         <item>
          <widget class="QGroupBox" name="taskBox">
-          <property name="sizePolicy">
-           <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
-            <horstretch>1</horstretch>
-            <verstretch>0</verstretch>
-           </sizepolicy>
-          </property>
-          <property name="minimumSize">
-           <size>
-            <width>176</width>
-            <height>387</height>
-           </size>
-          </property>
           <property name="title">
            <string>Summary</string>
           </property>
@@ -111,21 +93,8 @@
             </widget>
            </item>
            <item>
-            <layout class="QHBoxLayout" name="horizontalLayout_7">
-             <item>
-              <spacer name="horizontalSpacer_2">
-               <property name="orientation">
-                <enum>Qt::Orientation::Horizontal</enum>
-               </property>
-               <property name="sizeHint" stdset="0">
-                <size>
-                 <width>40</width>
-                 <height>20</height>
-                </size>
-               </property>
-              </spacer>
-             </item>
-             <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_7" stretch="1,0">
+             <item alignment="Qt::AlignRight">
               <widget class="QToolButton" name="moveDownButton">
                <property name="statusTip">
                 <string>Move down this task...</string>
@@ -160,12 +129,6 @@
         </item>
         <item>
          <widget class="QGroupBox" name="editBox">
-          <property name="sizePolicy">
-           <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
-            <horstretch>3</horstretch>
-            <verstretch>0</verstretch>
-           </sizepolicy>
-          </property>
           <property name="title">
            <string>Detail</string>
           </property>
@@ -182,8 +145,24 @@
               <number>2</number>
              </property>
              <widget class="QWidget" name="nullPage"/>
-             <widget class="TaskEditWidget" name="taskEdit"/>
-             <widget class="TestCaseEditWidget" name="testCaseEdit"/>
+             <widget class="QScrollArea" name="taskScrollArea">
+              <property name="frameShape">
+               <enum>QFrame::NoFrame</enum>
+              </property>
+              <property name="widgetResizable">
+               <bool>true</bool>
+              </property>
+              <widget class="TaskEditWidget" name="taskEdit"/>
+             </widget>
+             <widget class="QScrollArea" name="testCaseScrollArea">
+              <property name="frameShape">
+               <enum>QFrame::NoFrame</enum>
+              </property>
+              <property name="widgetResizable">
+               <bool>true</bool>
+              </property>
+              <widget class="TestCaseEditWidget" name="testCaseEdit"/>
+             </widget>
             </widget>
            </item>
           </layout>
@@ -198,6 +177,12 @@
        <layout class="QVBoxLayout" name="verticalLayout">
         <item>
          <widget class="ResultViewer" name="resultViewer">
+          <property name="minimumSize">
+           <size>
+            <width>680</width>
+            <height>360</height>
+           </size>
+          </property>
           <property name="statusTip">
            <string>Contestant List...</string>
           </property>
@@ -237,24 +222,12 @@
           <attribute name="verticalHeaderVisible">
            <bool>false</bool>
           </attribute>
-          <attribute name="verticalHeaderMinimumSectionSize">
-           <number>25</number>
-          </attribute>
-          <attribute name="verticalHeaderDefaultSectionSize">
-           <number>27</number>
-          </attribute>
          </widget>
         </item>
         <item>
-         <layout class="QHBoxLayout" name="horizontalLayout_4">
-          <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_4" stretch="1,0,0,0,0">
+          <item alignment="Qt::AlignLeft">
            <widget class="QPushButton" name="cleanupButton">
-            <property name="minimumSize">
-             <size>
-              <width>120</width>
-              <height>0</height>
-             </size>
-            </property>
             <property name="statusTip">
              <string>Cleanup the files of all contestants...</string>
             </property>
@@ -268,26 +241,7 @@
            </widget>
           </item>
           <item>
-           <spacer name="horizontalSpacer">
-            <property name="orientation">
-             <enum>Qt::Orientation::Horizontal</enum>
-            </property>
-            <property name="sizeHint" stdset="0">
-             <size>
-              <width>468</width>
-              <height>20</height>
-             </size>
-            </property>
-           </spacer>
-          </item>
-          <item>
            <widget class="QPushButton" name="refreshButton">
-            <property name="minimumSize">
-             <size>
-              <width>120</width>
-              <height>0</height>
-             </size>
-            </property>
             <property name="statusTip">
              <string>Refresh the contestant list...</string>
             </property>
@@ -302,18 +256,6 @@
           </item>
           <item>
            <widget class="QPushButton" name="judgeUnjudgedButton">
-            <property name="sizePolicy">
-             <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
-              <horstretch>0</horstretch>
-              <verstretch>0</verstretch>
-             </sizepolicy>
-            </property>
-            <property name="minimumSize">
-             <size>
-              <width>120</width>
-              <height>0</height>
-             </size>
-            </property>
             <property name="statusTip">
              <string>Judge unjudged...</string>
             </property>
@@ -331,12 +273,6 @@
             <property name="enabled">
              <bool>false</bool>
             </property>
-            <property name="minimumSize">
-             <size>
-              <width>120</width>
-              <height>0</height>
-             </size>
-            </property>
             <property name="statusTip">
              <string>Judge selected area...</string>
             </property>
@@ -353,12 +289,6 @@
            <widget class="QPushButton" name="judgeAllButton">
             <property name="enabled">
              <bool>false</bool>
-            </property>
-            <property name="minimumSize">
-             <size>
-              <width>120</width>
-              <height>0</height>
-             </size>
             </property>
             <property name="statusTip">
              <string>Judge all contestants...</string>
@@ -395,14 +325,6 @@
    </layout>
   </widget>
   <widget class="QMenuBar" name="menuBar">
-   <property name="geometry">
-    <rect>
-     <x>0</x>
-     <y>0</y>
-     <width>1183</width>
-     <height>21</height>
-    </rect>
-   </property>
    <widget class="QMenu" name="fileMenu">
     <property name="statusTip">
      <string>Open / Close / Rename contest and etc</string>
@@ -575,11 +497,6 @@
     <string>Close this contest...</string>
    </property>
   </action>
-  <action name="setEnglishAction">
-   <property name="text">
-    <string notr="true">&amp;English</string>
-   </property>
-  </action>
   <action name="addTasksAction">
    <property name="enabled">
     <bool>false</bool>
@@ -593,14 +510,6 @@
    </property>
    <property name="statusTip">
     <string>Find your tasks in ./data and add them automatically...</string>
-   </property>
-  </action>
-  <action name="makeSelfTestAction">
-   <property name="enabled">
-    <bool>false</bool>
-   </property>
-   <property name="text">
-    <string>&amp;Make Self-testing Folder</string>
    </property>
   </action>
   <action name="exportAction">
@@ -655,67 +564,6 @@
    </property>
    <property name="statusTip">
     <string>Save this contest...</string>
-   </property>
-  </action>
-  <action name="actionInteraction">
-   <property name="text">
-    <string>Interaction</string>
-   </property>
-   <property name="statusTip">
-    <string>How to make Interaction Tasks...</string>
-   </property>
-  </action>
-  <action name="actionSubTasks">
-   <property name="text">
-    <string>Subtasks</string>
-   </property>
-   <property name="statusTip">
-    <string>How to make Subtasks...</string>
-   </property>
-  </action>
-  <action name="actionCleanupFiles">
-   <property name="text">
-    <string>Clean up Files</string>
-   </property>
-   <property name="statusTip">
-    <string>What is Cleanup Files...</string>
-   </property>
-  </action>
-  <action name="actionCompileFeatures">
-   <property name="text">
-    <string>Compile Features</string>
-   </property>
-   <property name="statusTip">
-    <string>The difference in compiling between Lemon and LemonLime...</string>
-   </property>
-  </action>
-  <action name="actionSkip">
-   <property name="text">
-    <string>Skip</string>
-   </property>
-   <property name="statusTip">
-    <string>What is Skip...</string>
-   </property>
-  </action>
-  <action name="actionSpecialJudge">
-   <property name="text">
-    <string>Special Judge</string>
-   </property>
-   <property name="statusTip">
-    <string>How to write Special Judge...</string>
-   </property>
-  </action>
-  <action name="actionSingle_Judge">
-   <property name="text">
-    <string>Single &amp;Judge</string>
-   </property>
-  </action>
-  <action name="actionExportResult">
-   <property name="text">
-    <string>Export Result</string>
-   </property>
-   <property name="statusTip">
-    <string>New features of Exporting Result...</string>
    </property>
   </action>
   <action name="actionMore">
@@ -800,14 +648,6 @@
    </property>
    <property name="statusTip">
     <string>Refresh the contestant list...</string>
-   </property>
-  </action>
-  <action name="actionCommunication">
-   <property name="text">
-    <string>Communication</string>
-   </property>
-   <property name="statusTip">
-    <string>How to make Communication Tasks...</string>
    </property>
   </action>
   <action name="actionExportStatistics">

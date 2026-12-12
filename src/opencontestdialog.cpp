@@ -17,7 +17,6 @@ OpenContestDialog::OpenContestDialog(QWidget *parent) : QDialog(parent), ui(new 
 	ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(false);
 	connect(ui->openContestWidget, &OpenContestWidget::selectionChanged, this,
 	        &OpenContestDialog::selectionChanged);
-	connect(ui->openContestWidget, &OpenContestWidget::rowDoubleClicked, this, &OpenContestDialog::accept);
 }
 
 OpenContestDialog::~OpenContestDialog() { delete ui; }

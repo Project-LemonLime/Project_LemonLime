@@ -2,402 +2,304 @@
 <ui version="4.0">
  <class>AdvancedCompilerSettingsDialog</class>
  <widget class="QDialog" name="AdvancedCompilerSettingsDialog">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>667</width>
-    <height>490</height>
-   </rect>
-  </property>
-  <property name="minimumSize">
-   <size>
-    <width>0</width>
-    <height>0</height>
-   </size>
-  </property>
   <property name="windowTitle">
    <string>Compiler Settings</string>
   </property>
+  <property name="styleSheet">
+   <string notr="true">QDoubleSpinBox { min-width: 6em; }
+QPlainTextEdit#sandboxDirectories, QLabel#sandboxExplanation { min-height: 3em; }</string>
+  </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
-    <layout class="QHBoxLayout" name="horizontalLayout">
-     <item>
-      <widget class="QComboBox" name="typeSelect">
-       <property name="minimumSize">
-        <size>
-         <width>211</width>
-         <height>32</height>
-        </size>
-       </property>
-       <property name="maximumSize">
-        <size>
-         <width>16777215</width>
-         <height>32</height>
-        </size>
-       </property>
+    <widget class="QScrollArea" name="settingsScrollArea">
+     <property name="minimumSize">
+      <size>
+       <width>360</width>
+       <height>210</height>
+      </size>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::NoFrame</enum>
+     </property>
+     <property name="widgetResizable">
+      <bool>true</bool>
+     </property>
+     <widget class="QWidget" name="settingsContents">
+      <layout class="QVBoxLayout" name="settingsLayout">
+       <property name="leftMargin"><number>0</number></property>
+       <property name="topMargin"><number>0</number></property>
+       <property name="rightMargin"><number>0</number></property>
+       <property name="bottomMargin"><number>0</number></property>
        <item>
-        <property name="text">
-         <string>Typical (Generate executable file)</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string>Interpretive (Generate byte-code file)</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string>Interpretive (Run source code directly)</string>
-        </property>
-       </item>
-      </widget>
-     </item>
-    </layout>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_6">
-     <item>
-      <widget class="QGroupBox" name="locationGroup">
-       <property name="title">
-        <string>Location</string>
-       </property>
-       <layout class="QVBoxLayout" name="verticalLayout_2">
-        <item>
-         <layout class="QGridLayout" name="gridLayout">
-          <property name="horizontalSpacing">
-           <number>9</number>
-          </property>
-          <item row="0" column="0">
-           <widget class="QLabel" name="compilerLabel">
-            <property name="sizePolicy">
-             <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
-              <horstretch>0</horstretch>
-              <verstretch>0</verstretch>
-             </sizepolicy>
-            </property>
+        <layout class="QHBoxLayout" name="horizontalLayout">
+         <item>
+          <widget class="QComboBox" name="typeSelect">
+           <item>
             <property name="text">
-             <string>Compiler</string>
+             <string>Typical (Generate executable file)</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Interpretive (Generate byte-code file)</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Interpretive (Run source code directly)</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_6">
+         <item>
+          <widget class="QGroupBox" name="locationGroup">
+           <property name="title">
+            <string>Location</string>
+           </property>
+           <layout class="QVBoxLayout" name="verticalLayout_2">
+            <item>
+             <layout class="QGridLayout" name="gridLayout">
+              <property name="horizontalSpacing">
+               <number>9</number>
+              </property>
+              <item row="0" column="0">
+               <widget class="QLabel" name="compilerLabel">
+                <property name="text">
+                 <string>Compiler</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="QLineEdit" name="compilerLocation"/>
+              </item>
+              <item row="0" column="2">
+               <widget class="QToolButton" name="compilerSelectButton">
+                <property name="text">
+                 <string notr="true">...</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="interpreterLabel">
+                <property name="text">
+                 <string>Interpreter</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="QLineEdit" name="interpreterLocation"/>
+              </item>
+              <item row="1" column="2">
+               <widget class="QToolButton" name="interpreterSelectButton">
+                <property name="text">
+                 <string notr="true">...</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_3" stretch="0,1">
+              <property name="spacing">
+               <number>9</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="bytecodeExtensionLabel">
+                <property name="text">
+                 <string>Byte-code File Extensions</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="bytecodeExtension"/>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QGroupBox" name="limitGroup">
+           <property name="title">
+            <string>Time and Memory Limit</string>
+           </property>
+           <layout class="QGridLayout" name="gridLayout_2" columnstretch="1,0">
+            <property name="horizontalSpacing">
+             <number>8</number>
+            </property>
+            <property name="verticalSpacing">
+             <number>6</number>
+            </property>
+            <item row="1" column="1">
+             <widget class="QDoubleSpinBox" name="memoryLimitRatio">
+              <property name="decimals">
+               <number>1</number>
+              </property>
+              <property name="minimum">
+               <double>0.100000000000000</double>
+              </property>
+              <property name="maximum">
+               <double>999.899999999999977</double>
+              </property>
+              <property name="singleStep">
+               <double>0.100000000000000</double>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="0">
+             <widget class="QLabel" name="timeLimitRationLabel">
+              <property name="text">
+               <string>Time Limit Ration</string>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="0">
+             <widget class="QLabel" name="memoryLimitRatioLabel">
+              <property name="text">
+               <string>Memory Limit Ration</string>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="1">
+             <widget class="QDoubleSpinBox" name="timeLimitRatio">
+              <property name="decimals">
+               <number>1</number>
+              </property>
+              <property name="minimum">
+               <double>0.100000000000000</double>
+              </property>
+              <property name="maximum">
+               <double>999.899999999999977</double>
+              </property>
+              <property name="singleStep">
+               <double>0.100000000000000</double>
+              </property>
+             </widget>
+            </item>
+            <item row="2" column="0">
+             <widget class="QCheckBox" name="disableMemoryLimit">
+              <property name="text">
+               <string>Disable Memory Limit</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="argumentsGroup">
+         <property name="title">
+          <string>Arguments</string>
+         </property>
+         <layout class="QGridLayout" name="gridLayout_3">
+          <property name="horizontalSpacing">
+           <number>8</number>
+          </property>
+          <property name="verticalSpacing">
+           <number>6</number>
+          </property>
+          <item row="3" column="0">
+           <widget class="QLabel" name="interpreterArgumentsLabel">
+            <property name="text">
+             <string>Interpreter's Arguments</string>
+            </property>
+           </widget>
+          </item>
+          <item row="5" column="0">
+           <widget class="QCheckBox" name="interpreterAsWatcher">
+            <property name="text">
+             <string>Interpreter As Watcher</string>
             </property>
            </widget>
           </item>
           <item row="0" column="1">
-           <widget class="QLineEdit" name="compilerLocation"/>
+           <widget class="QComboBox" name="configurationSelect"/>
+          </item>
+          <item row="0" column="0">
+           <widget class="QLabel" name="configurationLabel">
+            <property name="text">
+             <string>Configuration</string>
+            </property>
+           </widget>
           </item>
           <item row="0" column="2">
-           <widget class="QToolButton" name="compilerSelectButton">
+           <widget class="QToolButton" name="deleteConfigurationButton">
             <property name="text">
-             <string notr="true">...</string>
+             <string>...</string>
+            </property>
+            <property name="icon">
+             <iconset resource="../../resource.qrc">
+              <normaloff>:/icon/edit-delete.llsvg</normaloff>:/icon/edit-delete.llsvg</iconset>
             </property>
            </widget>
           </item>
           <item row="1" column="0">
-           <widget class="QLabel" name="interpreterLabel">
-            <property name="sizePolicy">
-             <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
-              <horstretch>0</horstretch>
-              <verstretch>0</verstretch>
-             </sizepolicy>
-            </property>
+           <widget class="QLabel" name="compilerArgumentsLabel">
             <property name="text">
-             <string>Interpreter</string>
+             <string>Compiler's Arguments</string>
             </property>
            </widget>
           </item>
-          <item row="1" column="1">
-           <widget class="QLineEdit" name="interpreterLocation"/>
+          <item row="2" column="0" colspan="3">
+           <widget class="QLineEdit" name="compilerArguments"/>
           </item>
-          <item row="1" column="2">
-           <widget class="QToolButton" name="interpreterSelectButton">
-            <property name="text">
-             <string notr="true">...</string>
-            </property>
-           </widget>
+          <item row="4" column="0" colspan="3">
+           <widget class="QLineEdit" name="interpreterArguments"/>
           </item>
          </layout>
-        </item>
-        <item>
-         <layout class="QHBoxLayout" name="horizontalLayout_3">
-          <property name="spacing">
-           <number>9</number>
-          </property>
-          <item>
-           <widget class="QLabel" name="bytecodeExtensionLabel">
-            <property name="sizePolicy">
-             <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
-              <horstretch>0</horstretch>
-              <verstretch>0</verstretch>
-             </sizepolicy>
-            </property>
-            <property name="text">
-             <string>Byte-code File Extensions</string>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <spacer name="horizontalSpacer_5">
-            <property name="orientation">
-             <enum>Qt::Horizontal</enum>
-            </property>
-            <property name="sizeHint" stdset="0">
-             <size>
-              <width>40</width>
-              <height>20</height>
-             </size>
-            </property>
-           </spacer>
-          </item>
-          <item>
-           <widget class="QLineEdit" name="bytecodeExtension">
-            <property name="maximumSize">
-             <size>
-              <width>50</width>
-              <height>16777215</height>
-             </size>
-            </property>
-           </widget>
-          </item>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="sandboxGroup">
+         <property name="title"><string>Experimental Windows sandbox</string></property>
+         <property name="checkable"><bool>true</bool></property>
+         <property name="checked"><bool>false</bool></property>
+         <layout class="QFormLayout" name="sandboxLayout">
+          <item row="0" column="0"><widget class="QLabel" name="sandboxRuntimeLabel"><property name="text"><string>Runtime policy</string></property></widget></item>
+          <item row="0" column="1"><widget class="QComboBox" name="sandboxRuntime">
+           <item><property name="text"><string>Automatic</string></property></item>
+           <item><property name="text"><string>C / C++ and native programs</string></property></item>
+           <item><property name="text"><string>Java</string></property></item>
+           <item><property name="text"><string>Python</string></property></item>
+          </widget></item>
+          <item row="1" column="0"><widget class="QLabel" name="sandboxDirectoriesLabel"><property name="text"><string>Additional read-only directories</string></property></widget></item>
+          <item row="1" column="1"><widget class="QPlainTextEdit" name="sandboxDirectories">
+           <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Ignored"/></property>
+           <property name="placeholderText"><string>Optional; one directory per line</string></property>
+          </widget></item>
+          <item row="2" column="0"><widget class="QLabel" name="sandboxTimeoutLabel"><property name="text"><string>Preparation time limit</string></property></widget></item>
+          <item row="2" column="1"><widget class="QSpinBox" name="sandboxTimeout">
+           <property name="suffix"><string> s</string></property>
+           <property name="minimum"><number>1</number></property>
+           <property name="maximum"><number>120</number></property>
+           <property name="value"><number>15</number></property>
+          </widget></item>
+          <item row="3" column="0" colspan="2"><widget class="QLabel" name="sandboxExplanation">
+           <property name="alignment"><set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set></property>
+           <property name="text"><string>Disabled by default. Temporary runtime permissions are removed after judging. Each run has private files and no network access.</string></property>
+           <property name="wordWrap"><bool>true</bool></property>
+          </widget></item>
          </layout>
-        </item>
-       </layout>
-      </widget>
-     </item>
-     <item>
-      <widget class="QGroupBox" name="limitGroup">
-       <property name="title">
-        <string>Time and Memory Limit</string>
-       </property>
-       <layout class="QGridLayout" name="gridLayout_2">
-        <property name="horizontalSpacing">
-         <number>8</number>
-        </property>
-        <property name="verticalSpacing">
-         <number>6</number>
-        </property>
-        <item row="1" column="2">
-         <widget class="QDoubleSpinBox" name="memoryLimitRatio">
-          <property name="decimals">
-           <number>1</number>
-          </property>
-          <property name="minimum">
-           <double>0.100000000000000</double>
-          </property>
-          <property name="maximum">
-           <double>999.899999999999977</double>
-          </property>
-          <property name="singleStep">
-           <double>0.100000000000000</double>
-          </property>
-         </widget>
-        </item>
-        <item row="0" column="0">
-         <widget class="QLabel" name="timeLimitRationLabel">
-          <property name="text">
-           <string>Time Limit Ration</string>
-          </property>
-         </widget>
-        </item>
-        <item row="1" column="0">
-         <widget class="QLabel" name="memoryLimitRatioLabel">
-          <property name="text">
-           <string>Memory Limit Ration</string>
-          </property>
-         </widget>
-        </item>
-        <item row="0" column="2">
-         <widget class="QDoubleSpinBox" name="timeLimitRatio">
-          <property name="decimals">
-           <number>1</number>
-          </property>
-          <property name="minimum">
-           <double>0.100000000000000</double>
-          </property>
-          <property name="maximum">
-           <double>999.899999999999977</double>
-          </property>
-          <property name="singleStep">
-           <double>0.100000000000000</double>
-          </property>
-         </widget>
-        </item>
-        <item row="2" column="0">
-         <widget class="QCheckBox" name="disableMemoryLimit">
-          <property name="text">
-           <string>Disable Memory Limit</string>
-          </property>
-         </widget>
-        </item>
-        <item row="0" column="1">
-         <spacer name="horizontalSpacer_2">
-          <property name="orientation">
-           <enum>Qt::Horizontal</enum>
-          </property>
-          <property name="sizeHint" stdset="0">
-           <size>
-            <width>57</width>
-            <height>20</height>
-           </size>
-          </property>
-         </spacer>
-        </item>
-        <item row="1" column="1">
-         <spacer name="horizontalSpacer_3">
-          <property name="orientation">
-           <enum>Qt::Horizontal</enum>
-          </property>
-          <property name="sizeHint" stdset="0">
-           <size>
-            <width>57</width>
-            <height>20</height>
-           </size>
-          </property>
-         </spacer>
-        </item>
-       </layout>
-      </widget>
-     </item>
-    </layout>
-   </item>
-   <item>
-    <widget class="QGroupBox" name="argumentsGroup">
-     <property name="title">
-      <string>Arguments</string>
-     </property>
-     <layout class="QGridLayout" name="gridLayout_3">
-      <property name="horizontalSpacing">
-       <number>8</number>
-      </property>
-      <property name="verticalSpacing">
-       <number>6</number>
-      </property>
-      <item row="3" column="0">
-       <widget class="QLabel" name="interpreterArgumentsLabel">
-        <property name="sizePolicy">
-         <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
-          <horstretch>0</horstretch>
-          <verstretch>0</verstretch>
-         </sizepolicy>
-        </property>
-        <property name="text">
-         <string>Interpreter's Arguments</string>
-        </property>
-       </widget>
-      </item>
-      <item row="5" column="0">
-       <widget class="QCheckBox" name="interpreterAsWatcher">
-        <property name="text">
-         <string>Interpreter As Watcher</string>
-        </property>
-       </widget>
-      </item>
-      <item row="0" column="1">
-       <widget class="QComboBox" name="configurationSelect"/>
-      </item>
-      <item row="0" column="0">
-       <widget class="QLabel" name="configurationLabel">
-        <property name="sizePolicy">
-         <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
-          <horstretch>0</horstretch>
-          <verstretch>0</verstretch>
-         </sizepolicy>
-        </property>
-        <property name="text">
-         <string>Configuration</string>
-        </property>
-       </widget>
-      </item>
-      <item row="0" column="2">
-       <widget class="QToolButton" name="deleteConfigurationButton">
-        <property name="minimumSize">
-         <size>
-          <width>27</width>
-          <height>27</height>
-         </size>
-        </property>
-        <property name="text">
-         <string>...</string>
-        </property>
-        <property name="icon">
-         <iconset resource="../../resource.qrc">
-          <normaloff>:/icon/edit-delete.llsvg</normaloff>:/icon/edit-delete.llsvg</iconset>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="0">
-       <widget class="QLabel" name="compilerArgumentsLabel">
-        <property name="sizePolicy">
-         <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
-          <horstretch>0</horstretch>
-          <verstretch>0</verstretch>
-         </sizepolicy>
-        </property>
-        <property name="text">
-         <string>Compiler's Arguments</string>
-        </property>
-       </widget>
-      </item>
-      <item row="2" column="0" colspan="3">
-       <widget class="QLineEdit" name="compilerArguments"/>
-      </item>
-      <item row="4" column="0" colspan="3">
-       <widget class="QLineEdit" name="interpreterArguments"/>
-      </item>
-     </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
     </widget>
    </item>
    <item>
-    <widget class="QGroupBox" name="sandboxGroup">
-     <property name="title"><string>Experimental Windows sandbox</string></property>
-     <property name="checkable"><bool>true</bool></property>
-     <property name="checked"><bool>false</bool></property>
-     <layout class="QFormLayout" name="sandboxLayout">
-      <item row="0" column="0"><widget class="QLabel" name="sandboxRuntimeLabel"><property name="text"><string>Runtime policy</string></property></widget></item>
-      <item row="0" column="1"><widget class="QComboBox" name="sandboxRuntime">
-       <item><property name="text"><string>Automatic</string></property></item>
-       <item><property name="text"><string>C / C++ and native programs</string></property></item>
-       <item><property name="text"><string>Java</string></property></item>
-       <item><property name="text"><string>Python</string></property></item>
-      </widget></item>
-      <item row="1" column="0"><widget class="QLabel" name="sandboxDirectoriesLabel"><property name="text"><string>Additional read-only directories</string></property></widget></item>
-      <item row="1" column="1"><widget class="QPlainTextEdit" name="sandboxDirectories">
-       <property name="maximumSize"><size><width>16777215</width><height>70</height></size></property>
-       <property name="placeholderText"><string>Optional; one directory per line</string></property>
-      </widget></item>
-      <item row="2" column="0"><widget class="QLabel" name="sandboxTimeoutLabel"><property name="text"><string>Preparation time limit</string></property></widget></item>
-      <item row="2" column="1"><widget class="QSpinBox" name="sandboxTimeout">
-       <property name="suffix"><string> s</string></property>
-       <property name="minimum"><number>1</number></property>
-       <property name="maximum"><number>120</number></property>
-       <property name="value"><number>15</number></property>
-      </widget></item>
-      <item row="3" column="0" colspan="2"><widget class="QLabel" name="sandboxExplanation">
-       <property name="text"><string>Disabled by default. Temporary runtime permissions are removed after judging. Each run has private files and no network access.</string></property>
-       <property name="wordWrap"><bool>true</bool></property>
-      </widget></item>
-     </layout>
-    </widget>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_2">
-     <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="1,0">
+     <item alignment="Qt::AlignLeft">
       <widget class="QPushButton" name="environmentVariablesButton">
        <property name="text">
         <string>Environment Variables</string>
        </property>
       </widget>
-     </item>
-     <item>
-      <spacer name="horizontalSpacer_4">
-       <property name="orientation">
-        <enum>Qt::Horizontal</enum>
-       </property>
-       <property name="sizeHint" stdset="0">
-        <size>
-         <width>40</width>
-         <height>20</height>
-        </size>
-       </property>
-      </spacer>
      </item>
      <item>
       <widget class="QDialogButtonBox" name="buttonBox">
@@ -436,19 +338,15 @@
  <connections>
   <connection>
    <sender>buttonBox</sender>
+   <signal>accepted()</signal>
+   <receiver>AdvancedCompilerSettingsDialog</receiver>
+   <slot>accept()</slot>
+  </connection>
+  <connection>
+   <sender>buttonBox</sender>
    <signal>rejected()</signal>
    <receiver>AdvancedCompilerSettingsDialog</receiver>
    <slot>reject()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>316</x>
-     <y>260</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>286</x>
-     <y>274</y>
-    </hint>
-   </hints>
   </connection>
  </connections>
 </ui>
