@@ -44,6 +44,8 @@ class LemonLime : public QMainWindow {
 	void newContest(const QString &, const QString &, const QString &);
 	void saveContest(const QString &);
 	void loadContest(const QString &);
+	void setContestActionsEnabled(bool);
+	void moveTask(int delta);
 	static void getFiles(const QString &, const QStringList &, QMap<QString, QString> &);
 	void addTaskWithScoreScale(const QString &, const QList<std::pair<QString, QString>> &, int, int, int);
 
@@ -54,8 +56,6 @@ class LemonLime : public QMainWindow {
 	void refreshButtonClicked();
 	void cleanupButtonClicked();
 	void tabIndexChanged(int);
-	void moveUpTask();
-	void moveDownTask();
 	void viewerSelectionChanged();
 	void contestantDeleted();
 	void newAction();

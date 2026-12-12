@@ -64,15 +64,4 @@ class ExtTestCaseUpdaterDialog : public QDialog {
 	int defScore, defTimeLimit, defMemoryLimit;
 
 	void chooseFile(const QString &title, const QStringList &extensions, QLineEdit *targetEdit);
-
-  private slots:
-
-	void whenButtonFindInputClicked();
-	void whenButtonFindOutputClicked();
-	void fullScoreChanged(const QString &);
-	void timeLimitChanged(const QString &);
-	void memoryLimitChanged(const QString &);
-	void inputFileChanged(const QString &);
-	void outputFileChanged(const QString &);
-	void dependsChanged(const QString &);
 };

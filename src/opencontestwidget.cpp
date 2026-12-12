@@ -15,6 +15,38 @@
 #include <QByteArrayView>
 #include <QFileDialog>
 #include <QJsonDocument>
+
+namespace {
+	bool readContestTitle(QFile &file, QString &title) {
+		char firstChar = 0;
+		file.peek(&firstChar, 1);
+		// Don't support RFC 7159, but support RFC 4627
+		if (firstChar == '[' || firstChar == '{') {
+			QJsonParseError parseError;
+			const QJsonObject inObj(QJsonDocument::fromJson(file.readAll(), &parseError).object());
+			if (parseError.error != 0)
+				return false;
+			title = inObj["contestTitle"].toString();
+			return true;
+		}
+		QDataStream stream(&file);
+		unsigned checkNumber = 0;
+		stream >> checkNumber;
+		if (checkNumber != unsigned(MagicNumber))
+			return false;
+		quint16 checksum = 0;
+		int len = 0;
+		stream >> checksum >> len;
+		QByteArray raw(len, Qt::Uninitialized);
+		stream.readRawData(raw.data(), len);
+		if (qChecksum(QByteArrayView(raw.constData(), static_cast<uint>(len))) != checksum)
+			return false;
+		QDataStream in(qUncompress(raw));
+		in >> title;
+		return true;
+	}
+} // namespace
+
 OpenContestWidget::OpenContestWidget(QWidget *parent) : QWidget(parent), ui(new Ui::OpenContestWidget) {
 	ui->setupUi(this);
 	connect(ui->recentContest, &QTableWidget::itemSelectionChanged, this,
@@ -44,44 +76,9 @@ void OpenContestWidget::refreshContestList() {
 			continue;
 		}
 		QString title;
-		char firstChar;
-		file.peek(&firstChar, 1);
-		// Don't support RFC 7159, but support RFC 4627
-		if (firstChar == '[' || firstChar == '{') {
-			QJsonParseError parseError;
-			QJsonObject inObj(QJsonDocument::fromJson(file.readAll(), &parseError).object());
-			if (parseError.error != 0) {
-				recentContest.removeAt(i);
-				continue;
-			}
-			title = inObj["contestTitle"].toString();
-		} else {
-			QDataStream _in(&file);
-			unsigned checkNumber = 0;
-			_in >> checkNumber;
-
-			if (checkNumber != unsigned(MagicNumber)) {
-				recentContest.removeAt(i);
-				continue;
-			}
-
-			quint16 checksum = 0;
-			int len = 0;
-			_in >> checksum >> len;
-			char *raw = new char[len];
-			_in.readRawData(raw, len);
-
-			if (qChecksum(QByteArrayView(raw, static_cast<uint>(len))) != checksum) {
-				delete[] raw;
-				recentContest.removeAt(i);
-				continue;
-			}
-
-			QByteArray data(raw, len);
-			delete[] raw;
-			data = qUncompress(data);
-			QDataStream in(data);
-			in >> title;
+		if (! readContestTitle(file, title)) {
+			recentContest.removeAt(i);
+			continue;
 		}
 		ui->recentContest->setRowCount(i + 1);
 		ui->recentContest->setItem(i, 0, new QTableWidgetItem(title));
@@ -109,39 +106,10 @@ void OpenContestWidget::addContest() {
 		return;
 	}
 
-	char firstChar;
-	file.peek(&firstChar, 1);
-	// Don't support RFC 7159, but support RFC 4627
-	if (firstChar == '[' || firstChar == '{') {
-		QJsonParseError parseError;
-		QJsonObject inObj(QJsonDocument::fromJson(file.readAll(), &parseError).object());
-		if (parseError.error != 0) {
-			QMessageBox::warning(this, tr("Error"), tr("Broken contest data file"), QMessageBox::Close);
-			return;
-		}
-	} else {
-		QDataStream in(&file);
-		unsigned checkNumber = 0;
-		in >> checkNumber;
-
-		if (checkNumber != unsigned(MagicNumber)) {
-			QMessageBox::warning(this, tr("Error"), tr("Broken contest data file"), QMessageBox::Close);
-			return;
-		}
-
-		quint16 checksum = 0;
-		int len = 0;
-		in >> checksum >> len;
-		char *raw = new char[len];
-		in.readRawData(raw, len);
-
-		if (qChecksum(QByteArrayView(raw, static_cast<uint>(len))) != checksum) {
-			QMessageBox::warning(this, tr("Error"), tr("Broken contest data file"), QMessageBox::Close);
-			delete[] raw;
-			return;
-		}
-
-		delete[] raw;
+	QString title;
+	if (! readContestTitle(file, title)) {
+		QMessageBox::warning(this, tr("Error"), tr("Broken contest data file"), QMessageBox::Close);
+		return;
 	}
 	recentContest.prepend(fileName);
 	refreshContestList();
@@ -154,13 +122,7 @@ void OpenContestWidget::deleteContest() {
 }
 
 void OpenContestWidget::currentRowChanged() {
-	int index = ui->recentContest->currentRow();
-
-	if (index != -1) {
-		ui->deleteButton->setEnabled(true);
-	} else {
-		ui->deleteButton->setEnabled(false);
-	}
+	ui->deleteButton->setEnabled(ui->recentContest->currentRow() != -1);
 }
 
 auto OpenContestWidget::getRecentContest() const -> const QStringList & { return recentContest; }

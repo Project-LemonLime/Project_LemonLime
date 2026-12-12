@@ -13,6 +13,7 @@
 #include "base/compiler.h"
 #include "base/cputopology.h"
 //
+#include <array>
 #include <cmath>
 //
 #include <QDir>
@@ -298,92 +299,41 @@ void Settings::setCurrentColorThemeIndex(int x) {
 void Settings::setSplashTime(int x) { splashTime = x; }
 
 void Settings::setTextAndColor(ResultState result, QString &text, QString &frColor, QString &bgColor) {
+	struct Style {
+		ResultState state;
+		const char *label;
+		const char *frColor;
+		const char *bgColor;
+	};
+	static constexpr std::array<Style, 15> styles{{
+	    {CorrectAnswer, QT_TR_NOOP("Correct Answer"), "rgb(0, 0, 0)", "rgb(192, 255, 192)"},
+	    {WrongAnswer, QT_TR_NOOP("Wrong Answer"), "rgb(0, 0, 0)", "rgb(255, 192, 192)"},
+	    {PartlyCorrect, QT_TR_NOOP("Partly Correct"), "rgb(0, 0, 0)", "rgb(192, 255, 255)"},
+	    {PresentationError, QT_TR_NOOP("Presentation Error"), "rgb(0, 0, 0)", "rgb(255, 216, 192)"},
+	    {TimeLimitExceeded, QT_TR_NOOP("Time Limit Exceeded"), "rgb(0, 0, 0)", "rgb(255, 255, 192)"},
+	    {MemoryLimitExceeded, QT_TR_NOOP("Memory Limit Exceeded"), "rgb(0, 0, 0)", "rgb(192, 192, 255)"},
+	    {OutputLimitExceeded, QT_TR_NOOP("Output Limit Exceeded"), "rgb(0, 0, 0)", "rgb(216, 192, 255)"},
+	    {CannotStartProgram, QT_TR_NOOP("Cannot Start Program"), "rgb(255, 64, 64)", "rgb(192, 192, 192)"},
+	    {FileError, QT_TR_NOOP("File Error"), "rgb(255, 255, 64)", "rgb(192, 192, 192)"},
+	    {RunTimeError, QT_TR_NOOP("Run Time Error"), "rgb(0, 0, 0)", "rgb(255, 192, 255)"},
+	    {InvalidSpecialJudge, QT_TR_NOOP("Invalid Special Judge"), "rgb(255, 255, 255)", "rgb(128, 0, 0)"},
+	    {SpecialJudgeTimeLimitExceeded, QT_TR_NOOP("Special Judge Time Limit Exceeded"), "rgb(255, 255, 255)",
+		 "rgb(128, 128, 0)"},
+	    {SpecialJudgeRunTimeError, QT_TR_NOOP("Special Judge Run Time Error"), "rgb(255, 255, 255)",
+		 "rgb(128, 0, 128)"},
+	    {Skipped, QT_TR_NOOP("Skipped"), "rgb(192, 192, 192)", "rgb(255, 255, 255)"},
+	    {InteractorError, QT_TR_NOOP("Interactor Error"), "rgb(255, 255, 255)", "rgb(0, 0, 128)"},
+	}};
 	text = "";
 	bgColor = "rgb(255, 255, 255)";
 	frColor = "rgb(0, 0, 0)";
-
-	switch (result) {
-		case CorrectAnswer:
-			text = tr("Correct Answer");
-			bgColor = "rgb(192, 255, 192)";
-			break;
-
-		case WrongAnswer:
-			text = tr("Wrong Answer");
-			bgColor = "rgb(255, 192, 192)";
-			break;
-
-		case PartlyCorrect:
-			text = tr("Partly Correct");
-			bgColor = "rgb(192, 255, 255)";
-			break;
-
-		case PresentationError:
-			text = tr("Presentation Error");
-			bgColor = "rgb(255, 216, 192)";
-			break;
-
-		case TimeLimitExceeded:
-			text = tr("Time Limit Exceeded");
-			bgColor = "rgb(255, 255, 192)";
-			break;
-
-		case MemoryLimitExceeded:
-			text = tr("Memory Limit Exceeded");
-			bgColor = "rgb(192, 192, 255)";
-			break;
-
-		case OutputLimitExceeded:
-			text = tr("Output Limit Exceeded");
-			bgColor = "rgb(216, 192, 255)";
-			break;
-
-		case CannotStartProgram:
-			text = tr("Cannot Start Program");
-			frColor = "rgb(255, 64, 64)";
-			bgColor = "rgb(192, 192, 192)";
-			break;
-
-		case FileError:
-			text = tr("File Error");
-			frColor = "rgb(255, 255, 64)";
-			bgColor = "rgb(192, 192, 192)";
-			break;
-
-		case RunTimeError:
-			text = tr("Run Time Error");
-			bgColor = "rgb(255, 192, 255)";
-			break;
-
-		case InvalidSpecialJudge:
-			text = tr("Invalid Special Judge");
-			frColor = "rgb(255, 255, 255)";
-			bgColor = "rgb(128, 0, 0)";
-			break;
-
-		case SpecialJudgeTimeLimitExceeded:
-			text = tr("Special Judge Time Limit Exceeded");
-			frColor = "rgb(255, 255, 255)";
-			bgColor = "rgb(128, 128, 0)";
-			break;
-
-		case SpecialJudgeRunTimeError:
-			text = tr("Special Judge Run Time Error");
-			frColor = "rgb(255, 255, 255)";
-			bgColor = "rgb(128, 0, 128)";
-			break;
-
-		case Skipped:
-			text = tr("Skipped");
-			frColor = "rgb(192, 192, 192)";
-			bgColor = "rgb(255, 255, 255)";
-			break;
-
-		case InteractorError:
-			text = tr("Interactor Error");
-			frColor = "rgb(255, 255, 255)";
-			bgColor = "rgb(0, 0, 128)";
-			break;
+	for (const auto &entry : styles) {
+		if (entry.state == result) {
+			text = tr(entry.label);
+			frColor = entry.frColor;
+			bgColor = entry.bgColor;
+			return;
+		}
 	}
 }
 
@@ -458,35 +408,20 @@ void Settings::saveSettings() {
 	settings.beginGroup("VisualSettings");
 	settings.setValue("ColorScheme", static_cast<int>(colorScheme));
 	settings.beginWriteArray("ColorThemes");
+	const auto writeColor = [&](const QString &prefix, const auto &color) {
+		settings.setValue(prefix + "H", color.h);
+		settings.setValue(prefix + "S", color.s);
+		settings.setValue(prefix + "L", color.l);
+	};
 	for (int i = 0; i < colorThemeList.size(); i++) {
 		settings.setArrayIndex(i);
 		settings.setValue("ThemeName", colorThemeList[i]->getName());
-		settings.setValue("MxColorH", colorThemeList[i]->getMxColor().h);
-		settings.setValue("MxColorS", colorThemeList[i]->getMxColor().s);
-		settings.setValue("MxColorL", colorThemeList[i]->getMxColor().l);
-		settings.setValue("MiColorH", colorThemeList[i]->getMiColor().h);
-		settings.setValue("MiColorS", colorThemeList[i]->getMiColor().s);
-		settings.setValue("MiColorL", colorThemeList[i]->getMiColor().l);
-		settings.setValue("NfColorH", colorThemeList[i]->getNfColor().h);
-		settings.setValue("NfColorS", colorThemeList[i]->getNfColor().s);
-		settings.setValue("NfColorL", colorThemeList[i]->getNfColor().l);
-		settings.setValue("CeColorH", colorThemeList[i]->getCeColor().h);
-		settings.setValue("CeColorS", colorThemeList[i]->getCeColor().s);
-		settings.setValue("CeColorL", colorThemeList[i]->getCeColor().l);
-		settings.setValue("GrandCompH", colorThemeList[i]->getGrandComp().h);
-		settings.setValue("GrandCompS", colorThemeList[i]->getGrandComp().s);
-		settings.setValue("GrandCompL", colorThemeList[i]->getGrandComp().l);
-		settings.setValue("GrandRateH", colorThemeList[i]->getGrandRate().h);
-		settings.setValue("GrandRateS", colorThemeList[i]->getGrandRate().s);
-		settings.setValue("GrandRateL", colorThemeList[i]->getGrandRate().l);
-		/*
-		settings.setValue("MxColor", QVariant::fromValue(colorThemeList[i]->getMxColor()));
-		settings.setValue("MiColor", QVariant::fromValue(colorThemeList[i]->getMiColor()));
-		settings.setValue("NfColor", QVariant::fromValue(colorThemeList[i]->getNfColor()));
-		settings.setValue("CeColor", QVariant::fromValue(colorThemeList[i]->getCeColor()));
-		settings.setValue("GrandComp", QVariant::fromValue(colorThemeList[i]->getGrandComp()));
-		settings.setValue("GrandRate", QVariant::fromValue(colorThemeList[i]->getGrandRate()));
-		*/
+		writeColor("MxColor", colorThemeList[i]->getMxColor());
+		writeColor("MiColor", colorThemeList[i]->getMiColor());
+		writeColor("NfColor", colorThemeList[i]->getNfColor());
+		writeColor("CeColor", colorThemeList[i]->getCeColor());
+		writeColor("GrandComp", colorThemeList[i]->getGrandComp());
+		writeColor("GrandRate", colorThemeList[i]->getGrandRate());
 	}
 	settings.endArray();
 	settings.setValue("CurrentColorTheme", currentColorTheme);
@@ -576,29 +511,20 @@ void Settings::loadSettings() {
 	setColorScheme(static_cast<Qt::ColorScheme>(settings.value("ColorScheme", 0).toInt()));
 
 	int themesCount = settings.beginReadArray("ColorThemes");
+	const auto readHsl = [&](const QString &prefix) {
+		return hslTuple(settings.value(prefix + "H").toInt(), settings.value(prefix + "S").toDouble(),
+		                settings.value(prefix + "L").toDouble());
+	};
+	const auto readDdd = [&](const QString &prefix) {
+		return dddTuple(settings.value(prefix + "H").toDouble(), settings.value(prefix + "S").toDouble(),
+		                settings.value(prefix + "L").toDouble());
+	};
 	for (int i = 0; i < themesCount; i++) {
 		settings.setArrayIndex(i);
 		auto *colorTheme = new ColorTheme;
 		colorTheme->setName(settings.value("ThemeName").toString());
-		/*
-		colorTheme->setColor(
-		    settings.value("MxColor").value<hslTuple>(), settings.value("MiColor").value<hslTuple>(),
-		    settings.value("NfColor").value<hslTuple>(), settings.value("CeColor").value<hslTuple>(),
-		    settings.value("GrandComp").value<dddTuple>(), settings.value("GrandRate").value<dddTuple>());
-		*/
-		colorTheme->setColor(
-		    hslTuple(settings.value("MxColorH").toInt(), settings.value("MxColorS").toDouble(),
-		             settings.value("MxColorL").toDouble()),
-		    hslTuple(settings.value("MiColorH").toInt(), settings.value("MiColorS").toDouble(),
-		             settings.value("MiColorL").toDouble()),
-		    hslTuple(settings.value("NfColorH").toInt(), settings.value("NfColorS").toDouble(),
-		             settings.value("NfColorL").toDouble()),
-		    hslTuple(settings.value("CeColorH").toInt(), settings.value("CeColorS").toDouble(),
-		             settings.value("CeColorL").toDouble()),
-		    dddTuple(settings.value("GrandCompH").toDouble(), settings.value("GrandCompS").toDouble(),
-		             settings.value("GrandCompL").toDouble()),
-		    dddTuple(settings.value("GrandRateH").toDouble(), settings.value("GrandRateS").toDouble(),
-		             settings.value("GrandRateL").toDouble()));
+		colorTheme->setColor(readHsl("MxColor"), readHsl("MiColor"), readHsl("NfColor"), readHsl("CeColor"),
+		                     readDdd("GrandComp"), readDdd("GrandRate"));
 		addColorTheme(colorTheme);
 	}
 	settings.endArray();

@@ -75,8 +75,8 @@ LemonLime::LemonLime(QWidget *parent) : QMainWindow(parent), ui(new Ui::LemonLim
 	connect(ui->judgeGreyAction, &QAction::triggered, ui->resultViewer, &ResultViewer::judgeGrey);
 	connect(ui->judgeMagentaAction, &QAction::triggered, ui->resultViewer, &ResultViewer::judgeMagenta);
 	connect(ui->tabWidget, &QTabWidget::currentChanged, this, &LemonLime::tabIndexChanged);
-	connect(ui->moveUpButton, &QToolButton::clicked, this, &LemonLime::moveUpTask);
-	connect(ui->moveDownButton, &QToolButton::clicked, this, &LemonLime::moveDownTask);
+	connect(ui->moveUpButton, &QToolButton::clicked, this, [this]() { moveTask(-1); });
+	connect(ui->moveDownButton, &QToolButton::clicked, this, [this]() { moveTask(1); });
 	connect(ui->resultViewer, &ResultViewer::itemSelectionChanged, this, &LemonLime::viewerSelectionChanged);
 	connect(ui->resultViewer, &ResultViewer::contestantDeleted, this, &LemonLime::contestantDeleted);
 	connect(ui->newAction, &QAction::triggered, this, &LemonLime::newAction);
@@ -528,38 +528,18 @@ void LemonLime::tabIndexChanged(int index) {
 	}
 }
 
-void LemonLime::moveUpTask() {
+void LemonLime::moveTask(int delta) {
 	QTreeWidgetItem *curItem = ui->summary->currentItem();
 
 	if (! curItem)
 		return;
 
 	int index = ui->summary->indexOfTopLevelItem(curItem);
-	curContest->swapTask(index - 1, index);
+	curContest->swapTask(index + delta, index);
 	ui->summary->setContest(curContest);
 	ui->resultViewer->refreshViewer();
 	ui->statisticsBrowser->refresh();
-	curItem = ui->summary->topLevelItem(index - 1);
-
-	if (! curItem)
-		curItem = ui->summary->topLevelItem(index);
-
-	if (curItem)
-		ui->summary->setCurrentItem(curItem);
-}
-
-void LemonLime::moveDownTask() {
-	QTreeWidgetItem *curItem = ui->summary->currentItem();
-
-	if (! curItem)
-		return;
-
-	int index = ui->summary->indexOfTopLevelItem(curItem);
-	curContest->swapTask(index + 1, index);
-	ui->summary->setContest(curContest);
-	ui->resultViewer->refreshViewer();
-	ui->statisticsBrowser->refresh();
-	curItem = ui->summary->topLevelItem(index + 1);
+	curItem = ui->summary->topLevelItem(index + delta);
 
 	if (! curItem)
 		curItem = ui->summary->topLevelItem(index);
@@ -569,15 +549,9 @@ void LemonLime::moveDownTask() {
 }
 
 void LemonLime::viewerSelectionChanged() {
-	QList<QTableWidgetSelectionRange> selectionRange = ui->resultViewer->selectedRanges();
-
-	if (! selectionRange.empty()) {
-		ui->judgeButton->setEnabled(true);
-		ui->judgeAction->setEnabled(true);
-	} else {
-		ui->judgeButton->setEnabled(false);
-		ui->judgeAction->setEnabled(false);
-	}
+	const bool hasSelection = ! ui->resultViewer->selectedRanges().empty();
+	ui->judgeButton->setEnabled(hasSelection);
+	ui->judgeAction->setEnabled(hasSelection);
 }
 
 void LemonLime::contestantDeleted() {
@@ -685,15 +659,7 @@ void LemonLime::loadContest(const QString &filePath) {
 	ui->statisticsBrowser->refresh();
 	ui->tabWidget->setVisible(true);
 	resetDataWatcher();
-	ui->closeAction->setEnabled(true);
-	ui->openFolderAction->setEnabled(true);
-	ui->saveAction->setEnabled(true);
-	ui->addTasksAction->setEnabled(true);
-	ui->exportAction->setEnabled(true);
-	ui->actionExportStatistics->setEnabled(true);
-	ui->actionChangeContestName->setEnabled(true);
-	ui->cleanupAction->setEnabled(false);
-	ui->refreshAction->setEnabled(false);
+	setContestActionsEnabled(true);
 	setWindowTitle(tr("LemonLime - %1").arg(curContest->getContestTitle()));
 	ui->tabWidget->setCurrentIndex(0);
 	QApplication::restoreOverrideCursor();
@@ -725,20 +691,24 @@ void LemonLime::newContest(const QString &title, const QString &savingName, cons
 	ui->statisticsBrowser->refresh();
 	ui->tabWidget->setVisible(true);
 	resetDataWatcher();
-	ui->closeAction->setEnabled(true);
-	ui->openFolderAction->setEnabled(true);
-	ui->saveAction->setEnabled(true);
-	ui->addTasksAction->setEnabled(true);
-	ui->exportAction->setEnabled(true);
-	ui->actionExportStatistics->setEnabled(true);
-	ui->actionChangeContestName->setEnabled(true);
-	ui->cleanupAction->setEnabled(false);
-	ui->refreshAction->setEnabled(false);
+	setContestActionsEnabled(true);
 	QStringList recentContest = settings->getRecentContest();
 	recentContest.append(QDir::toNativeSeparators((QDir().absoluteFilePath(curFile))));
 	settings->setRecentContest(recentContest);
 	ui->tabWidget->setCurrentIndex(0);
 	LOG("New Contest -", title);
+}
+
+void LemonLime::setContestActionsEnabled(bool enabled) {
+	ui->closeAction->setEnabled(enabled);
+	ui->openFolderAction->setEnabled(enabled);
+	ui->saveAction->setEnabled(enabled);
+	ui->addTasksAction->setEnabled(enabled);
+	ui->exportAction->setEnabled(enabled);
+	ui->actionExportStatistics->setEnabled(enabled);
+	ui->actionChangeContestName->setEnabled(enabled);
+	ui->cleanupAction->setEnabled(false);
+	ui->refreshAction->setEnabled(false);
 }
 
 void LemonLime::newAction() {
@@ -761,15 +731,7 @@ void LemonLime::closeAction() {
 	curContest = nullptr;
 	ui->tabWidget->setCurrentIndex(0);
 	ui->tabWidget->setVisible(false);
-	ui->closeAction->setEnabled(false);
-	ui->openFolderAction->setEnabled(false);
-	ui->saveAction->setEnabled(false);
-	ui->addTasksAction->setEnabled(false);
-	ui->exportAction->setEnabled(false);
-	ui->actionExportStatistics->setEnabled(false);
-	ui->actionChangeContestName->setEnabled(false);
-	ui->cleanupAction->setEnabled(false);
-	ui->refreshAction->setEnabled(false);
+	setContestActionsEnabled(false);
 	setWindowTitle(tr("LemonLime"));
 }
 

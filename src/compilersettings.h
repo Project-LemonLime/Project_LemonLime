@@ -36,14 +36,12 @@ class CompilerSettings : public QWidget {
 	QAction *deleteCompilerKeyAction;
 	void setCurrentCompiler(Compiler *);
 	void refreshItemState();
+	void moveCompiler(int delta);
 
   private slots:
-	void moveUpCompiler();
-	void moveDownCompiler();
 	void addCompiler();
 	void deleteCompiler();
 	void compilerNameChanged(const QString &);
-	void sourceExtensionsChanged(const QString &);
 	void compilerListCurrentRowChanged();
 	void advancedButtonClicked();
 };

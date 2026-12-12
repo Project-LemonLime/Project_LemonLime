@@ -27,12 +27,15 @@ CompilerSettings::CompilerSettings(QWidget *parent) : QWidget(parent), ui(new Ui
 	deleteCompilerKeyAction->setShortcut(QKeySequence::Delete);
 	deleteCompilerKeyAction->setEnabled(false);
 	ui->compilerList->addAction(deleteCompilerKeyAction);
-	connect(ui->moveUpButton, &QToolButton::clicked, this, &CompilerSettings::moveUpCompiler);
-	connect(ui->moveDownButton, &QToolButton::clicked, this, &CompilerSettings::moveDownCompiler);
+	connect(ui->moveUpButton, &QToolButton::clicked, this, [this]() { moveCompiler(-1); });
+	connect(ui->moveDownButton, &QToolButton::clicked, this, [this]() { moveCompiler(1); });
 	connect(ui->addCompilerButton, &QToolButton::clicked, this, &CompilerSettings::addCompiler);
 	connect(ui->deleteCompilerButton, &QToolButton::clicked, this, &CompilerSettings::deleteCompiler);
 	connect(ui->compilerName, &QLineEdit::textChanged, this, &CompilerSettings::compilerNameChanged);
-	connect(ui->sourceExtensions, &QLineEdit::textChanged, this, &CompilerSettings::sourceExtensionsChanged);
+	connect(ui->sourceExtensions, &QLineEdit::textChanged, this, [this](const QString &text) {
+		if (curCompiler)
+			curCompiler->setSourceExtensions(text);
+	});
 	connect(ui->compilerList, &QListWidget::currentRowChanged, this,
 	        &CompilerSettings::compilerListCurrentRowChanged);
 	connect(ui->advancedButton, &QPushButton::clicked, this, &CompilerSettings::advancedButtonClicked);
@@ -99,30 +102,19 @@ auto CompilerSettings::checkValid() -> bool {
 	return true;
 }
 
-void CompilerSettings::moveUpCompiler() {
+void CompilerSettings::moveCompiler(int delta) {
 	int index = ui->compilerList->currentRow();
+	int target = index + delta;
 	QString curCompilerName = ui->compilerList->currentItem()->text();
-	QString upCompilerName = ui->compilerList->item(index - 1)->text();
-	ui->compilerList->currentItem()->setText(upCompilerName);
-	ui->compilerList->item(index - 1)->setText(curCompilerName);
-	editSettings->swapCompiler(index - 1, index);
-	ui->compilerList->setCurrentRow(index - 1);
-}
-
-void CompilerSettings::moveDownCompiler() {
-	int index = ui->compilerList->currentRow();
-	QString curCompilerName = ui->compilerList->currentItem()->text();
-	QString downCompilerName = ui->compilerList->item(index + 1)->text();
-	ui->compilerList->currentItem()->setText(downCompilerName);
-	ui->compilerList->item(index + 1)->setText(curCompilerName);
-	editSettings->swapCompiler(index + 1, index);
-	ui->compilerList->setCurrentRow(index + 1);
+	ui->compilerList->currentItem()->setText(ui->compilerList->item(target)->text());
+	ui->compilerList->item(target)->setText(curCompilerName);
+	editSettings->swapCompiler(target, index);
+	ui->compilerList->setCurrentRow(target);
 }
 
 void CompilerSettings::addCompiler() {
-	auto *wizard = new AddCompilerWizard(this);
-
-	if (wizard->exec() == QDialog::Accepted) {
+	AddCompilerWizard wizard(this);
+	if (wizard.exec() == QDialog::Accepted) {
 		QList<Compiler *> compilerList = editSettings->getCompilerList();
 		QStringList compilerNames;
 
@@ -130,7 +122,7 @@ void CompilerSettings::addCompiler() {
 			compilerNames.append(i->getCompilerName());
 		}
 
-		compilerList = wizard->getCompilerList();
+		compilerList = wizard.getCompilerList();
 
 		for (auto &i : compilerList) {
 			if (compilerNames.contains(i->getCompilerName())) {
@@ -150,8 +142,6 @@ void CompilerSettings::addCompiler() {
 			refreshItemState();
 		}
 	}
-
-	delete wizard;
 }
 
 void CompilerSettings::deleteCompiler() {
@@ -181,39 +171,19 @@ void CompilerSettings::setCurrentCompiler(Compiler *compiler) {
 }
 
 void CompilerSettings::refreshItemState() {
-	if (ui->compilerList->count() == 0) {
-		ui->moveUpButton->setEnabled(false);
-		ui->moveDownButton->setEnabled(false);
-		ui->addCompilerButton->setEnabled(true);
-		ui->deleteCompilerButton->setEnabled(false);
-		ui->compilerName->setEnabled(false);
-		ui->sourceExtensions->setEnabled(false);
-		ui->compilerNameLabel->setEnabled(false);
-		ui->sourceExtensionsLabel->setEnabled(false);
-		ui->advancedButton->setEnabled(false);
-		deleteCompilerKeyAction->setEnabled(false);
-	} else {
-		if (ui->compilerList->currentRow() > 0) {
-			ui->moveUpButton->setEnabled(true);
-		} else {
-			ui->moveUpButton->setEnabled(false);
-		}
-
-		if (ui->compilerList->currentRow() + 1 < ui->compilerList->count()) {
-			ui->moveDownButton->setEnabled(true);
-		} else {
-			ui->moveDownButton->setEnabled(false);
-		}
-
-		ui->addCompilerButton->setEnabled(true);
-		ui->deleteCompilerButton->setEnabled(true);
-		ui->compilerName->setEnabled(true);
-		ui->sourceExtensions->setEnabled(true);
-		ui->compilerNameLabel->setEnabled(true);
-		ui->sourceExtensionsLabel->setEnabled(true);
-		ui->advancedButton->setEnabled(true);
-		deleteCompilerKeyAction->setEnabled(true);
-	}
+	const int count = ui->compilerList->count();
+	const int row = ui->compilerList->currentRow();
+	const bool hasCompilers = count > 0;
+	ui->moveUpButton->setEnabled(hasCompilers && row > 0);
+	ui->moveDownButton->setEnabled(hasCompilers && row + 1 < count);
+	ui->addCompilerButton->setEnabled(true);
+	ui->deleteCompilerButton->setEnabled(hasCompilers);
+	ui->compilerName->setEnabled(hasCompilers);
+	ui->sourceExtensions->setEnabled(hasCompilers);
+	ui->compilerNameLabel->setEnabled(hasCompilers);
+	ui->sourceExtensionsLabel->setEnabled(hasCompilers);
+	ui->advancedButton->setEnabled(hasCompilers);
+	deleteCompilerKeyAction->setEnabled(hasCompilers);
 }
 
 void CompilerSettings::compilerNameChanged(const QString &text) {
@@ -221,11 +191,6 @@ void CompilerSettings::compilerNameChanged(const QString &text) {
 		curCompiler->setCompilerName(text);
 		ui->compilerList->currentItem()->setText(text);
 	}
-}
-
-void CompilerSettings::sourceExtensionsChanged(const QString &text) {
-	if (curCompiler)
-		curCompiler->setSourceExtensions(text);
 }
 
 void CompilerSettings::compilerListCurrentRowChanged() {
@@ -240,12 +205,8 @@ void CompilerSettings::compilerListCurrentRowChanged() {
 }
 
 void CompilerSettings::advancedButtonClicked() {
-	auto *dialog = new AdvancedCompilerSettingsDialog(this);
-	dialog->resetEditCompiler(curCompiler);
-
-	if (dialog->exec() == QDialog::Accepted) {
-		curCompiler->copyFrom(dialog->getEditCompiler());
-	}
-
-	delete dialog;
+	AdvancedCompilerSettingsDialog dialog(this);
+	dialog.resetEditCompiler(curCompiler);
+	if (dialog.exec() == QDialog::Accepted)
+		curCompiler->copyFrom(dialog.getEditCompiler());
 }

@@ -16,6 +16,19 @@
 #include <QSet>
 #include <QValidator>
 
+namespace {
+	void updateIntField(QLineEdit *edit, int &target, int editMode, int defValue, const QString &text) {
+		if (text.isEmpty()) {
+			if (editMode == MAY_EDIT)
+				target = MAY_EDIT;
+			else
+				edit->setText(QString::number(defValue));
+		} else {
+			target = text.toInt();
+		}
+	}
+} // namespace
+
 ExtTestCaseUpdaterDialog::ExtTestCaseUpdaterDialog(QWidget *parent, Task *nowTask,
                                                    const Settings *nowSettings, int nowCaseNumber,
                                                    int editScore, int editData, int editTime, int editMemory,
@@ -42,16 +55,26 @@ ExtTestCaseUpdaterDialog::ExtTestCaseUpdaterDialog(QWidget *parent, Task *nowTas
 	    new QRegularExpressionValidator(QRegularExpression("[0-9,]+$"), ui->lineEditDepends);
 	ui->lineEditDepends->setValidator(subtaskDependenceValidator);
 
-	connect(ui->lineEditScore, &QLineEdit::textChanged, this, &ExtTestCaseUpdaterDialog::fullScoreChanged);
-	connect(ui->lineEditTime, &QLineEdit::textChanged, this, &ExtTestCaseUpdaterDialog::timeLimitChanged);
-	connect(ui->lineEditMemory, &QLineEdit::textChanged, this, &ExtTestCaseUpdaterDialog::memoryLimitChanged);
-	connect(ui->buttonFindInput, &QPushButton::clicked, this,
-	        &ExtTestCaseUpdaterDialog::whenButtonFindInputClicked);
-	connect(ui->buttonFindOutput, &QPushButton::clicked, this,
-	        &ExtTestCaseUpdaterDialog::whenButtonFindOutputClicked);
-	connect(ui->lineEditInput, &QLineEdit::textChanged, this, &ExtTestCaseUpdaterDialog::inputFileChanged);
-	connect(ui->lineEditOutput, &QLineEdit::textChanged, this, &ExtTestCaseUpdaterDialog::outputFileChanged);
-	connect(ui->lineEditDepends, &QLineEdit::textChanged, this, &ExtTestCaseUpdaterDialog::dependsChanged);
+	connect(ui->lineEditScore, &QLineEdit::textChanged, this, [this](const QString &text) {
+		updateIntField(ui->lineEditScore, score, this->editScore, defScore, text);
+	});
+	connect(ui->lineEditTime, &QLineEdit::textChanged, this, [this](const QString &text) {
+		updateIntField(ui->lineEditTime, timeLimit, this->editTime, defTimeLimit, text);
+	});
+	connect(ui->lineEditMemory, &QLineEdit::textChanged, this, [this](const QString &text) {
+		updateIntField(ui->lineEditMemory, memoryLimit, this->editMemory, defMemoryLimit, text);
+	});
+	connect(ui->buttonFindInput, &QPushButton::clicked, this, [this]() {
+		chooseFile(tr("Input Data"), this->nowSettings->getInputFileExtensions(), ui->lineEditInput);
+	});
+	connect(ui->buttonFindOutput, &QPushButton::clicked, this, [this]() {
+		chooseFile(tr("Output Data"), this->nowSettings->getOutputFileExtensions(), ui->lineEditOutput);
+	});
+	connect(ui->lineEditInput, &QLineEdit::textChanged, this, [this](const QString &text) { input = text; });
+	connect(ui->lineEditOutput, &QLineEdit::textChanged, this,
+	        [this](const QString &text) { output = text; });
+	connect(ui->lineEditDepends, &QLineEdit::textChanged, this,
+	        [this](const QString &text) { depends = text.isEmpty() ? QStringList() : text.split(','); });
 
 	if (editScore == NO_EDIT) {
 		ui->labelScore->hide();
@@ -152,14 +175,6 @@ void ExtTestCaseUpdaterDialog::chooseFile(const QString &title, const QStringLis
 	}
 }
 
-void ExtTestCaseUpdaterDialog::whenButtonFindInputClicked() {
-	chooseFile(tr("Input Data"), nowSettings->getInputFileExtensions(), ui->lineEditInput);
-}
-
-void ExtTestCaseUpdaterDialog::whenButtonFindOutputClicked() {
-	chooseFile(tr("Output Data"), nowSettings->getOutputFileExtensions(), ui->lineEditOutput);
-}
-
 void ExtTestCaseUpdaterDialog::accept() {
 	if (editData != NO_EDIT && input.isEmpty()) {
 		QMessageBox::warning(this, tr("Error"), tr("Input File is Empty!"), QMessageBox::Close);
@@ -177,44 +192,6 @@ void ExtTestCaseUpdaterDialog::accept() {
 	}
 
 	return QDialog::accept();
-}
-
-void ExtTestCaseUpdaterDialog::fullScoreChanged(const QString &text) {
-	if (text.isEmpty()) {
-		if (editScore == MAY_EDIT)
-			score = MAY_EDIT;
-		else
-			ui->lineEditScore->setText(QString::number(defScore));
-	} else
-		score = text.toInt();
-}
-
-void ExtTestCaseUpdaterDialog::timeLimitChanged(const QString &text) {
-	if (text.isEmpty()) {
-		if (editTime == MAY_EDIT)
-			timeLimit = MAY_EDIT;
-		else
-			ui->lineEditTime->setText(QString::number(defTimeLimit));
-	} else
-		timeLimit = text.toInt();
-}
-
-void ExtTestCaseUpdaterDialog::memoryLimitChanged(const QString &text) {
-	if (text.isEmpty()) {
-		if (editMemory == MAY_EDIT)
-			memoryLimit = MAY_EDIT;
-		else
-			ui->lineEditMemory->setText(QString::number(defMemoryLimit));
-	} else
-		memoryLimit = text.toInt();
-}
-
-void ExtTestCaseUpdaterDialog::inputFileChanged(const QString &text) { input = text; }
-
-void ExtTestCaseUpdaterDialog::outputFileChanged(const QString &text) { output = text; }
-
-void ExtTestCaseUpdaterDialog::dependsChanged(const QString &text) {
-	depends = text.isEmpty() ? QStringList() : text.split(',');
 }
 
 auto ExtTestCaseUpdaterDialog::checkDepends() -> int {
