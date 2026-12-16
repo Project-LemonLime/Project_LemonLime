@@ -394,10 +394,15 @@ void StatisticsBrowser::exportStatisticsHtml(QWidget *widget, const QString &fil
 	QFile file(fileName);
 
 	if (! file.open(QFile::WriteOnly)) {
+		const auto text = tr("Cannot open file %1").arg(QFileInfo(file).fileName());
+#if QT_VERSION >= QT_VERSION_CHECK(6, 13, 0)
+		QMessageBox::warning(widget, tr("LemonLime"), text, Qt::PlainText);
+#else
 		QMessageBox box(QMessageBox::Warning, tr("LemonLime"), {}, QMessageBox::Ok, widget);
 		box.setTextFormat(Qt::PlainText);
-		box.setText(tr("Cannot open file %1").arg(QFileInfo(file).fileName()));
+		box.setText(text);
 		box.exec();
+#endif
 		return;
 	}
 

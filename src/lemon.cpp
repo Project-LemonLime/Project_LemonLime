@@ -562,10 +562,16 @@ void LemonLime::saveContest(const QString &fileName) {
 	QFile file(fileName);
 
 	if (! file.open(QFile::WriteOnly)) {
+		const auto text = tr("Cannot open file %1").arg(fileName);
+#if QT_VERSION >= QT_VERSION_CHECK(6, 13, 0)
+		QMessageBox::warning(this, tr("Error"), text, Qt::PlainText,
+		                     QMessageBox::StandardButtons{QMessageBox::Close});
+#else
 		QMessageBox box(QMessageBox::Warning, tr("Error"), {}, QMessageBox::Close, this);
 		box.setTextFormat(Qt::PlainText);
-		box.setText(tr("Cannot open file %1").arg(fileName));
+		box.setText(text);
 		box.exec();
+#endif
 		ui->statusBar->showMessage(tr("Save Failed"), 1000);
 		WARN(fileName, "Save Failed");
 		return;
@@ -588,10 +594,16 @@ void LemonLime::loadContest(const QString &filePath) {
 	QFile file(filePath);
 
 	if (! file.open(QFile::ReadOnly)) {
+		const auto text = tr("Cannot open file %1").arg(QFileInfo(filePath).fileName());
+#if QT_VERSION >= QT_VERSION_CHECK(6, 13, 0)
+		QMessageBox::warning(this, tr("Error"), text, Qt::PlainText,
+		                     QMessageBox::StandardButtons{QMessageBox::Close});
+#else
 		QMessageBox box(QMessageBox::Warning, tr("Error"), {}, QMessageBox::Close, this);
 		box.setTextFormat(Qt::PlainText);
-		box.setText(tr("Cannot open file %1").arg(QFileInfo(filePath).fileName()));
+		box.setText(text);
 		box.exec();
+#endif
 		return;
 	}
 	char firstChar;
@@ -601,20 +613,32 @@ void LemonLime::loadContest(const QString &filePath) {
 		QJsonParseError parseError;
 		QJsonObject inObj(QJsonDocument::fromJson(file.readAll(), &parseError).object());
 		if (parseError.error != 0) {
+			const auto text = tr("File %1 is broken").arg(QFileInfo(filePath).fileName()) + "\n" +
+			                  parseError.errorString() + "at position" + QString("%1").arg(parseError.offset);
+#if QT_VERSION >= QT_VERSION_CHECK(6, 13, 0)
+			QMessageBox::warning(this, tr("Error"), text, Qt::PlainText,
+			                     QMessageBox::StandardButtons{QMessageBox::Close});
+#else
 			QMessageBox box(QMessageBox::Warning, tr("Error"), {}, QMessageBox::Close, this);
 			box.setTextFormat(Qt::PlainText);
-			box.setText(tr("File %1 is broken").arg(QFileInfo(filePath).fileName()) + "\n" +
-			            parseError.errorString() + "at position" + QString("%1").arg(parseError.offset));
+			box.setText(text);
 			box.exec();
+#endif
 			return;
 		}
 		QApplication::setOverrideCursor(Qt::WaitCursor);
 		curContest->setSettings(settings);
 		if (curContest->readFromJson(inObj) == -1) {
+			const auto text = tr("File %1 is broken").arg(QFileInfo(filePath).fileName());
+#if QT_VERSION >= QT_VERSION_CHECK(6, 13, 0)
+			QMessageBox::warning(this, tr("Error"), text, Qt::PlainText,
+			                     QMessageBox::StandardButtons{QMessageBox::Close});
+#else
 			QMessageBox box(QMessageBox::Warning, tr("Error"), {}, QMessageBox::Close, this);
 			box.setTextFormat(Qt::PlainText);
-			box.setText(tr("File %1 is broken").arg(QFileInfo(filePath).fileName()));
+			box.setText(text);
 			box.exec();
+#endif
 			QApplication::restoreOverrideCursor();
 			return;
 		}
@@ -624,10 +648,16 @@ void LemonLime::loadContest(const QString &filePath) {
 		_in >> checkNumber;
 
 		if (checkNumber != unsigned(MagicNumber)) {
+			const auto text = tr("File %1 is broken").arg(QFileInfo(filePath).fileName());
+#if QT_VERSION >= QT_VERSION_CHECK(6, 13, 0)
+			QMessageBox::warning(this, tr("Error"), text, Qt::PlainText,
+			                     QMessageBox::StandardButtons{QMessageBox::Close});
+#else
 			QMessageBox box(QMessageBox::Warning, tr("Error"), {}, QMessageBox::Close, this);
 			box.setTextFormat(Qt::PlainText);
-			box.setText(tr("File %1 is broken").arg(QFileInfo(filePath).fileName()));
+			box.setText(text);
 			box.exec();
+#endif
 			return;
 		}
 
@@ -638,10 +668,16 @@ void LemonLime::loadContest(const QString &filePath) {
 		_in.readRawData(raw, len);
 
 		if (qChecksum(QByteArrayView(raw, static_cast<uint>(len))) != checksum) {
+			const auto text = tr("File %1 is broken").arg(QFileInfo(filePath).fileName());
+#if QT_VERSION >= QT_VERSION_CHECK(6, 13, 0)
+			QMessageBox::warning(this, tr("Error"), text, Qt::PlainText,
+			                     QMessageBox::StandardButtons{QMessageBox::Close});
+#else
 			QMessageBox box(QMessageBox::Warning, tr("Error"), {}, QMessageBox::Close, this);
 			box.setTextFormat(Qt::PlainText);
-			box.setText(tr("File %1 is broken").arg(QFileInfo(filePath).fileName()));
+			box.setText(text);
 			box.exec();
+#endif
 			delete[] raw;
 			return;
 		}
@@ -927,6 +963,9 @@ void LemonLime::aboutLemon() {
 	           "license") +
 	        "<br>";
 
+#if QT_VERSION >= QT_VERSION_CHECK(6, 13, 0)
+	QMessageBox::about(this, tr("About LemonLime"), text, Qt::RichText);
+#else
 	if (! aboutBox) {
 		aboutBox = new QMessageBox(this);
 		aboutBox->setTextFormat(Qt::RichText);
@@ -941,6 +980,7 @@ void LemonLime::aboutLemon() {
 	aboutBox->show();
 	aboutBox->raise();
 	aboutBox->activateWindow();
+#endif
 }
 
 void LemonLime::actionManual() {

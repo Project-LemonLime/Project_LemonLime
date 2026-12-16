@@ -37,7 +37,9 @@ class LemonLime : public QMainWindow {
 	Ui::LemonLime *ui;
 	Contest *curContest;
 	Settings *settings;
+#if QT_VERSION < QT_VERSION_CHECK(6, 13, 0)
 	QMessageBox *aboutBox = nullptr;
+#endif
 	QFileSystemWatcher *dataDirWatcher;
 	QString curFile;
 	QTimer autoSaveTimer;
