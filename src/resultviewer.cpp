@@ -297,12 +297,13 @@ void ResultViewer::judgeUnjudged() {
 
 void ResultViewer::judgeGrey() {
 	const QList<Contestant *> contestantList = curContest->getContestantList();
-	const int taskSize = curContest->getTaskList().size();
+	const auto &taskList = curContest->getTaskList();
 	QList<std::pair<QString, QVector<int>>> judgeList;
 	for (Contestant *contestant : contestantList) {
 		QVector<int> tasks;
-		for (int j = 0; j < taskSize; j++) {
-			if (contestant->getCompileState(j) == NoValidSourceFile)
+		for (int j = 0; j < taskList.size(); j++) {
+			if (taskList[j]->getTaskType() != Task::AnswersOnly &&
+			    contestant->getCompileState(j) == NoValidSourceFile)
 				tasks.push_back(j);
 		}
 		if (! tasks.isEmpty())
