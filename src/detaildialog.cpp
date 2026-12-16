@@ -40,30 +40,21 @@ void DetailDialog::refreshViewer(Contest *_contest, Contestant *_contestant) {
 	htmlCode += "</head><body>";
 	QList<Task *> taskList = contest->getTaskList();
 
-	for (int i = 0; i < taskList.size(); i++) {
-		htmlCode += "<p><span style=\"font-weight:bold; font-size:large;\">";
-		htmlCode +=
-		    QString(R"(%1 %2 (%5 / %6) <a href="Rejudge %3" style="text-decoration: none">(%4)</span>)")
-		        .arg(tr("Task"))
-		        .arg(taskList[i]->getProblemTitle())
-		        .arg(i)
-		        .arg(tr("Rejudge"))
-		        .arg(contestant->getTaskScore(i))
-		        .arg(taskList[i]->getTotalScore());
-	}
+	const auto taskHeading = [&](int i) {
+		return QString(R"(<p><span style="font-weight:bold; font-size:large;">%1 %2 (%3 / %4) )"
+		               R"(<a href="Rejudge %5" style="text-decoration: none">(%6)</a></span>)")
+		    .arg(tr("Task"), taskList[i]->getProblemTitle().toHtmlEscaped(),
+		         QString::number(contestant->getTaskScore(i)), QString::number(taskList[i]->getTotalScore()),
+		         QString::number(i), tr("Rejudge"));
+	};
+
+	for (int i = 0; i < taskList.size(); i++)
+		htmlCode += taskHeading(i) + "</p>";
 
 	htmlCode += "<HR>";
 
 	for (int i = 0; i < taskList.size(); i++) {
-		htmlCode += "<p><span style=\"font-weight:bold; font-size:large;\">";
-		htmlCode +=
-		    QString(R"(%1 %2 (%5 / %6) <a href="Rejudge %3" style="text-decoration: none">(%4)</span><br>)")
-		        .arg(tr("Task"))
-		        .arg(taskList[i]->getProblemTitle())
-		        .arg(i)
-		        .arg(tr("Rejudge"))
-		        .arg(contestant->getTaskScore(i))
-		        .arg(taskList[i]->getTotalScore());
+		htmlCode += taskHeading(i) + "<br>";
 
 		if (! contestant->getCheckJudged(i)) {
 			htmlCode += QString("&nbsp;&nbsp;%1</p>").arg(tr("Not judged"));
@@ -86,9 +77,9 @@ void DetailDialog::refreshViewer(Contest *_contest, Contestant *_contestant) {
 						break;
 
 					case CompileTimeLimitExceeded:
-						htmlCode += QString("&nbsp;&nbsp;%1%2<br>")
-						                .arg(tr("Source file: "))
-						                .arg(contestant->getSourceFile(i));
+						htmlCode +=
+						    QString("&nbsp;&nbsp;%1%2<br>")
+						        .arg(tr("Source file: "), contestant->getSourceFile(i).toHtmlEscaped());
 						htmlCode += QString("&nbsp;&nbsp;%1</p>").arg(tr("Compile time limit exceeded"));
 						break;
 
@@ -97,14 +88,15 @@ void DetailDialog::refreshViewer(Contest *_contest, Contestant *_contestant) {
 						break;
 
 					case CompileError:
-						htmlCode += QString("&nbsp;&nbsp;%1%2<br>")
-						                .arg(tr("Source file: "))
-						                .arg(contestant->getSourceFile(i));
+						htmlCode +=
+						    QString("&nbsp;&nbsp;%1%2<br>")
+						        .arg(tr("Source file: "), contestant->getSourceFile(i).toHtmlEscaped());
 						htmlCode += QString("&nbsp;&nbsp;%1").arg(tr("Compile error"));
 
 						if (! contestant->getCompileMessage(i).isEmpty())
 							htmlCode +=
-							    QString(R"(<a href="CompileMessage %1" style="text-decoration: none"> (...))")
+							    QString(
+							        R"(<a href="CompileMessage %1" style="text-decoration: none"> (...)</a>)")
 							        .arg(i);
 
 						htmlCode += "</p>";
@@ -117,8 +109,8 @@ void DetailDialog::refreshViewer(Contest *_contest, Contestant *_contestant) {
 				continue;
 			}
 
-			htmlCode +=
-			    QString("&nbsp;&nbsp;%1%2").arg(tr("Source file: ")).arg(contestant->getSourceFile(i));
+			htmlCode += QString("&nbsp;&nbsp;%1%2")
+			                .arg(tr("Source file: "), contestant->getSourceFile(i).toHtmlEscaped());
 		}
 
 		htmlCode += R"(<table width="100%" cellpadding="1" border="1"><tr>)";
@@ -158,7 +150,7 @@ void DetailDialog::refreshViewer(Contest *_contest, Contestant *_contestant) {
 				}
 
 				htmlCode += QString(R"(<td nowrap="nowrap" align="center" valign="middle">%1</td>)")
-				                .arg(inputFiles[j][k]);
+				                .arg(inputFiles[j][k].toHtmlEscaped());
 				QString text;
 				QString bgColor = "rgb(255, 255, 255)";
 				QString frColor = "rgb(0, 0, 0)";
@@ -273,17 +265,17 @@ void DetailDialog::anchorClicked(const QUrl &url) {
 	}
 
 	if (list[0] == "CompileMessage") {
-		QMessageBox(QMessageBox::NoIcon, tr("Compile Message"),
-		            QString("<code>%1</code>").arg(contestant->getCompileMessage(list[1].toInt())),
-		            QMessageBox::Close, this)
-		    .exec();
+		QMessageBox box(QMessageBox::NoIcon, tr("Compile Message"), {}, QMessageBox::Close, this);
+		box.setTextFormat(Qt::PlainText);
+		box.setText(contestant->getCompileMessage(list[1].toInt()));
+		box.exec();
 	}
 
 	if (list[0] == "Message") {
-		QList<QStringList> message = contestant->getMessage(list[1].toInt());
-		QMessageBox(QMessageBox::NoIcon, tr("Message"),
-		            QString("<code>%1<br></code>").arg(message[list[2].toInt()][list[3].toInt()]),
-		            QMessageBox::Close, this)
-		    .exec();
+		const auto &message = contestant->getMessage(list[1].toInt());
+		QMessageBox box(QMessageBox::NoIcon, tr("Message"), {}, QMessageBox::Close, this);
+		box.setTextFormat(Qt::PlainText);
+		box.setText(message[list[2].toInt()][list[3].toInt()]);
+		box.exec();
 	}
 }

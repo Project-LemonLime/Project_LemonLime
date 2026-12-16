@@ -299,12 +299,9 @@ void copyPath(const QString &fromPath, const QString &toPath) {
 }
 
 void LemonLime::cleanupButtonClicked() {
-	QString text;
-	text += tr("Are you sure to Clean up Files?") + "<br>";
-	text += tr("Reading guide are recommended.") + "<br>";
-	QMessageBox::StandardButton res =
-	    QMessageBox::warning(this, tr("Clean up Files"), text,
-	                         QMessageBox::Yes | QMessageBox::No | QMessageBox::Abort, QMessageBox::No);
+	const auto text = tr("Are you sure to Clean up Files?") + '\n' + tr("Reading guide are recommended.");
+	const auto buttons = QMessageBox::Yes | QMessageBox::No | QMessageBox::Abort;
+	const auto res = QMessageBox::warning(this, tr("Clean up Files"), text, buttons, QMessageBox::No);
 
 	if (res == QMessageBox::Yes) {
 		QDir basDir(Settings::sourcePath());
@@ -319,9 +316,8 @@ void LemonLime::cleanupButtonClicked() {
 			backupNum++;
 
 		backupFolder = backupFolder.arg(backupNum);
-		text = tr("Making backup files to dir <br> `%1'?").arg(backupFolder) + "<br>";
-		QMessageBox::StandardButton doBackup = QMessageBox::information(
-		    this, tr("Clean up Files"), text, QMessageBox::Yes | QMessageBox::No | QMessageBox::Abort,
+		const auto doBackup = QMessageBox::information(
+		    this, tr("Clean up Files"), tr("Making backup files to dir\n`%1'?").arg(backupFolder), buttons,
 		    QMessageBox::Yes);
 
 		if (doBackup == QMessageBox::Abort) {
@@ -496,8 +492,7 @@ void LemonLime::cleanupButtonClicked() {
 		}
 
 		delete process;
-		text = tr("Finished.") + "<br>";
-		QMessageBox::information(this, tr("Clean up Files"), text);
+		QMessageBox::information(this, tr("Clean up Files"), tr("Finished."));
 	} else {
 		QMessageBox::information(this, tr("Clean up Files"), tr("Aborted"));
 	}
@@ -567,7 +562,10 @@ void LemonLime::saveContest(const QString &fileName) {
 	QFile file(fileName);
 
 	if (! file.open(QFile::WriteOnly)) {
-		QMessageBox::warning(this, tr("Error"), tr("Cannot open file %1").arg(fileName), QMessageBox::Close);
+		QMessageBox box(QMessageBox::Warning, tr("Error"), {}, QMessageBox::Close, this);
+		box.setTextFormat(Qt::PlainText);
+		box.setText(tr("Cannot open file %1").arg(fileName));
+		box.exec();
 		ui->statusBar->showMessage(tr("Save Failed"), 1000);
 		WARN(fileName, "Save Failed");
 		return;
@@ -590,8 +588,10 @@ void LemonLime::loadContest(const QString &filePath) {
 	QFile file(filePath);
 
 	if (! file.open(QFile::ReadOnly)) {
-		QMessageBox::warning(this, tr("Error"), tr("Cannot open file %1").arg(QFileInfo(filePath).fileName()),
-		                     QMessageBox::Close);
+		QMessageBox box(QMessageBox::Warning, tr("Error"), {}, QMessageBox::Close, this);
+		box.setTextFormat(Qt::PlainText);
+		box.setText(tr("Cannot open file %1").arg(QFileInfo(filePath).fileName()));
+		box.exec();
 		return;
 	}
 	char firstChar;
@@ -601,19 +601,20 @@ void LemonLime::loadContest(const QString &filePath) {
 		QJsonParseError parseError;
 		QJsonObject inObj(QJsonDocument::fromJson(file.readAll(), &parseError).object());
 		if (parseError.error != 0) {
-			QMessageBox::warning(this, tr("Error"),
-			                     tr("File %1 is broken").arg(QFileInfo(filePath).fileName()) + "\n" +
-			                         parseError.errorString() + "at position" +
-			                         QString("%1").arg(parseError.offset),
-			                     QMessageBox::Close);
+			QMessageBox box(QMessageBox::Warning, tr("Error"), {}, QMessageBox::Close, this);
+			box.setTextFormat(Qt::PlainText);
+			box.setText(tr("File %1 is broken").arg(QFileInfo(filePath).fileName()) + "\n" +
+			            parseError.errorString() + "at position" + QString("%1").arg(parseError.offset));
+			box.exec();
 			return;
 		}
 		QApplication::setOverrideCursor(Qt::WaitCursor);
 		curContest->setSettings(settings);
 		if (curContest->readFromJson(inObj) == -1) {
-			QMessageBox::warning(this, tr("Error"),
-			                     tr("File %1 is broken").arg(QFileInfo(filePath).fileName()),
-			                     QMessageBox::Close);
+			QMessageBox box(QMessageBox::Warning, tr("Error"), {}, QMessageBox::Close, this);
+			box.setTextFormat(Qt::PlainText);
+			box.setText(tr("File %1 is broken").arg(QFileInfo(filePath).fileName()));
+			box.exec();
 			QApplication::restoreOverrideCursor();
 			return;
 		}
@@ -623,9 +624,10 @@ void LemonLime::loadContest(const QString &filePath) {
 		_in >> checkNumber;
 
 		if (checkNumber != unsigned(MagicNumber)) {
-			QMessageBox::warning(this, tr("Error"),
-			                     tr("File %1 is broken").arg(QFileInfo(filePath).fileName()),
-			                     QMessageBox::Close);
+			QMessageBox box(QMessageBox::Warning, tr("Error"), {}, QMessageBox::Close, this);
+			box.setTextFormat(Qt::PlainText);
+			box.setText(tr("File %1 is broken").arg(QFileInfo(filePath).fileName()));
+			box.exec();
 			return;
 		}
 
@@ -636,9 +638,10 @@ void LemonLime::loadContest(const QString &filePath) {
 		_in.readRawData(raw, len);
 
 		if (qChecksum(QByteArrayView(raw, static_cast<uint>(len))) != checksum) {
-			QMessageBox::warning(this, tr("Error"),
-			                     tr("File %1 is broken").arg(QFileInfo(filePath).fileName()),
-			                     QMessageBox::Close);
+			QMessageBox box(QMessageBox::Warning, tr("Error"), {}, QMessageBox::Close, this);
+			box.setTextFormat(Qt::PlainText);
+			box.setText(tr("File %1 is broken").arg(QFileInfo(filePath).fileName()));
+			box.exec();
 			delete[] raw;
 			return;
 		}
@@ -917,13 +920,27 @@ void LemonLime::aboutLemon() {
 	text += tr("Based on Project Lemon version 1.2 Beta by Zhipeng Jia, 2011") + "<br>";
 	text += tr("Based on Project LemonPlus by Dust1404, 2019") + "<br>";
 	text += tr("Update by iotang and Coelacanthus") + "<br><br>";
-	text += tr("Build Info: %1").arg(QString(LEMON_BUILD_INFO_STR)) + "<br>";
-	text += tr("Build Extra Info: %1").arg(QString(LEMON_BUILD_EXTRA_INFO_STR)) + "<br>";
+	text += tr("Build Info: %1").arg(QString(LEMON_BUILD_INFO_STR).toHtmlEscaped()) + "<br>";
+	text += tr("Build Extra Info: %1").arg(QString(LEMON_BUILD_EXTRA_INFO_STR).toHtmlEscaped()) + "<br>";
 	text += tr("Build Date: %1").arg(QString(__DATE__) + QString(", ") + QString(__TIME__)) + "<br>";
 	text += tr("This program is under the <a href=\"http://www.gnu.org/licenses/gpl-3.0.html\">GPLv3</a> "
 	           "license") +
 	        "<br>";
-	QMessageBox::about(this, tr("About LemonLime"), text);
+
+	if (! aboutBox) {
+		aboutBox = new QMessageBox(this);
+		aboutBox->setTextFormat(Qt::RichText);
+		aboutBox->setTextInteractionFlags(Qt::TextBrowserInteraction);
+#ifdef Q_OS_MACOS
+		aboutBox->setModal(false);
+#endif
+	}
+	aboutBox->setWindowTitle(tr("About LemonLime"));
+	aboutBox->setIconPixmap(windowIcon().pixmap(QSize(64, 64), devicePixelRatioF()));
+	aboutBox->setText(text);
+	aboutBox->show();
+	aboutBox->raise();
+	aboutBox->activateWindow();
 }
 
 void LemonLime::actionManual() {

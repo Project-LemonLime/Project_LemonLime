@@ -1679,7 +1679,8 @@ Depends: </source>
         <translation></translation>
     </message>
     <message>
-        <source>Making backup files to dir &lt;br&gt; `%1&apos;?</source>
+        <source>Making backup files to dir
+`%1&apos;?</source>
         <translation></translation>
     </message>
     <message>

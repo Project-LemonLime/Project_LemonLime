@@ -11,6 +11,7 @@
 #include "core/testcase.h"
 //
 #include <QHeaderView>
+#include <QTextDocument>
 #include <limits>
 
 ExtTestCaseTable::ExtTestCaseTable(QWidget * /*parent*/) {
@@ -74,7 +75,7 @@ auto ExtTestCaseTable::getSelectRange() const -> std::pair<int, int> {
 void ExtTestCaseTable::addItem(int row, int column, const QString &text) {
 	auto *item = new QTableWidgetItem(text);
 	item->setTextAlignment(Qt::AlignCenter);
-	item->setToolTip(text);
+	item->setToolTip(Qt::convertFromPlainText(text));
 	this->setItem(row, column, item);
 }
 

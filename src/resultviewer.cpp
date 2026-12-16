@@ -347,10 +347,11 @@ void ResultViewer::clearPath(const QString &curDir) {
 }
 
 void ResultViewer::deleteContestant() {
-	QMessageBox messageBox(QMessageBox::Warning, tr("LemonLime"),
-	                       QString("<span style=\"font-size:large\">") +
-	                           tr("Are you sure to delete selected contestant(s)?") + "</span>",
-	                       QMessageBox::Ok | QMessageBox::Cancel, this);
+	QMessageBox messageBox(QMessageBox::Warning, tr("LemonLime"), {}, QMessageBox::Ok | QMessageBox::Cancel,
+	                       this);
+	messageBox.setTextFormat(Qt::RichText);
+	messageBox.setText(QString(R"(<span style="font-size:large">%1</span>)")
+	                       .arg(tr("Are you sure to delete selected contestant(s)?").toHtmlEscaped()));
 	auto *checkBox = new QCheckBox(tr("Delete data in the disk as well"));
 	messageBox.setCheckBox(checkBox);
 

@@ -76,9 +76,10 @@ auto CompilerSettings::checkValid() -> bool {
 		if (compilerNames.count(compilerNames[i]) > 1) {
 			ui->compilerList->setFocus();
 			ui->compilerList->setCurrentRow(i);
-			QMessageBox::warning(this, tr("Error"),
-			                     tr("Compiler %1 appears more than once!").arg(compilerNames[i]),
-			                     QMessageBox::Close);
+			QMessageBox box(QMessageBox::Warning, tr("Error"), {}, QMessageBox::Close, this);
+			box.setTextFormat(Qt::PlainText);
+			box.setText(tr("Compiler %1 appears more than once!").arg(compilerNames[i]));
+			box.exec();
 			return false;
 		}
 	}
@@ -145,9 +146,10 @@ void CompilerSettings::addCompiler() {
 }
 
 void CompilerSettings::deleteCompiler() {
-	if (QMessageBox::question(this, tr("LemonLime"),
-	                          tr("Are you sure to delete compiler %1?").arg(curCompiler->getCompilerName()),
-	                          QMessageBox::Ok | QMessageBox::Cancel) == QMessageBox::Cancel) {
+	QMessageBox box(QMessageBox::Question, tr("LemonLime"), {}, QMessageBox::Ok | QMessageBox::Cancel, this);
+	box.setTextFormat(Qt::PlainText);
+	box.setText(tr("Are you sure to delete compiler %1?").arg(curCompiler->getCompilerName()));
+	if (box.exec() == QMessageBox::Cancel) {
 		return;
 	}
 

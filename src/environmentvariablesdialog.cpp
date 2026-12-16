@@ -85,8 +85,10 @@ void EnvironmentVariablesDialog::deleteButtonClicked() {
 	int index = ui->valueViewer->currentRow();
 	QString variable = ui->valueViewer->item(index, 0)->text();
 
-	if (QMessageBox::question(this, tr("LemonLime"), tr("Are you sure to delete variable %1?").arg(variable),
-	                          QMessageBox::Ok | QMessageBox::Cancel) != QMessageBox::Ok) {
+	QMessageBox box(QMessageBox::Question, tr("LemonLime"), {}, QMessageBox::Ok | QMessageBox::Cancel, this);
+	box.setTextFormat(Qt::PlainText);
+	box.setText(tr("Are you sure to delete variable %1?").arg(variable));
+	if (box.exec() != QMessageBox::Ok) {
 		return;
 	}
 

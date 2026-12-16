@@ -20,6 +20,7 @@ namespace Ui {
 class Contest;
 class Settings;
 class OptionsDialog;
+class QMessageBox;
 
 class LemonLime : public QMainWindow {
 	Q_OBJECT
@@ -36,6 +37,7 @@ class LemonLime : public QMainWindow {
 	Ui::LemonLime *ui;
 	Contest *curContest;
 	Settings *settings;
+	QMessageBox *aboutBox = nullptr;
 	QFileSystemWatcher *dataDirWatcher;
 	QString curFile;
 	QTimer autoSaveTimer;

@@ -160,8 +160,8 @@ auto StatisticsBrowser::getTestcaseScoreChart(QList<TestCase *> testCaseList,
 
 			buffer += "<tr>";
 			buffer += "<td align=\"left\">" + QString("%1.%2").arg(i + 1).arg(j + 1) + "</td>";
-			buffer += "<td align=\"left\">" + QString("%1").arg(inFileList[j]) + "</td>";
-			buffer += "<td align=\"left\">" + QString("%1").arg(outFileList[j]) + "</td>";
+			buffer += "<td align=\"left\">" + inFileList[j].toHtmlEscaped() + "</td>";
+			buffer += "<td align=\"left\">" + outFileList[j].toHtmlEscaped() + "</td>";
 			buffer += "<td align=\"right\"><nobr>" + QString("%1").arg(cntSucc) + "</nobr></td>";
 			buffer += "<td align=\"right\"><nobr>" +
 			          QString("%1%").arg(QString::number(100.00 * cntSucc / scoreList.length(), 'f', 3)) +
@@ -321,7 +321,8 @@ void StatisticsBrowser::refresh() {
 	buffer += "<html><head>";
 	buffer += "<style type=\"text/css\">th, td {padding-left: 1em; padding-right: 1em;}</style>";
 	buffer += "</head><body>";
-	buffer += "<h1>" + QString("%1 %2").arg(tr("Contest")).arg(curContest->getContestTitle()) + "</h1>";
+	buffer +=
+	    "<h1>" + QString("%1 %2").arg(tr("Contest"), curContest->getContestTitle().toHtmlEscaped()) + "</h1>";
 	buffer += "<h2>" + tr("Overall") + "</h2>";
 	bool haveError = false;
 	QMap<int, int> scoreCount;
@@ -355,7 +356,10 @@ void StatisticsBrowser::refresh() {
 
 	for (int i = 0; i < taskList.size(); i++) {
 		buffer += "<h3>";
-		buffer += QString("%1 %2: %3").arg(tr("Task")).arg(i + 1).arg(taskList[i]->getProblemTitle());
+		buffer += QString("%1 %2: %3")
+		              .arg(tr("Task"))
+		              .arg(i + 1)
+		              .arg(taskList[i]->getProblemTitle().toHtmlEscaped());
 		buffer += "</h3>";
 		int numberSubmitted = 0;
 		QMap<int, int> cnts;
@@ -390,8 +394,10 @@ void StatisticsBrowser::exportStatisticsHtml(QWidget *widget, const QString &fil
 	QFile file(fileName);
 
 	if (! file.open(QFile::WriteOnly)) {
-		QMessageBox::warning(widget, tr("LemonLime"),
-		                     tr("Cannot open file %1").arg(QFileInfo(file).fileName()), QMessageBox::Ok);
+		QMessageBox box(QMessageBox::Warning, tr("LemonLime"), {}, QMessageBox::Ok, widget);
+		box.setTextFormat(Qt::PlainText);
+		box.setText(tr("Cannot open file %1").arg(QFileInfo(file).fileName()));
+		box.exec();
 		return;
 	}
 

@@ -259,8 +259,10 @@ void ExportUtil::exportHtml(QWidget *widget, Contest *contest, const QString &fi
 	QFile file(fileName);
 
 	if (! file.open(QFile::WriteOnly)) {
-		QMessageBox::warning(widget, tr("LemonLime"),
-		                     tr("Cannot open file %1").arg(QFileInfo(file).fileName()), QMessageBox::Ok);
+		QMessageBox box(QMessageBox::Warning, tr("LemonLime"), {}, QMessageBox::Ok, widget);
+		box.setTextFormat(Qt::PlainText);
+		box.setText(tr("Cannot open file %1").arg(QFileInfo(file).fileName()));
+		box.exec();
 		return;
 	}
 
@@ -414,8 +416,10 @@ void ExportUtil::exportSmallerHtml(QWidget *widget, Contest *contest, const QStr
 	QFile file(fileName);
 
 	if (! file.open(QFile::WriteOnly)) {
-		QMessageBox::warning(widget, tr("LemonLime"),
-		                     tr("Cannot open file %1").arg(QFileInfo(file).fileName()), QMessageBox::Ok);
+		QMessageBox box(QMessageBox::Warning, tr("LemonLime"), {}, QMessageBox::Ok, widget);
+		box.setTextFormat(Qt::PlainText);
+		box.setText(tr("Cannot open file %1").arg(QFileInfo(file).fileName()));
+		box.exec();
 		return;
 	}
 
@@ -492,8 +496,10 @@ void ExportUtil::exportCsv(QWidget *widget, Contest *contest, const QString &fil
 	QFile file(fileName);
 
 	if (! file.open(QFile::WriteOnly)) {
-		QMessageBox::warning(widget, tr("LemonLime"),
-		                     tr("Cannot open file %1").arg(QFileInfo(file).fileName()), QMessageBox::Ok);
+		QMessageBox box(QMessageBox::Warning, tr("LemonLime"), {}, QMessageBox::Ok, widget);
+		box.setTextFormat(Qt::PlainText);
+		box.setText(tr("Cannot open file %1").arg(QFileInfo(file).fileName()));
+		box.exec();
 		return;
 	}
 
@@ -541,9 +547,10 @@ void ExportUtil::exportXls(QWidget *widget, Contest *contest, const QString &fil
 
 	if (QFile(fileName).exists()) {
 		if (! QFile(fileName).remove()) {
-			QMessageBox::warning(widget, tr("LemonLime"),
-			                     tr("Cannot open file %1").arg(QFileInfo(fileName).fileName()),
-			                     QMessageBox::Ok);
+			QMessageBox box(QMessageBox::Warning, tr("LemonLime"), {}, QMessageBox::Ok, widget);
+			box.setTextFormat(Qt::PlainText);
+			box.setText(tr("Cannot open file %1").arg(QFileInfo(fileName).fileName()));
+			box.exec();
 			return;
 		}
 	}

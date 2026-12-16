@@ -147,9 +147,10 @@ void AdvancedCompilerSettingsDialog::accept() {
 		if (configurationNames.count(configurationNames[j]) > 1) {
 			ui->configurationSelect->setCurrentIndex(j);
 			ui->configurationSelect->setFocus();
-			QMessageBox::warning(this, tr("Error"),
-			                     tr("Configuration %1 appears more than once!").arg(configurationNames[j]),
-			                     QMessageBox::Close);
+			QMessageBox box(QMessageBox::Warning, tr("Error"), {}, QMessageBox::Close, this);
+			box.setTextFormat(Qt::PlainText);
+			box.setText(tr("Configuration %1 appears more than once!").arg(configurationNames[j]));
+			box.exec();
 			return;
 		}
 

@@ -1704,8 +1704,10 @@ Depends: </source>
         <translation>建议参看教程后再确认操作。</translation>
     </message>
     <message>
-        <source>Making backup files to dir &lt;br&gt; `%1&apos;?</source>
-        <translation>创建备份文件到 &lt;br&gt; `%1&apos;？</translation>
+        <source>Making backup files to dir
+`%1&apos;?</source>
+        <translation>创建备份文件到
+`%1&apos;？</translation>
     </message>
     <message>
         <source>Aborted.</source>
