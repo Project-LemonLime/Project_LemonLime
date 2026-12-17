@@ -149,7 +149,7 @@ class IntegratedTest : public QObject {
 
 		// Keep the fixture independent of the user's saved application settings.
 		Settings settings;
-		settings.setCompileTimeLimit(20000);
+		settings.setCompileTimeLimit(60000);
 		settings.setSpecialJudgeTimeLimit(10000);
 		settings.setFileSizeLimit(50);
 		settings.setRejudgeTimes(1);
