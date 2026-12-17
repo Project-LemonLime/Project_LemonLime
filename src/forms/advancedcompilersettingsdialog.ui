@@ -7,7 +7,8 @@
   </property>
   <property name="styleSheet">
    <string notr="true">QDoubleSpinBox { min-width: 6em; }
-QPlainTextEdit#sandboxDirectories, QLabel#sandboxExplanation { min-height: 3em; }</string>
+QPlainTextEdit#sandboxDirectories { min-height: 3em; max-height: 3em; }
+QLabel#sandboxExplanation { min-height: 3em; }</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
@@ -270,7 +271,6 @@ QPlainTextEdit#sandboxDirectories, QLabel#sandboxExplanation { min-height: 3em; 
           </widget></item>
           <item row="1" column="0"><widget class="QLabel" name="sandboxDirectoriesLabel"><property name="text"><string>Additional read-only directories</string></property></widget></item>
           <item row="1" column="1"><widget class="QPlainTextEdit" name="sandboxDirectories">
-           <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Ignored"/></property>
            <property name="placeholderText"><string>Optional; one directory per line</string></property>
           </widget></item>
           <item row="2" column="0"><widget class="QLabel" name="sandboxTimeoutLabel"><property name="text"><string>Preparation time limit</string></property></widget></item>
