@@ -1,24 +1,30 @@
 version: 2
 
-multi-ecosystem-groups:
-  all-in-one:
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
     schedule:
       interval: "weekly"
     commit-message:
       prefix: "chore(deps)"
-
-updates:
-  - package-ecosystem: "github-actions"
-    directory: "/"
-    patterns: ["*"]
-    multi-ecosystem-group: "all-in-one"
-
-  - package-ecosystem: "gitsubmodule"
-    directory: "/"
-    patterns: ["*"]
-    multi-ecosystem-group: "all-in-one"
+    groups:
+      github-actions:
+        applies-to: "version-updates"
+        patterns: ["*"]
+      github-actions-security:
+        applies-to: "security-updates"
+        patterns: ["*"]
 
   - package-ecosystem: "npm"
     directory: "/manual"
-    patterns: ["*"]
-    multi-ecosystem-group: "all-in-one"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      npm:
+        applies-to: "version-updates"
+        patterns: ["*"]
+      npm-security:
+        applies-to: "security-updates"
+        patterns: ["*"]
