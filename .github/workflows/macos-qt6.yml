@@ -33,7 +33,7 @@ jobs:
           version: ${{ matrix.qt_ver }}
           cache: true
 
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           submodules: true
       - name: Prepare artifact name

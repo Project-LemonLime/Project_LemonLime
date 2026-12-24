@@ -41,11 +41,11 @@ jobs:
     # 步骤
     steps:
       - name: Checking out sources
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           submodules: "recursive"
       - name: Install Python 3.12 version
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           architecture: ${{ matrix.arch }}
@@ -53,7 +53,7 @@ jobs:
         run: git submodule update --init
       # =========================================================================================================
       - name: Install MSVC compiler
-        uses: TheMrMilchmann/setup-msvc-dev@v4.0.0
+        uses: TheMrMilchmann/setup-msvc-dev@v4.1.1
         with:
           arch: ${{ matrix.arch }}
       - name: Installing Qt - ${{ matrix.arch }}
