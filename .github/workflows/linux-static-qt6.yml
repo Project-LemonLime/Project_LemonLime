@@ -51,7 +51,7 @@ jobs:
           apt upgrade -y
           apt install -y build-essential git perl cmake ninja-build wget
       - name: Checking out sources
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           submodules: "recursive"
       - name: Trust checkout in container
