@@ -25,7 +25,7 @@ jobs:
 
     steps:
       - name: Checking out sources
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           submodules: "recursive"
       - name: Install build dependencies
