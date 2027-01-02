@@ -12,6 +12,9 @@
 #include "base/LemonLog.hpp"
 #include "base/settings.h"
 #include "core/task.h"
+#ifdef Q_OS_WIN
+#include "windowsprocessutils.h"
+#endif
 
 #include <QDir>
 #include <QElapsedTimer>
@@ -35,6 +38,32 @@ namespace {
 
 	auto openOutputFile(const QString &fileName) -> OutputFile {
 		return {fopen(fileName.toLocal8Bit().constData(), "r"), &fclose};
+	}
+
+	auto startSpecialJudge(QProcess &judge, const QString &standardErrorFile) -> bool {
+#ifdef Q_OS_WIN
+		Lemon::Windows::Handle output;
+		if (! standardErrorFile.isEmpty()) {
+			// Another process starting concurrently can inherit this handle. Allow cleanup while it runs.
+			SECURITY_ATTRIBUTES attributes{sizeof(SECURITY_ATTRIBUTES), nullptr, TRUE};
+			const QString path = QDir::toNativeSeparators(standardErrorFile);
+			output.reset(CreateFileW(Lemon::Windows::wide(path), GENERIC_WRITE,
+			                         FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, &attributes,
+			                         CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr));
+			if (! output)
+				return false;
+
+			judge.setCreateProcessArgumentsModifier(
+			    [handle = output.get()](QProcess::CreateProcessArguments *args) {
+				    args->startupInfo->hStdError = handle;
+			    });
+		}
+#else
+		if (! standardErrorFile.isEmpty())
+			judge.setStandardErrorFile(standardErrorFile);
+#endif
+		judge.start();
+		return judge.waitForStarted(-1);
 	}
 
 	auto testlibScore(const QString &message, int fullScore) -> int {
@@ -495,12 +524,6 @@ auto CaseJudger::checkSpecialJudgeFiles(const QString &contestantOutput) -> bool
 }
 
 auto CaseJudger::waitForSpecialJudge(QProcess &judge) -> bool {
-	if (! judge.waitForStarted(-1)) {
-		score = 0;
-		result = InvalidSpecialJudge;
-		return false;
-	}
-
 	QElapsedTimer timer;
 	timer.start();
 	while (judge.state() != QProcess::NotRunning) {
@@ -534,15 +557,19 @@ void CaseJudger::specialJudge(const QString &fileName) {
 	});
 
 	QProcess judge;
+	judge.setProgram(Settings::dataPath() + task->getSpecialJudge());
 	QStringList arguments{inputFile, fileName, outputFile};
-	if (testlib) {
-		judge.setStandardErrorFile(scoreFile.fileName());
-	} else {
+	if (! testlib) {
 		messageFile.setFileName(sandboxExternalFilePath(workingDirectory, "_message"));
 		arguments << QString::number(fullScore) << scoreFile.fileName() << messageFile.fileName();
 	}
+	judge.setArguments(arguments);
 
-	judge.start(Settings::dataPath() + task->getSpecialJudge(), arguments);
+	if (! startSpecialJudge(judge, testlib ? scoreFile.fileName() : QString())) {
+		score = 0;
+		result = InvalidSpecialJudge;
+		return;
+	}
 	if (! waitForSpecialJudge(judge))
 		return;
 
