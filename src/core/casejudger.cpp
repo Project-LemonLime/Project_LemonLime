@@ -37,6 +37,23 @@ namespace {
 		return {fopen(fileName.toLocal8Bit().constData(), "r"), &fclose};
 	}
 
+	auto testlibScore(const QString &message, int fullScore) -> int {
+		if (message.startsWith("ok"))
+			return fullScore;
+		if (message.startsWith("FAIL"))
+			return -1;
+
+		static const QRegularExpression partial(R"(^partially correct \((\d+)\))");
+		if (const auto match = partial.match(message); match.hasMatch())
+			return match.captured(1).toInt() * fullScore / 100;
+
+		static const QRegularExpression points(R"(^points ([0-9]*\.[0-9]+|[0-9]+))");
+		if (const auto match = points.match(message); match.hasMatch())
+			return static_cast<int>(match.captured(1).toDouble() * fullScore);
+
+		return 0;
+	}
+
 	auto specialJudgeResult(int score, int fullScore) -> ResultState {
 		if (score >= fullScore)
 			return CorrectAnswer;
@@ -477,60 +494,60 @@ auto CaseJudger::checkSpecialJudgeFiles(const QString &contestantOutput) -> bool
 	return false;
 }
 
-void CaseJudger::lemonSpecialJudge(const QString &fileName) {
-	if (! checkSpecialJudgeFiles(fileName))
-		return;
-
-	const QString scorePath = sandboxExternalFilePath(workingDirectory, "_score");
-	const QString messagePath = sandboxExternalFilePath(workingDirectory, "_message");
-
-	QProcess judge;
-	QStringList arguments;
-	arguments << inputFile << fileName << outputFile << QString("%1").arg(fullScore);
-	arguments << scorePath;
-	arguments << messagePath;
-	judge.start(Settings::dataPath() + task->getSpecialJudge(), arguments);
-
+auto CaseJudger::waitForSpecialJudge(QProcess &judge) -> bool {
 	if (! judge.waitForStarted(-1)) {
 		score = 0;
 		result = InvalidSpecialJudge;
-		return;
+		return false;
 	}
-
-	QFile scoreFile(scorePath);
-	QFile messageFile(messagePath);
-
-	auto removeTempFiles = qScopeGuard([&] {
-		scoreFile.remove();
-		messageFile.remove();
-	});
 
 	QElapsedTimer timer;
 	timer.start();
-	bool flag = false;
-
-	while (timer.elapsed() < specialJudgeTimeLimit) {
-		if (judge.waitForFinished(10)) {
-			flag = true;
-			break;
-		}
-
-		if (cancellation.isCanceled()) {
+	while (judge.state() != QProcess::NotRunning) {
+		const bool canceled = cancellation.isCanceled();
+		if (canceled || timer.elapsed() > specialJudgeTimeLimit) {
 			judge.kill();
 			judge.waitForFinished(-1);
-			return;
+			if (! canceled) {
+				score = 0;
+				result = SpecialJudgeTimeLimitExceeded;
+			}
+			return false;
 		}
-	}
 
-	if (! flag) {
-		judge.kill();
-		judge.waitForFinished(-1);
-		score = 0;
-		result = SpecialJudgeTimeLimitExceeded;
+		judge.waitForFinished(10);
+	}
+	return true;
+}
+
+void CaseJudger::specialJudge(const QString &fileName) {
+	if (! checkSpecialJudgeFiles(fileName))
 		return;
+
+	const bool testlib = task->getComparisonMode() == Task::TestlibSpecialJudgeMode;
+	QFile scoreFile(sandboxExternalFilePath(workingDirectory, "_score"));
+	QFile messageFile;
+	auto removeTempFiles = qScopeGuard([&] {
+		scoreFile.remove();
+		if (! testlib)
+			messageFile.remove();
+	});
+
+	QProcess judge;
+	QStringList arguments{inputFile, fileName, outputFile};
+	if (testlib) {
+		judge.setStandardErrorFile(scoreFile.fileName());
+	} else {
+		messageFile.setFileName(sandboxExternalFilePath(workingDirectory, "_message"));
+		arguments << QString::number(fullScore) << scoreFile.fileName() << messageFile.fileName();
 	}
 
-	if (judge.exitCode() != 0) {
+	judge.start(Settings::dataPath() + task->getSpecialJudge(), arguments);
+	if (! waitForSpecialJudge(judge))
+		return;
+
+	// Testlib also uses nonzero exit codes for valid verdicts.
+	if (! testlib && judge.exitCode() != 0) {
 		score = 0;
 		result = SpecialJudgeRunTimeError;
 		return;
@@ -543,121 +560,22 @@ void CaseJudger::lemonSpecialJudge(const QString &fileName) {
 	}
 
 	QTextStream scoreStream(&scoreFile);
-	scoreStream >> score;
+	if (testlib) {
+		message = scoreStream.readAll();
+		score = testlibScore(message, fullScore);
+	} else {
+		scoreStream >> score;
+	}
 
-	if (scoreStream.status() == QTextStream::ReadCorruptData) {
+	if (scoreStream.status() == QTextStream::ReadCorruptData || score < 0) {
 		score = 0;
 		result = InvalidSpecialJudge;
 		return;
 	}
 
-	scoreFile.close();
-
-	if (score < 0) {
-		score = 0;
-		result = InvalidSpecialJudge;
-		return;
-	}
-
-	if (messageFile.open(QFile::ReadOnly)) {
+	if (! testlib && messageFile.open(QFile::ReadOnly)) {
 		QTextStream messageStream(&messageFile);
 		message = messageStream.readAll();
-		messageFile.close();
-	}
-
-	result = specialJudgeResult(score, fullScore);
-}
-
-void CaseJudger::testlibSpecialJudge(const QString &fileName) {
-	if (! checkSpecialJudgeFiles(fileName))
-		return;
-
-	const QString scorePath = sandboxExternalFilePath(workingDirectory, "_score");
-
-	QProcess judge;
-	QStringList arguments;
-	arguments << inputFile << fileName << outputFile;
-	judge.setStandardErrorFile(scorePath);
-	judge.start(Settings::dataPath() + task->getSpecialJudge(), arguments);
-
-	if (! judge.waitForStarted(-1)) {
-		score = 0;
-		result = InvalidSpecialJudge;
-		return;
-	}
-
-	QFile scoreFile(scorePath);
-
-	auto removeTempFiles = qScopeGuard([&] { scoreFile.remove(); });
-
-	QElapsedTimer timer;
-	timer.start();
-	bool flag = false;
-
-	while (timer.elapsed() < specialJudgeTimeLimit) {
-		if (judge.waitForFinished(10)) {
-			flag = true;
-			break;
-		}
-
-		if (cancellation.isCanceled()) {
-			judge.kill();
-			return;
-		}
-	}
-
-	if (! flag) {
-		judge.kill();
-		score = 0;
-		result = SpecialJudgeTimeLimitExceeded;
-		return;
-	}
-
-	if (! scoreFile.open(QFile::ReadOnly)) {
-		score = 0;
-		result = InvalidSpecialJudge;
-		return;
-	}
-
-	QTextStream scoreStream(&scoreFile);
-	message = scoreStream.readAll();
-
-	score = 0;
-
-	if (message.startsWith("ok")) {
-		score = fullScore;
-	}
-
-	if (message.startsWith("FAIL")) {
-		score = 0;
-		result = InvalidSpecialJudge;
-		return;
-	}
-
-	QRegularExpressionMatch m = QRegularExpression(R"(^partially correct \((\d+)\))").match(message);
-	if (m.hasMatch()) {
-		int val = m.captured(1).toInt();
-		score = val * fullScore / 100;
-	}
-
-	m = QRegularExpression(R"(^points ([0-9]*\.[0-9]+|[0-9]+))").match(message);
-	if (m.hasMatch()) {
-		double val = m.captured(1).toDouble();
-		score = val * fullScore;
-	}
-
-	if (scoreStream.status() == QTextStream::ReadCorruptData) {
-		score = 0;
-		result = InvalidSpecialJudge;
-		return;
-	}
-
-	scoreFile.close();
-
-	if (score < 0) {
-		score = 0;
-		result = InvalidSpecialJudge;
-		return;
 	}
 
 	result = specialJudgeResult(score, fullScore);
@@ -682,11 +600,8 @@ void CaseJudger::judgeOutput(const QString &fileName) {
 			break;
 
 		case Task::LemonSpecialJudgeMode:
-			lemonSpecialJudge(fileName);
-			break;
-
 		case Task::TestlibSpecialJudgeMode:
-			testlibSpecialJudge(fileName);
+			specialJudge(fileName);
 			break;
 	}
 }

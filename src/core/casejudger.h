@@ -15,6 +15,7 @@
 #include <QFuture>
 #include <QProcessEnvironment>
 
+class QProcess;
 class Task;
 
 class CaseJudger {
@@ -88,8 +89,8 @@ class CaseJudger {
 	void compareWithDiff(const QString &);
 	void compareRealNumbers(const QString &);
 	bool checkSpecialJudgeFiles(const QString &);
-	void lemonSpecialJudge(const QString &);
-	void testlibSpecialJudge(const QString &);
+	bool waitForSpecialJudge(QProcess &);
+	void specialJudge(const QString &);
 
 	void judgeOutput(const QString &);
 	void judgeTraditionalTask();
